@@ -32,7 +32,6 @@ fill('unlinked', num(meta.downloads.find(d => d.file === 'notams.csv').rows - me
 fill('coverage', Object.entries(meta.meta.covered_through).sort((a, b) => b[1].localeCompare(a[1])).map(([s, d]) => `${SITE[s] || s} ${date(d)}`).join(', '));
 fill('files', num(meta.archive.files));
 fill('downloaded', `between ${date(meta.archive.downloaded_first)} and ${date(meta.archive.downloaded_last)}`);
-fill('foreignDays', num(L.reduce((a, l) => a + (l.days['foreign notice only'] || 0), 0)));
 fill('built', date(meta.built));
 fill('th-near', num(meta.thresholds.LAUNCH_AREA_KM));
 fill('th-far', num(meta.thresholds.BOOSTER_MAX_KM));
