@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Taking Notice: the airspace US rocket launches close</title>
+<meta name="robots" content="noindex">
+<meta name="description" content="Airspace closed or reserved for US rocket launches, from the FAA's public NOTAM archive, on a globe and launch by launch.">
+<meta name="theme-color" content="#fdfbf7">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Instrument+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/maplibre-gl/5.24.1/maplibre-gl.css">
+<link rel="stylesheet" href="tokens.css">
+<link rel="stylesheet" href="app/base.css">
+<link rel="stylesheet" href="app/home.css">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/maplibre-gl/5.24.1/maplibre-gl.js" async></script>
+<script type="module" src="app/home.js"></script>
+</head>
+<body>
+<a class="skip" href="#launches">Skip to the launches</a>
+<header class="top">
+  <a class="brand" href="./" aria-label="Taking Notice home"><svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="15" fill="#231f1b"/><path d="M7 23C11 12 19 8 26 9" fill="none" stroke="#e4572e" stroke-width="2.6" stroke-linecap="round"/><circle cx="7" cy="23" r="2.6" fill="#fbf8f1"/></svg><span>Taking Notice</span></a>
+  <nav class="nav" aria-label="Site">
+    <a href="#launches">Launches</a><a href="map.html">Map</a><a href="about.html">How it's made</a><a class="pill" href="about.html#download">Get the data</a>
+  </nav>
+  <details class="menu">
+    <summary aria-label="Menu"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 6h14M3 10h14M3 14h14" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></summary>
+    <nav aria-label="Site"><a href="#launches">Launches</a><a href="map.html">Map</a><a href="about.html">How it's made</a><a href="about.html#download">Get the data</a></nav>
+  </details>
+</header>
+
+<main>
+<section class="hero" aria-labelledby="heroH">
+  <div class="globe-wrap" id="globeWrap">
+    <div class="globe-halo" aria-hidden="true"></div>
+    <div class="globe-ph" aria-hidden="true"></div>
+    <div id="globe" role="region" aria-label="Globe of every hazard area. Drag to turn it."></div>
+    <div class="tools" aria-label="Globe controls">
+      <button type="button" class="rb" id="gIn" aria-label="Zoom in" data-tip="Zoom in">+</button>
+      <button type="button" class="rb" id="gOut" aria-label="Zoom out" data-tip="Zoom out">−</button>
+      <button type="button" class="rb" id="gHome" aria-label="Reset the globe" data-tip="Reset the view"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="6.5" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M3.5 10h13M10 3.5c-2.4 2.2-2.4 10.8 0 13m0-13c2.4 2.2 2.4 10.8 0 13" fill="none" stroke="currentColor" stroke-width="1.3"/></svg></button>
+    </div>
+    <p class="globe-hint" id="globeHint">Drag to turn · click an area for its launches</p>
+    <div class="maptip" id="gtip" hidden></div>
+    <div class="spot" id="spot" hidden></div>
+  </div>
+  <div class="hero-copy">
+    <p class="eyebrow" id="span">US rocket launches</p>
+    <p class="lead" id="heroLead">&nbsp;</p>
+    <h1 class="big" id="heroH"><span id="heroN">…</span><span class="u">hours</span></h1>
+    <ul class="stats" id="stats"></ul>
+    <div class="cta">
+      <a class="btn primary" href="#launches">Browse launches <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 3v10m-4-4 4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+      <a class="btn" href="map.html">Open the map <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+    </div>
+  </div>
+</section>
+
+<section class="picks" aria-labelledby="picksH">
+  <div class="sec-head"><h2 id="picksH">Start with a story</h2></div>
+  <div class="pick-row" id="picks"></div>
+</section>
+
+<section class="finder" id="launches" aria-labelledby="galH" tabindex="-1">
+  <div class="sec-head"><h2 id="galH">Every launch</h2><p>Open one to replay its closures.</p></div>
+  <div class="bar" id="bar">
+    <div class="bar-row">
+      <label class="search">
+        <svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="8.5" cy="8.5" r="5.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="m13 13 4 4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+        <span class="sr">Search launches</span>
+        <input id="q" type="search" autocomplete="off" spellcheck="false" placeholder="Mission, date or NOTAM">
+      </label>
+      <div class="sites" id="sites" role="group" aria-label="Launch site"></div>
+    </div>
+  </div>
+  <div class="bar-row second">
+    <div class="months" id="months" role="group" aria-label="Month of liftoff"></div>
+    <div class="togs" id="togs" role="group" aria-label="Show only launches that"></div>
+    <div class="seg" id="sort" role="group" aria-label="Order">
+      <button type="button" data-v="new" aria-pressed="true">Newest</button><button type="button" data-v="old" aria-pressed="false">Oldest</button><button type="button" data-v="long" aria-pressed="false" data-tip="Most FAA hours first">Most hours</button>
+    </div>
+  </div>
+  <div class="countline">
+    <p id="count" aria-live="polite"></p>
+    <p class="key" aria-hidden="true"><span><i class="k-t"></i>Flight ban (TFR)</span><span><i class="k-r"></i>Altitude reservation</span><span>bar length = FAA hours</span></p>
+  </div>
+  <div class="grid" id="grid"></div>
+</section>
+</main>
+
+<footer class="foot">
+  <p id="footNote"><b>Taking Notice</b> collects the airspace notices (NOTAMs) published for US rocket launches. Hours are FAA hours. Times are UTC.</p>
+  <p><a href="about.html">How it's made</a> · <a href="about.html#download">Download the data</a> · <a href="about.html#limits">Limits</a></p>
+  <p>A research archive, not for flight planning or navigation. Notices may be incomplete or out of date. This is not an FAA product; check official sources.</p>
+</footer>
+</body>
+</html>

@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Map: Taking Notice</title>
+<meta name="robots" content="noindex">
+<meta name="description" content="Airspace closed or reserved for US rocket launches, on one map. Find a launch and replay its closures.">
+<meta name="theme-color" content="#e3eae5">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Instrument+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/maplibre-gl/5.24.1/maplibre-gl.css">
+<link rel="stylesheet" href="tokens.css">
+<link rel="stylesheet" href="app/base.css">
+<link rel="stylesheet" href="app/map.css">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/maplibre-gl/5.24.1/maplibre-gl.js" async></script>
+<script type="module" src="app/map.js"></script>
+</head>
+<body>
+<a class="skip" href="#panel">Skip to the panel</a>
+<header class="top float">
+  <a class="brand" href="./" aria-label="Taking Notice home"><svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="15" fill="#231f1b"/><path d="M7 23C11 12 19 8 26 9" fill="none" stroke="#e4572e" stroke-width="2.6" stroke-linecap="round"/><circle cx="7" cy="23" r="2.6" fill="#fbf8f1"/></svg><span>Taking Notice</span></a>
+  <nav class="nav" aria-label="Site">
+    <a href="./#launches">Launches</a><a href="map.html" aria-current="page">Map</a><a href="about.html">How it's made</a><a class="pill" href="about.html#download">Get the data</a>
+  </nav>
+  <details class="menu">
+    <summary aria-label="Menu"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 6h14M3 10h14M3 14h14" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></summary>
+    <nav aria-label="Site"><a href="./#launches">Launches</a><a href="map.html" aria-current="page">Map</a><a href="about.html">How it's made</a><a href="about.html#download">Get the data</a></nav>
+  </details>
+</header>
+
+<aside class="panel" id="panel" aria-label="Launch finder" data-snap="half" tabindex="-1">
+  <button class="nub" id="nub" type="button" aria-expanded="true" aria-controls="panel" aria-label="Hide the panel"><span aria-hidden="true"></span></button>
+  <button class="grab" id="grab" type="button" aria-label="Resize the panel"><i></i><span aria-hidden="true">Show the map</span></button>
+
+  <!-- Season view: the overview and the finder -->
+  <section class="view" id="v-season" aria-labelledby="h-season">
+    <div class="hero">
+      <p class="eyebrow" id="season-range">US rocket launches</p>
+      <h1 id="h-season">Where rocket launches close the sky</h1>
+      <p class="lead" id="hero-lead">&nbsp;</p>
+      <p class="big"><span class="n" id="hero-n">…</span><span class="u">hours</span></p>
+      <p class="cap" id="hero-cap">&nbsp;</p>
+    </div>
+    <div class="facts" id="facts" aria-live="polite"></div>
+
+    <h2 class="lbl">Find any launch</h2>
+    <div class="search">
+      <svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="8.5" cy="8.5" r="5.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M13 13l4 4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+      <input id="q" type="search" placeholder="Mission, pad, date or NOTAM" autocomplete="off" spellcheck="false" aria-label="Search launches" aria-describedby="q-hint">
+      <kbd aria-hidden="true">/</kbd>
+    </div>
+    <p class="hint" id="q-hint"></p>
+
+    <h2 class="lbl">Launch site</h2>
+    <div class="sites" id="sites" role="group" aria-label="Filter by launch site"></div>
+
+    <h2 class="lbl">Month <span class="unit">launches per month</span></h2>
+    <div class="months" id="months" role="group" aria-label="Filter by month"></div>
+
+    <div class="listhead">
+      <p class="count" id="count" aria-live="polite"></p>
+      <div class="seg" id="sort" role="group" aria-label="Sort launches">
+        <button type="button" data-s="new" aria-pressed="true">Newest</button><button type="button" data-s="old" aria-pressed="false">Oldest</button><button type="button" data-s="faa" aria-pressed="false">Most hours</button>
+      </div>
+    </div>
+    <ol class="list" id="list"></ol>
+    <p class="foot" id="built"></p>
+    <p class="nfn"><a href="about.html#not-for-navigation">Research archive. Not for navigation. Not an FAA product.</a></p>
+  </section>
+
+  <!-- Launch view: one launch, at map.html#<launch id> -->
+  <section class="view" id="v-launch" hidden aria-labelledby="l-title">
+    <nav class="lnav" aria-label="Launches">
+      <button type="button" class="back" id="back"><span aria-hidden="true">←</span> All launches</button>
+      <span class="pn">
+        <button type="button" class="rb sm" id="prev" aria-label="Earlier launch" data-tip="Earlier launch (←)">‹</button>
+        <button type="button" class="rb sm" id="next" aria-label="Later launch" data-tip="Later launch (→)">›</button>
+      </span>
+    </nav>
+    <p class="eyebrow" id="l-eyebrow"></p>
+    <h1 id="l-title" tabindex="-1"></h1>
+    <p class="when" id="l-when"></p>
+    <p class="warnline" id="l-status" hidden></p>
+
+    <div class="hero l">
+      <p class="big"><span class="n" id="l-n"></span><span class="u">hours</span></p>
+      <p class="cap" id="l-cap"></p>
+      <div class="split" id="l-split" aria-hidden="true"></div>
+      <ul class="splitkey" id="l-splitkey"></ul>
+      <p class="zero" id="l-zero" hidden></p>
+    </div>
+    <div class="facts" id="l-facts"></div>
+
+    <h2 class="lbl">Days <span class="unit">pick one to replay it</span></h2>
+    <div class="days" id="l-days" role="group" aria-label="Days of this launch"></div>
+
+    <div class="tabs seg" role="tablist" aria-label="Areas or notices">
+      <button type="button" role="tab" id="t-areas" aria-selected="true" aria-controls="p-areas">Hazard areas <span id="n-areas"></span></button>
+      <button type="button" role="tab" id="t-notams" aria-selected="false" aria-controls="p-notams">Notices <span id="n-notams"></span></button>
+    </div>
+    <div role="tabpanel" id="p-areas" aria-labelledby="t-areas"><ul class="areas" id="l-areas"></ul></div>
+    <div role="tabpanel" id="p-notams" aria-labelledby="t-notams" hidden>
+      <p class="filterline" id="n-filter"></p>
+      <ul class="notams" id="l-notams"></ul>
+    </div>
+    <p class="dl" id="l-dl"></p>
+    <p class="nfn"><a href="about.html#not-for-navigation">Research archive. Not for navigation. Not an FAA product.</a></p>
+  </section>
+</aside>
+
+<div class="dock" id="dock" aria-label="Playback">
+  <div class="chapters" id="chapters" role="group" aria-label="Day to replay" hidden></div>
+  <div class="playrow">
+    <button type="button" class="play" id="play" aria-label="Play"><span aria-hidden="true"></span></button>
+    <div class="trackwrap"><span class="lo" id="lo" hidden></span>
+      <div class="lanes" id="lanes" aria-hidden="true"></div>
+      <div class="track"><div class="ticks" id="ticks" aria-hidden="true"></div>
+        <input type="range" id="scrub" min="0" max="1000" value="1000" step="1" aria-label="Time">
+      </div>
+      <div class="axis" id="axis"></div>
+    </div>
+    <div class="clock" id="clock"><b id="clock-a"></b><span id="clock-b"></span></div>
+  </div>
+  <div class="legend" id="legend"></div>
+</div>
+
+<div class="tools" role="toolbar" aria-label="Map tools">
+  <button type="button" class="rb" id="zin" aria-label="Zoom in" data-tip="Zoom in">+</button>
+  <button type="button" class="rb" id="zout" aria-label="Zoom out" data-tip="Zoom out">−</button>
+  <button type="button" class="rb" id="globe" aria-pressed="true" aria-label="Show as a flat map" data-tip="Globe or flat map"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="7.2" fill="none" stroke="currentColor" stroke-width="1.5"/><ellipse cx="10" cy="10" rx="3.2" ry="7.2" fill="none" stroke="currentColor" stroke-width="1.3"/><path d="M3 10h14" stroke="currentColor" stroke-width="1.3"/></svg></button>
+  <button type="button" class="rb" id="home" aria-label="Fit the map to what is shown" data-tip="Fit the map"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 7V3h4M13 3h4v4M17 13v4h-4M7 17H3v-4" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+</div>
+<!-- After the panel and tools in the page, so the keyboard reaches them before the map -->
+<div id="map" role="region" aria-label="Map of hazard areas"></div>
+<div class="globe-ph" id="globe-ph" aria-hidden="true"></div>
+<div class="maptip" id="maptip" hidden></div>
+</body>
+</html>

@@ -1,0 +1,111 @@
+/* Shared by the landing page and the map: base type, the header, buttons, tooltips, map markers and thumbnails. Colours come from tokens.css. */
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;background:var(--paper);color:var(--ink);font:400 16px/1.5 var(--font-ui);-webkit-font-smoothing:antialiased}
+h1,h2,h3,p{margin:0}
+a{color:var(--accent-ink);text-underline-offset:2px}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:2.5px solid var(--accent);outline-offset:2px;border-radius:6px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.skip{position:absolute;left:16px;top:-60px;background:var(--ink);color:#fff;padding:10px 16px;border-radius:99px;z-index:100;text-decoration:none}
+.skip:focus{top:12px}
+.defs{position:absolute;width:0;height:0}
+
+/* Header: brand on the left, nav on the right; a menu button on narrow screens */
+.top{display:flex;align-items:center;justify-content:space-between;gap:16px}
+.brand{display:inline-flex;align-items:center;gap:10px;min-height:44px;color:var(--ink);text-decoration:none;font:700 20px/1 var(--font-display);letter-spacing:-.02em}
+.brand svg{width:30px;height:30px;flex:none}
+.nav{display:flex;align-items:center;gap:4px}
+.nav a,.menu nav a{display:inline-flex;align-items:center;min-height:40px;padding:0 13px;border-radius:99px;color:var(--ink-2);text-decoration:none;font:600 15px/1 var(--font-ui)}
+.nav a:hover{background:var(--paper-2);color:var(--ink)}
+.nav a[aria-current=page]{color:var(--ink);background:var(--paper-2)}
+.nav a.pill{border:1.5px solid var(--line-2);background:#fff;margin-left:4px}
+.nav a.pill:hover{border-color:var(--ink-2)}
+.menu{position:relative;display:none}
+.menu summary{list-style:none;display:grid;place-items:center;width:44px;height:44px;border-radius:50%;border:1px solid var(--line-2);background:#fff;cursor:pointer;box-shadow:var(--shadow)}
+.menu summary::-webkit-details-marker{display:none}
+.menu summary svg{width:20px;height:20px}
+.menu nav{position:absolute;right:0;top:52px;z-index:60;display:grid;min-width:200px;padding:6px;background:#fff;border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow-lg)}
+.menu nav a{min-height:44px;border-radius:var(--radius-sm);color:var(--ink)}
+.menu nav a:hover{background:var(--paper-2)}
+@media (max-width:960px){ .nav{display:none} .menu{display:block} }
+
+/* Buttons */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 22px;border-radius:99px;font:600 16px/1 var(--font-ui);text-decoration:none;
+  border:1.5px solid var(--line-2);background:#fff;color:var(--ink);cursor:pointer;transition:transform .15s,box-shadow .15s,border-color .15s,background .15s}
+.btn:hover{border-color:var(--ink-2);transform:translateY(-1px)}
+.btn svg{width:16px;height:16px}
+.btn.primary{background:var(--accent-ink);border-color:var(--accent-ink);color:#fff;box-shadow:0 6px 18px rgba(194,65,12,.26)}
+.btn.primary:hover{box-shadow:0 10px 24px rgba(194,65,12,.32)}
+.btn.sm{min-height:40px;padding:0 16px;font-size:14px}
+.rb{width:44px;height:44px;border-radius:50%;border:1px solid rgba(35,31,27,.12);background:rgba(253,251,247,.96);box-shadow:var(--shadow);
+  display:grid;place-items:center;font:500 22px/1 var(--font-ui);color:var(--ink-2);padding:0;transition:background .15s,transform .15s var(--ease)}
+.rb svg{width:20px;height:20px}
+.rb:hover{background:#fff;transform:scale(1.05);color:var(--ink)}
+.rb[aria-pressed=true]{background:var(--ink);color:#fff;border-color:var(--ink)}
+.rb:disabled{opacity:.35;cursor:default;transform:none}
+.rb.sm{width:40px;height:40px;font-size:19px;box-shadow:none;background:var(--paper)}
+.chip{display:inline-flex;align-items:center;min-height:34px;padding:0 12px;border:0;border-radius:99px;background:var(--paper-2);color:var(--ink-2);font:500 14px/1 var(--font-ui);margin:0 4px 4px 0;transition:background .15s}
+.chip:hover{background:var(--paper-3);color:var(--ink)}
+.linkish{border:0;background:none;color:var(--accent-ink);font-weight:600;padding:8px 6px;min-height:40px;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+.seg{display:inline-flex;gap:3px;padding:3px;background:var(--paper-2);border:1px solid var(--line);border-radius:12px}
+.seg button{min-height:36px;padding:0 13px;border:1px solid transparent;border-radius:9px;background:none;font:600 14px/1 var(--font-ui);color:var(--ink-3);white-space:nowrap;transition:background .15s,color .15s}
+.seg button:hover{background:rgba(255,255,255,.7);color:var(--ink)}
+.seg button[aria-pressed=true],.seg button[aria-selected=true]{background:#fff;color:var(--ink);border-color:var(--line-2);box-shadow:0 1px 3px rgba(70,48,20,.08)}
+@media (pointer:coarse),(max-width:640px){ .seg button,.chip{min-height:40px} }
+
+/* Terms explain themselves on hover, focus or tap */
+.term{display:inline;border:0;padding:0;background:none;font:inherit;color:inherit;cursor:help;text-decoration:underline dotted 1.5px;text-decoration-color:var(--accent);text-underline-offset:3px}
+.tip{position:fixed;z-index:200;max-width:290px;padding:10px 12px;border-radius:12px;background:var(--ink);color:#fbf7f0;font:500 13.5px/1.42 var(--font-ui);box-shadow:0 10px 30px rgba(0,0,0,.2);pointer-events:none}
+.tip b{color:#ffd2b8;font-weight:600}
+.maptip{position:absolute;z-index:6;pointer-events:none;max-width:270px;padding:9px 12px;border-radius:12px;background:#fff;border:1px solid var(--line-2);box-shadow:var(--shadow-lg);font-size:13.5px;line-height:1.35;color:var(--ink-2)}
+.maptip b{display:block;color:var(--ink);font-weight:600}
+.maptip span{display:block;color:var(--ink-3);font-size:13px}
+.maptip .c{color:var(--accent-ink);font-weight:600;margin-top:3px}
+
+/* Empty search results */
+.empty{grid-column:1/-1;padding:40px 24px;text-align:center;border:1.5px dashed var(--line-2);border-radius:var(--radius);color:var(--ink-2)}
+.empty h3{margin:0 0 8px;font:700 22px/1.2 var(--font-display);letter-spacing:-.02em;color:var(--ink)}
+.empty p{margin:0 0 12px;color:var(--ink-3)}
+.empty .btn{margin-bottom:14px}
+.empty .try-row{margin:6px 0 4px}
+
+/* Thumbnails (shared.js thumbs) */
+.thumb{position:relative;background:var(--sea);overflow:hidden}
+.thumb svg{position:absolute;inset:0;width:100%;height:100%;display:block}
+.thumb use{fill:var(--land);stroke:var(--coast);stroke-width:.8}
+.thumb .ar{fill:var(--accent);fill-opacity:.2;stroke:var(--accent);stroke-width:1.3;stroke-linejoin:round;vector-effect:non-scaling-stroke;transition:fill-opacity .25s}
+.thumb .pad{fill:var(--ink);stroke:#fff;stroke-width:1.6;vector-effect:non-scaling-stroke}
+.thumb .ar.ph-site{fill:var(--ph-site);stroke:var(--ph-site)} .thumb .ar.ph-area{fill:var(--ph-area);stroke:var(--ph-area)}
+.thumb .ar.ph-cor{fill:var(--ph-cor);stroke:var(--ph-cor)} .thumb .ar.ph-dr{fill:var(--ph-dr);stroke:var(--ph-dr)}
+.thumb .ar.ph-far{fill:var(--ph-far);stroke:var(--ph-far)} .thumb .ar.ph-disp{fill:var(--ph-disp);stroke:var(--ph-disp)}
+.thumb .ar.ph-sup{fill:var(--ph-sup);stroke:var(--ph-sup)}
+.thumb .ar.ph-land,.thumb .ar.ph-reent{fill:var(--ret);stroke:var(--ret)}
+.site-tag{position:absolute;left:10px;top:10px;padding:4px 9px;border-radius:99px;background:rgba(253,251,247,.92);font:600 12px/1.2 var(--font-ui);color:var(--ink-2)}
+
+/* Globe: the drawn stand-in, and MapLibre fading in over it */
+.skel{position:absolute;inset:0;width:100%;height:100%;z-index:0;pointer-events:none;transition:opacity .6s}
+.skel.gone{opacity:0}
+.maplibregl-canvas{transition:opacity .6s}
+.maplibregl-map:not(.ready) .maplibregl-canvas{opacity:0}
+.maplibregl-canvas:focus-visible{outline:none}
+
+/* Launch-site markers: the button is the dot; globe.js puts the label on a free side */
+.mk-site{position:relative;width:12px;height:12px;border:0;padding:0;background:none;cursor:pointer}
+.mk-site i{position:absolute;inset:0;border-radius:50%;background:var(--ink);border:2.5px solid #fff;box-shadow:0 0 0 1px var(--ink)}
+.mk-site i::after{content:'';position:absolute;inset:-7px;border-radius:50%;border:1.5px solid var(--accent);animation:ping 2.8s var(--ease) infinite}
+.mk-site::before{content:'';position:absolute;inset:-14px;border-radius:50%}
+.mk-site span{position:absolute;left:18px;top:50%;transform:translateY(-50%);padding:5px 10px;border-radius:99px;background:rgba(253,251,247,.94);border:1px solid var(--line-2);
+  font:600 12.5px/1.2 var(--font-ui);color:var(--ink);white-space:nowrap;box-shadow:0 2px 8px rgba(70,48,20,.12)}
+.mk-site span small{font:inherit;color:var(--ink-3);margin-left:5px}
+.mk-site[data-side=l] span{left:auto;right:18px}
+.mk-site[data-side=t] span{left:50%;top:auto;bottom:18px;transform:translateX(-50%)}
+.mk-site[data-side=b] span{left:50%;top:18px;transform:translateX(-50%)}
+.mk-site[data-side=none] span{visibility:hidden}
+.mk-site:hover span{border-color:var(--ink-2);background:#fff}
+@keyframes ping{0%{transform:scale(.5);opacity:1}80%,100%{transform:scale(1.5);opacity:0}}
+
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+}

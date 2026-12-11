@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How it's made: Taking Notice</title>
+<meta name="robots" content="noindex">
+<meta name="description" content="How public airspace notices become the launch hazard areas on this site, how well that works, what the hour figures mean, and where to download the data.">
+<meta name="color-scheme" content="only light">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Instrument+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="tokens.css">
+<link rel="stylesheet" href="app/base.css">
+<link rel="stylesheet" href="about.css">
+<script type="module" src="about.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+  <a class="brand" href="./" aria-label="Taking Notice home"><svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="15" fill="#231f1b"/><path d="M7 23C11 12 19 8 26 9" fill="none" stroke="#e4572e" stroke-width="2.6" stroke-linecap="round"/><circle cx="7" cy="23" r="2.6" fill="#fbf8f1"/></svg><span>Taking Notice</span></a>
+  <nav class="nav" aria-label="Site">
+    <a href="index.html#launches">Launches</a><a href="map.html">Map</a><a href="about.html" aria-current="page">How it's made</a><a class="pill" href="about.html#download">Get the data</a>
+  </nav>
+  <details class="menu">
+    <summary aria-label="Menu"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 6h14M3 10h14M3 14h14" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></summary>
+    <nav aria-label="Site"><a href="index.html#launches">Launches</a><a href="map.html">Map</a><a href="about.html" aria-current="page">How it's made</a><a href="about.html#download">Get the data</a></nav>
+  </details>
+</header>
+
+<main id="main">
+  <section class="hero" aria-labelledby="h-what">
+    <div class="hero-copy">
+    <p class="eyebrow">How it's made · <span data-f="span">US launches</span></p>
+    <h1 id="h-what">The airspace closed for US rocket launches</h1>
+    <p class="intro">Before a launch, the FAA and other countries publish notices to airmen (NOTAMs) that close or reserve airspace along the rocket's path. We collect them from the FAA's public archive, keep the ones shaped like a launch, and tie each to the launch it was for.</p>
+    </div>
+    <ul class="big3">
+      <li><b data-f="launches">…</b><span>launches</span></li>
+      <li><b data-f="hours">…</b><span>hours the FAA closed or reserved airspace</span></li>
+      <li><b data-f="notices">…</b><span>notices tied to a launch</span></li>
+    </ul>
+    <nav class="toc" aria-label="On this page">
+      <a href="#how">How it works</a><a href="#check">How well</a><a href="#hours">The hours</a><a href="#limits">Limits</a><a href="#download">Get the data</a><a href="#glossary">Glossary</a>
+    </nav>
+  </section>
+
+  <section class="sec" id="how" aria-labelledby="h-how">
+    <div class="sec-head">
+      <h2 id="h-how">How a notice becomes a hazard area</h2>
+      <p>Six steps, all automatic. The steps that find hazard areas never look for mission names, so launches filed under code names are still found.</p>
+    </div>
+    <ol class="funnel" aria-label="What is left after the steps">
+      <li><b data-f="archived">…</b><span>notices in the archive files</span></li>
+      <li><b data-f="notices">…</b><span>kept and tied to a launch</span></li>
+      <li><b data-f="counted">…</b><span>hazard notices that took effect, copies left out</span></li>
+      <li><b data-f="areas">…</b><span>distinct hazard areas: a box posted for two days counts once</span></li>
+    </ol>
+    <ol class="steps">
+      <li class="step">
+        <svg viewBox="0 0 120 80" aria-hidden="true">
+          <rect class="s-sheet" x="30" y="16" width="44" height="54" rx="4"/><rect class="s-sheet" x="38" y="11" width="44" height="54" rx="4"/><rect class="s-sheet" x="46" y="6" width="44" height="54" rx="4"/>
+          <path class="s-faint" d="M53 20h30M53 28h30M53 36h30M53 44h20"/>
+          <circle class="s-acc" cx="88" cy="58" r="12"/><path class="s-white" d="M88 51v12m-5-5 5 5 5-5"/>
+        </svg>
+        <h3><i>1</i>Download the archive</h3>
+        <p>The FAA's public NOTAM archive is searched one centre or foreign region at a time; each search is saved as a spreadsheet, <span data-f="files">many</span> so far.</p>
+      </li>
+      <li class="step">
+        <svg viewBox="0 0 120 80" aria-hidden="true">
+          <rect class="s-sheet" x="14" y="14" width="34" height="24" rx="4"/><rect class="s-sheet" x="14" y="44" width="34" height="24" rx="4"/>
+          <path class="s-line" d="M50 26c12 0 14 15 22 15M50 56c12 0 14-15 22-15"/>
+          <rect class="s-sheet s-on" x="74" y="28" width="34" height="26" rx="4"/><path class="s-faint" d="M80 37h22M80 45h14"/>
+        </svg>
+        <h3><i>2</i>Merge the copies</h3>
+        <p>The archive lists most notices more than once, so each is kept as one record with the earliest cancel time any copy shows.</p>
+      </li>
+      <li class="step k-poly">
+        <svg viewBox="0 0 120 80" aria-hidden="true">
+          <path class="s-poly" d="M22 50 30 24 72 12 100 30 84 62 44 68Z"/>
+          <g class="s-pts"><circle cx="22" cy="50" r="3.5"/><circle cx="30" cy="24" r="3.5"/><circle cx="72" cy="12" r="3.5"/><circle cx="100" cy="30" r="3.5"/><circle cx="84" cy="62" r="3.5"/><circle cx="44" cy="68" r="3.5"/></g>
+        </svg>
+        <h3><i>3</i>Draw the polygon</h3>
+        <p>The coordinates in the text become a shape on the map, arcs drawn as arcs, along with its altitude band and schedule.</p>
+      </li>
+      <li class="step k-shape">
+        <svg viewBox="0 0 120 80" aria-hidden="true">
+          <path class="s-poly" d="M18 62 26 52 104 14 110 26 32 68Z"/>
+          <circle class="s-pad" cx="22" cy="62" r="5"/>
+          <rect class="s-out" x="16" y="12" width="22" height="18" rx="2"/><path class="s-x" d="M13 9 41 33"/>
+        </svg>
+        <h3><i>4</i>Keep launch-shaped areas</h3>
+        <p>Mostly areas with no ceiling that start at a launch pad or point back at a launch site, in a direction rockets fly from there.</p>
+      </li>
+      <li class="step k-link">
+        <svg viewBox="0 0 120 80" aria-hidden="true">
+          <path class="s-axis" d="M10 60h100"/>
+          <rect class="s-win" x="22" y="34" width="34" height="14" rx="3"/><rect class="s-win" x="72" y="34" width="34" height="14" rx="3"/>
+          <path class="s-link" d="M39 30c6-14 44-14 50 0"/>
+          <path class="s-rocket" d="M84 60V16l4-8 4 8v44"/>
+        </svg>
+        <h3><i>5</i>Tie it to a launch</h3>
+        <p>A notice goes to the launch whose liftoff falls in its window; notices that share an ID follow it, so scrubs and backup days stay with the launch that flew.</p>
+      </li>
+      <li class="step k-time">
+        <svg viewBox="0 0 120 80" aria-hidden="true">
+          <rect class="s-bar" x="14" y="18" width="62" height="12" rx="3"/><rect class="s-bar" x="44" y="36" width="60" height="12" rx="3"/>
+          <path class="s-span" d="M14 62h90M14 56v12M104 56v12"/>
+        </svg>
+        <h3><i>6</i>Time it</h3>
+        <p>A notice counts from when it took effect until it was cancelled or ran out; overlapping notices count once and copies not at all.</p>
+      </li>
+    </ol>
+
+    <figure class="example" id="example" hidden>
+      <figcaption><span class="tag">A real notice</span><b id="exTitle"></b><span id="exSub"></span></figcaption>
+      <div class="ex-body">
+        <div>
+          <pre class="ex-text" id="exText"></pre>
+          <ol class="ex-keys" id="exKeys"></ol>
+        </div>
+        <svg class="ex-map" id="exMap" role="img" aria-label="Map of this notice's area"></svg>
+      </div>
+    </figure>
+  </section>
+
+  <section class="sec" id="check" aria-labelledby="h-check">
+    <div class="sec-head">
+      <h2 id="h-check">How well it works</h2>
+      <p>We ran this pipeline and the keyword filter it replaced on every notice archived up to April 2026. 441 of those notices are labelled as launch hazard areas. Later notices have not been tested yet.</p>
+    </div>
+    <div class="duel">
+      <article class="vs win">
+        <h3>This pipeline</h3>
+        <p class="vs-big"><b>99.8%</b> of what it keeps is a real hazard area <small>precision 0.998</small></p>
+        <p class="vs-big"><b>99.1%</b> of the real ones found <small>recall 0.991</small></p>
+        <svg class="waffle" data-found="437" data-missed="4" data-wrong="1" role="img" aria-label="Found 437 of 441, missed 4, wrongly kept 1"></svg>
+        <p class="vs-sum">Found <b>437</b> of 441, missed 4, wrongly kept <b>1</b>.</p>
+      </article>
+      <article class="vs">
+        <h3>Old keyword filter</h3>
+        <p class="vs-big"><b>84.9%</b> of what it keeps is a real hazard area <small>precision 0.849</small></p>
+        <p class="vs-big"><b>91.6%</b> of the real ones found <small>recall 0.916</small></p>
+        <svg class="waffle" data-found="404" data-missed="37" data-wrong="72" role="img" aria-label="Found 404 of 441, missed 37, wrongly kept 72"></svg>
+        <p class="vs-sum">Found <b>404</b> of 441, missed 37, wrongly kept <b>72</b>.</p>
+      </article>
+    </div>
+    <p class="key" aria-hidden="true"><span><i class="w-f"></i>Found</span><span><i class="w-m"></i>Missed</span><span><i class="w-w"></i>Wrongly kept</span></p>
+    <aside class="note">
+      <b>Treat these as optimistic.</b> The labels were made automatically from each notice's text and timing, and no person has checked them yet. The pipeline's thresholds were also tuned while looking at these months. The real test will be a blind sample labelled by hand.
+    </aside>
+  </section>
+
+  <section class="sec" id="hours" aria-labelledby="h-hours">
+    <div class="sec-head">
+      <h2 id="h-hours">What the hour figures mean</h2>
+      <p>Each launch gets three hour figures, each containing the one before. Totals for all <span data-f="launches">…</span> launches:</p>
+    </div>
+    <div class="nest">
+      <div class="nest-row">
+        <div class="nest-lab"><b>TFR hours</b><span>A flight ban was in force (temporary flight restriction): flying is banned unless air traffic control allows it.</span></div>
+        <div class="nest-bar"><i class="b-tfr" data-w="tfr"></i></div>
+        <b class="nest-n" data-f="h-tfr">…</b>
+      </div>
+      <div class="nest-row">
+        <div class="nest-lab"><b>FAA hours</b><span>Adds altitude reservations: air traffic control keeps airliners and other instrument flights out.</span></div>
+        <div class="nest-bar"><i class="b-tfr" data-w="tfr"></i><i class="b-alt" data-w="alt"></i></div>
+        <b class="nest-n" data-f="h-faa">…</b>
+      </div>
+      <div class="nest-row">
+        <div class="nest-lab"><b>All-notice hours</b><span>Adds other countries' notices, which warn pilots rather than ban them.</span></div>
+        <div class="nest-bar"><i class="b-tfr" data-w="tfr"></i><i class="b-alt" data-w="alt"></i><i class="b-for" data-w="for"></i></div>
+        <b class="nest-n" data-f="h-all">…</b>
+      </div>
+    </div>
+    <p class="fine">Hours count hazard areas only, not support-aircraft blocks or advisories. Overlapping notices count once. Scrubbed attempts and backup days left in force count; a copy posted by a second centre does not.</p>
+
+    <h3 class="sub" id="limits">What the data misses</h3>
+    <div class="limits">
+      <article class="lim">
+        <svg viewBox="0 0 48 48" aria-hidden="true"><rect class="s-sheet" x="8" y="6" width="28" height="36" rx="3"/><path class="s-faint" d="M14 16h16M14 23h16"/><path class="s-gap" d="M14 30h7m4 0h5"/><circle class="s-acc" cx="36" cy="36" r="8"/><path class="s-white" d="M36 32v5m0 3v.5"/></svg>
+        <h3>Gaps in the archive</h3>
+        <p>Only the centres and regions that were downloaded are covered. A notice cancelled after its file was downloaded still shows its original end, and a TFR that ran to its end can survive only as a one-line stub with no shape.</p>
+      </article>
+      <article class="lim">
+        <svg viewBox="0 0 48 48" aria-hidden="true"><rect class="s-day" x="4" y="14" width="10" height="20" rx="2"/><rect class="s-day s-on" x="19" y="14" width="10" height="20" rx="2"/><rect class="s-day" x="34" y="14" width="10" height="20" rx="2"/><path class="s-line" d="M24 8v4M24 36v4"/></svg>
+        <h3>Foreign daily slots</h3>
+        <p>Some foreign centres post one window a day for the launch and its backups and leave unused days in force, so all-notice hours include days nobody launched. On <span data-f="foreignDays">several</span> days the only notice in force was a foreign one.</p>
+      </article>
+      <article class="lim">
+        <svg viewBox="0 0 48 48" aria-hidden="true"><path class="s-axis" d="M4 30h40"/><rect class="s-bar" x="4" y="24" width="24" height="12" rx="2"/><rect class="s-out" x="30" y="24" width="14" height="12" rx="2"/><circle class="s-acc" cx="28" cy="12" r="6"/></svg>
+        <h3>Still being collected</h3>
+        <p>Each site's archives reach a different day: <span data-f="coverage">the last launch shown</span>. Later launches are left out for now, and the figures will change as more archives are downloaded.</p>
+      </article>
+    </div>
+  </section>
+
+  <section class="sec" id="download" aria-labelledby="h-dl">
+    <div class="sec-head">
+      <h2 id="h-dl">Get the data</h2>
+      <p>Four files, free to use with credit (see Cite below). Notice text is the issuing authority's. Times are UTC. Built <span data-f="built">recently</span>.</p>
+    </div>
+    <div class="dls">
+      <a class="dl" href="data/download/notams.csv" download data-file="notams.csv">
+        <svg viewBox="0 0 40 40" aria-hidden="true"><rect class="s-sheet" x="6" y="4" width="28" height="32" rx="3"/><path class="s-faint" d="M6 13h28M6 21h28M6 29h28M16 4v32"/></svg>
+        <b>notams.csv</b><span>Every notice kept, one row each: its launch, type, day, times, altitude band, area and full text. <span data-f="unlinked">Some</span> match no launch.</span>
+        <small><span class="rows">…</span> rows · <span class="size">…</span></small><em>Download</em>
+      </a>
+      <a class="dl" href="data/download/launches.csv" download data-file="launches.csv">
+        <svg viewBox="0 0 40 40" aria-hidden="true"><rect class="s-sheet" x="6" y="4" width="28" height="32" rx="3"/><path class="s-faint" d="M6 13h28M6 21h28M6 29h28M16 4v32"/><path class="s-rocket" d="M27 30V14l2-4 2 4v16"/></svg>
+        <b>launches.csv</b><span>One row per launch: notices, areas, warning time and the three hour figures.</span>
+        <small><span class="rows">…</span> rows · <span class="size">…</span></small><em>Download</em>
+      </a>
+      <a class="dl" href="data/download/days.csv" download data-file="days.csv">
+        <svg viewBox="0 0 40 40" aria-hidden="true"><rect class="s-sheet" x="4" y="8" width="32" height="28" rx="3"/><path class="s-faint" d="M4 16h32M12 4v8M28 4v8"/><rect class="s-acc" x="10" y="21" width="7" height="6" rx="1"/></svg>
+        <b>days.csv</b><span>One row per launch and day (the flight, a scrub or a backup day): its outcome and hours.</span>
+        <small><span class="rows">…</span> rows · <span class="size">…</span></small><em>Download</em>
+      </a>
+      <a class="dl" href="data/download/areas.geojson" download data-file="areas.geojson">
+        <svg viewBox="0 0 40 40" aria-hidden="true"><circle class="s-globe" cx="20" cy="20" r="16"/><path class="s-poly" d="M12 24 15 14 28 10 30 20 20 28Z"/></svg>
+        <b>areas.geojson</b><span>The shapes in the counted hazard notices, for a map or GIS tool. A box posted on two days appears twice, so the polygons hold <span data-f="areas">…</span> different areas.</span>
+        <small><span class="rows">…</span> polygons · <span class="size">…</span></small><em>Download</em>
+      </a>
+    </div>
+
+    <details class="fold">
+      <summary>Column guide</summary>
+      <div class="cols">
+        <div>
+          <h3>notams.csv</h3>
+          <dl>
+            <dt>issuer</dt><dd>CARF (FAA altitude reservation), FDC (FAA flight restriction) or ICAO (international format, mostly foreign)</dd>
+            <dt>location</dt><dd>The centre or region that published it, such as ZJX (Jacksonville Center) or MMFR (Mexico)</dd>
+            <dt>notam_number</dt><dd>Such as 11/134. Issuer, location, number and issue time together identify a notice.</dd>
+            <dt>issued, effective, expires</dt><dd>Published, due to take effect, scheduled end</dd>
+            <dt>cancelled, end</dt><dd>When it was cancelled, if it was, and the earlier of cancelled and expires</dd>
+            <dt>kept_as</dt><dd>hazard area, launch support, launch-related notice, return (the spacecraft coming back; not in the launch hours), or unattributed (matches no launch)</dd>
+            <dt>identified_by</dt><dd>The rule that found it, such as "anchored at pad" or "same operation"</dd>
+            <dt>site, operation</dt><dd>The launch site it points at, and a number shared by notices for one operation</dd>
+            <dt>launch, launch_time_utc</dt><dd>The launch it is tied to, empty if none</dd>
+            <dt>role</dt><dd>launch window, scrubbed attempt, after liftoff, "after launch, not cancelled", never active, no matching launch, or return</dd>
+            <dt>type</dt><dd>TFR, ALTRV, foreign or other</dd>
+            <dt>day</dt><dd>0 for the attempt that flew, −1 the day before, 1 a backup day; a range such as 0..5 for daily slots</dd>
+            <dt>ended_by</dt><dd>cancelled before start, cancelled while in force, ran to scheduled end, or unknown (open at download)</dd>
+            <dt>in_force_hours</dt><dd>The published window up to any cancel, or up to the download if still open then</dd>
+            <dt>phase</dt><dd>launch site airspace, launch area, launch corridor, downrange, far downrange, upper-stage disposal or support aircraft; for a return, landing area or reentry corridor</dd>
+            <dt>duplicate_of</dt><dd>For a copy, the notice it copies. Copies are not counted.</dd>
+            <dt>floor_ft, ceiling_ft</dt><dd>The altitude band in feet; UNL means no upper limit</dd>
+            <dt>area_km2, notes, text</dt><dd>Its area, pipeline notes and the full notice text</dd>
+            <dt>archive_location, archive_date, faa_pdf</dt><dd>The FAA archive search our copy came from, and a link to the FAA's PDF of the notice</dd>
+          </dl>
+        </div>
+        <div>
+          <h3>launches.csv</h3>
+          <dl>
+            <dt>launch, launch_time_utc, site</dt><dd>Rocket and mission, liftoff time, launch site</dd>
+            <dt>hazard_notams</dt><dd>Counted notices: hazard areas that took effect, not copies</dd>
+            <dt>distinct_areas</dt><dd>Different polygons among them</dd>
+            <dt>scrubbed_attempt_notams, never_active_notams</dt><dd>Notices for scrubbed attempts, and ones cancelled before they took effect</dd>
+            <dt>first_faa_notice_hours_before</dt><dd>Hours from the first FAA hazard notice for the flight to liftoff</dd>
+            <dt>hours_tfr, hours_faa, hours_in_force</dt><dd>The three hour figures. Overlaps count once.</dd>
+            <dt>hours_return</dt><dd>Hours the spacecraft's return notices were in force, in none of the other figures</dd>
+            <dt>sum_distinct_area_km2</dt><dd>The distinct areas added up, overlaps not removed</dd>
+            <dt>phases, first_foreign_notice_hours_before</dt><dd>Out of date and due to be removed; do not use</dd>
+          </dl>
+          <h3>days.csv</h3>
+          <dl>
+            <dt>launch, launch_time_utc, day</dt><dd>The launch and the day, counted from liftoff</dd>
+            <dt>window_opens_utc</dt><dd>When the day's first window opened</dd>
+            <dt>outcome</dt><dd>flight, scrubbed, called off before window, foreign notice only, backup cancelled, backup left in force, or unknown at download</dd>
+            <dt>notams, notams_in_force</dt><dd>Hazard notices for that day, and how many took effect</dd>
+            <dt>notice_hours_before_window</dt><dd>Hours from the first of them to the window opening</dd>
+            <dt>hours_tfr, hours_faa, hours_in_force</dt><dd>The three hour figures for that day alone</dd>
+          </dl>
+          <h3>areas.geojson</h3>
+          <dl>
+            <dt>geometry</dt><dd>The polygon, longitude and latitude in degrees (WGS 84). The same box issued for two days appears twice.</dd>
+            <dt>properties</dt><dd>issuer, location, notam_number, effective, end, launch, role, phase, identified_by and kept_as (hazard area or return), as in notams.csv</dd>
+          </dl>
+        </div>
+      </div>
+    </details>
+
+    <div class="cite">
+      <div>
+        <h3>Cite</h3>
+        <p>Farkas, J. &amp; McKay, L. <i>Taking Notice</i> (v1.0). 2026. Engineering Space Policy Lab, Georgia Institute of Technology. <a href="https://github.com/FarkasJoseph/taking-notice">github.com/FarkasJoseph/taking-notice</a></p>
+      </div>
+      <div>
+        <h3>Sources</h3>
+        <p>Notices: downloaded from the FAA's <a href="https://notams.aim.faa.gov/notamSearch/">NOTAM Search</a> archive in <span data-f="files">many</span> files, <span data-f="downloaded">over several months</span>. Notices issued by other countries come from those countries' aviation authorities and are shown as published. Each notice on a launch page links to an FAA copy, a PDF the FAA generates from that archive. The links will stop working when the FAA retires NOTAM Search. Liftoff times, pads and missions: <a href="https://ll.thespacedevs.com/docs">Launch Library 2</a> by The Space Devs. Coastlines: <a href="https://www.naturalearthdata.com/">Natural Earth</a>.</p>
+      </div>
+      <div>
+        <h3 id="not-for-navigation">Not for navigation</h3>
+        <p>Taking Notice is a research archive. Do not use it for flight planning or navigation. Notices may be incomplete or out of date, and the site is not an FAA product. Check official sources for current notices.</p>
+      </div>
+      <div>
+        <h3>Corrections</h3>
+        <p>To report a mistake or ask for something to be removed, open an issue at <a href="https://github.com/FarkasJoseph/taking-notice/issues">github.com/FarkasJoseph/taking-notice/issues</a>.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="glossary" aria-labelledby="h-gl">
+    <details class="fold">
+      <summary><h2 id="h-gl">Glossary</h2></summary>
+      <dl class="gloss">
+        <div><dt>NOTAM</dt><dd>Notice to Airmen: a public notice that closes or warns about a block of airspace for set hours.</dd></div>
+        <div><dt>Hazard area</dt><dd>A block of sky where the rocket, a falling stage or debris could be. Hour totals count only these, not support-aircraft blocks or advisories.</dd></div>
+        <div><dt>TFR</dt><dd>Temporary flight restriction (14 CFR 91.143). Flying is banned unless air traffic control allows it.</dd></div>
+        <div><dt>ALTRV</dt><dd>Altitude reservation. Air traffic control keeps instrument flights out; pilots flying by sight are not banned.</dd></div>
+        <div><dt>CARF, FDC, ICAO</dt><dd>Who issued it. CARF is the FAA's altitude reservation office. FDC is the FAA's Flight Data Center, which issues flight restrictions such as TFRs. ICAO marks a notice in international format, mostly from other countries.</dd></div>
+        <div><dt>Centre</dt><dd>An air traffic control centre or foreign region that publishes notices, such as ZJX (Jacksonville Center) or MMFR (Mexico).</dd></div>
+        <div><dt>SFC, UNL</dt><dd>Surface, and unlimited: an area from the ground up with no ceiling.</dd></div>
+        <div><dt>Eastern Range ID</dt><dd>An operation number such as EROP X3393, shared by the FAA's altitude reservations for one Cape launch. TFRs and foreign notices don't carry it.</dd></div>
+        <div><dt>Day 0</dt><dd>The attempt that flew. Day −1 is the day before, day 1 a backup day after.</dd></div>
+        <div><dt>Scrub</dt><dd>An attempt cancelled after its airspace had closed.</dd></div>
+        <div><dt>Called off</dt><dd>An attempt cancelled before its airspace closure took effect.</dd></div>
+        <div><dt>Backup day</dt><dd>A day reserved in case the launch slips. Usually cancelled once the rocket flies.</dd></div>
+        <div><dt>Copy</dt><dd>The same area posted again by another centre it touches. Copies add no hours.</dd></div>
+        <div><dt>Pad</dt><dd>An area over the pad with a ceiling, or one centred within <span data-f="th-near">200</span> km of the pad.</dd></div>
+        <div><dt>Climb</dt><dd>Under the rocket on its way up. Either one long box that starts at the pad and is centred more than <span data-f="th-near">200</span> km out, or a box centred over <span data-f="th-far">1,200</span> km out that opens less than <span data-f="th-delay">30</span> minutes after the launch's last box at the pad.</dd></div>
+        <div><dt>Drop zone</dt><dd>Centred <span data-f="th-near">200</span> to <span data-f="th-far">1,200</span> km from the pad, and not reaching back to it. Usually where the first stage and nose-cone halves come down.</dd></div>
+        <div><dt>Upper stage</dt><dd>Centred over <span data-f="th-far">1,200</span> km out and opening <span data-f="th-delay">30</span> minutes or more after the launch's last box at the pad. Usually where the spent upper stage comes down, one or two orbits after launch.</dd></div>
+        <div><dt>Return</dt><dd>Closed for the spacecraft coming back after the launch. Shown on the map, but adds no launch hours.</dd></div>
+        <div><dt>Support</dt><dd>Starts at <span data-f="th-floor">18,000</span> ft or higher and has a ceiling, wherever it is: room for aircraft supporting the launch. Adds no hours.</dd></div>
+      </dl>
+    </details>
+  </section>
+</main>
+
+<footer class="foot">
+  <p><b>Taking Notice</b> · airspace closed for US rocket launches · times are UTC</p>
+  <p><a href="index.html#launches">Launches</a> · <a href="map.html">Map</a> · <a href="#download">Get the data</a></p>
+</footer>
+</body>
+</html>
