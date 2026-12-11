@@ -188,7 +188,6 @@ async function makeGlobe() {
   const map = new maplibregl.Map({container: el, center: HOME(), zoom: z0(), minZoom: z0() - .5, maxZoom: 6.5, attributionControl: false,
     scrollZoom: false, dragRotate: false, pitchWithRotate: false, touchPitch: false, renderWorldCopies: false, cooperativeGestures: coarse,
     style: baseStyle(world, {a: {type: 'geojson', data: areas}}, [
-      {id: 'a-glow', type: 'line', source: 'a', paint: {'line-color': css('--altrv'), 'line-width': 18, 'line-blur': 16, 'line-opacity': ['case', S2('off'), 0, S2('hot'), .9, .32]}},
       {id: 'a-fill', type: 'fill', source: 'a', paint: {'fill-color': acc, 'fill-opacity': ['case', S2('off'), 0, S2('hot'), .55, .16]}},
       {id: 'a-line', type: 'line', source: 'a', paint: {'line-color': accInk, 'line-width': ['case', S2('hot'), 2.2, .8], 'line-opacity': ['case', S2('off'), 0, S2('hot'), 1, .65]}},
     ])});

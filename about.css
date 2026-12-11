@@ -7,7 +7,7 @@
 /* Base type, the header and the skip link come from app/base.css */
 html{scroll-behavior:smooth;scroll-padding-top:16px}
 /* The warm glow behind the hero is part of the page background, so it can reach the edge without making the page scroll sideways */
-body{line-height:1.55;background:radial-gradient(310px 260px at min(50% + 370px, 100% - 230px) 284px,color-mix(in srgb,var(--altrv) 45%,transparent),transparent) no-repeat,var(--paper)}
+body{line-height:1.55;background:radial-gradient(310px 260px at min(50% + 370px, 100% - 230px) 284px,color-mix(in srgb,var(--accent) 14%,transparent),transparent) no-repeat,var(--paper)}
 figure,ol,ul,dl,dd{margin:0}
 ol,ul{padding:0;list-style:none}
 .top{position:relative;z-index:5;max-width:1440px;margin:0 auto;padding:16px 40px 0}  /* as on the landing page, so the nav stays put */
@@ -190,7 +190,7 @@ svg [class^=s-]{vector-effect:non-scaling-stroke;stroke-linecap:round;stroke-lin
   main{padding:0 18px}
   .foot{width:calc(100% - 36px);margin-top:64px}
   .hero{padding-top:32px}
-  body{background:radial-gradient(310px 260px at calc(100% - 68px) 236px,color-mix(in srgb,var(--altrv) 45%,transparent),transparent) no-repeat,var(--paper)}
+  body{background:radial-gradient(310px 260px at calc(100% - 68px) 236px,color-mix(in srgb,var(--accent) 14%,transparent),transparent) no-repeat,var(--paper)}
   .big3{gap:8px;margin-top:24px}
   .big3 li{padding:14px 12px 12px}
   .big3 b{font-size:clamp(30px,9vw,44px)}

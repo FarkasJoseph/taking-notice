@@ -131,7 +131,7 @@ $('#list').addEventListener('focusin', e => { const b = e.target.closest('.li');
 
 // ---------- Map ----------
 const EMPTY = {type: 'FeatureCollection', features: []};
-const C = {acc: css('--accent'), mut: '#8a8175', ink: css('--ink'), live: css('--live')};
+const C = {acc: css('--accent'), mut: '#777777', ink: css('--ink'), live: css('--live')};
 const B = k => ['boolean', ['feature-state', k], false];
 const fade = v => ['*', ['case', B('hot'), 0, B('dim'), .2, 1], v];  // hovered areas are drawn by the hot- layers; the rest fade
 const pc = ['match', ['get', 'p'], ...PHASES.flatMap(p => [p.k, css('--ph-' + p.c)]), C.mut];
@@ -306,7 +306,7 @@ const ICON = {
   foreign: '<svg viewBox="0 0 16 16"><circle cx="8" cy="8" r="5.5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M2.5 8h11M8 2.5c2 2.2 2 8.8 0 11M8 2.5c-2 2.2-2 8.8 0 11" fill="none" stroke="currentColor" stroke-width="1.2"/></svg>',
   ret: '<svg viewBox="0 0 16 16"><path d="M8 2v8.5M4.6 7.3L8 10.7l3.4-3.4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M3.5 13.5h9" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>',
 };
-const OUTC = {flight: C.acc, scrub: css('--tfr'), called: C.mut, backup: '#cfc3ae', foreign: css('--foreign'), ret: css('--ret')};
+const OUTC = {flight: C.acc, scrub: css('--tfr'), called: C.mut, backup: css('--line-2'), foreign: css('--foreign'), ret: css('--ret')};
 // "Ship 42's return to Starbase"; how is the word "return", plain or as a glossary term
 const retName = (how = 'return') => `${esc(cur.return.craft)}’s ${how} to ${esc(SITE[cur.return.where] || cur.return.where)}`;
 // A day when only the spacecraft's return was in force shows as its return, not as an empty backup day

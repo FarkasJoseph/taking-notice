@@ -14,7 +14,7 @@ button{cursor:pointer}
 
 /* Header: brand on the left, nav on the right; a menu button on narrow screens */
 .top{display:flex;align-items:center;justify-content:space-between;gap:16px}
-.brand{display:inline-flex;align-items:center;gap:10px;min-height:44px;color:var(--ink);text-decoration:none;font:700 20px/1 var(--font-display);letter-spacing:-.02em}
+.brand{display:inline-flex;align-items:center;gap:10px;min-height:44px;color:var(--gt-gold-dark);text-decoration:none;font:700 20px/1 var(--font-display);letter-spacing:-.02em}
 .brand svg{width:30px;height:30px;flex:none}
 .nav{display:flex;align-items:center;gap:4px}
 .nav a,.menu nav a{display:inline-flex;align-items:center;min-height:40px;padding:0 13px;border-radius:99px;color:var(--ink-2);text-decoration:none;font:600 15px/1 var(--font-ui)}
@@ -36,10 +36,10 @@ button{cursor:pointer}
   border:1.5px solid var(--line-2);background:#fff;color:var(--ink);cursor:pointer;transition:transform .15s,box-shadow .15s,border-color .15s,background .15s}
 .btn:hover{border-color:var(--ink-2);transform:translateY(-1px)}
 .btn svg{width:16px;height:16px}
-.btn.primary{background:var(--accent-ink);border-color:var(--accent-ink);color:#fff;box-shadow:0 6px 18px rgba(194,65,12,.26)}
-.btn.primary:hover{box-shadow:0 10px 24px rgba(194,65,12,.32)}
+.btn.primary{background:var(--accent-ink);border-color:var(--accent-ink);color:#fff;box-shadow:0 6px 18px rgba(108,96,54,.26)}
+.btn.primary:hover{box-shadow:0 10px 24px rgba(108,96,54,.32)}
 .btn.sm{min-height:40px;padding:0 16px;font-size:14px}
-.rb{width:44px;height:44px;border-radius:50%;border:1px solid rgba(35,31,27,.12);background:rgba(253,251,247,.96);box-shadow:var(--shadow);
+.rb{width:44px;height:44px;border-radius:50%;border:1px solid rgba(38,38,38,.12);background:rgba(255,255,255,.96);box-shadow:var(--shadow);
   display:grid;place-items:center;font:500 22px/1 var(--font-ui);color:var(--ink-2);padding:0;transition:background .15s,transform .15s var(--ease)}
 .rb svg{width:20px;height:20px}
 .rb:hover{background:#fff;transform:scale(1.05);color:var(--ink)}
@@ -52,13 +52,13 @@ button{cursor:pointer}
 .seg{display:inline-flex;gap:3px;padding:3px;background:var(--paper-2);border:1px solid var(--line);border-radius:12px}
 .seg button{min-height:36px;padding:0 13px;border:1px solid transparent;border-radius:9px;background:none;font:600 14px/1 var(--font-ui);color:var(--ink-3);white-space:nowrap;transition:background .15s,color .15s}
 .seg button:hover{background:rgba(255,255,255,.7);color:var(--ink)}
-.seg button[aria-pressed=true],.seg button[aria-selected=true]{background:#fff;color:var(--ink);border-color:var(--line-2);box-shadow:0 1px 3px rgba(70,48,20,.08)}
+.seg button[aria-pressed=true],.seg button[aria-selected=true]{background:#fff;color:var(--ink);border-color:var(--line-2);box-shadow:0 1px 3px rgba(38,38,38,.08)}
 @media (pointer:coarse),(max-width:640px){ .seg button,.chip{min-height:40px} }
 
 /* Terms explain themselves on hover, focus or tap */
 .term{display:inline;border:0;padding:0;background:none;font:inherit;color:inherit;cursor:help;text-decoration:underline dotted 1.5px;text-decoration-color:var(--accent);text-underline-offset:3px}
-.tip{position:fixed;z-index:200;max-width:290px;padding:10px 12px;border-radius:12px;background:var(--ink);color:#fbf7f0;font:500 13.5px/1.42 var(--font-ui);box-shadow:0 10px 30px rgba(0,0,0,.2);pointer-events:none}
-.tip b{color:#ffd2b8;font-weight:600}
+.tip{position:fixed;z-index:200;max-width:290px;padding:10px 12px;border-radius:12px;background:var(--ink);color:#f7f5ee;font:500 13.5px/1.42 var(--font-ui);box-shadow:0 10px 30px rgba(0,0,0,.2);pointer-events:none}
+.tip b{color:#dfe7ef;font-weight:600}
 .maptip{position:absolute;z-index:6;pointer-events:none;max-width:270px;padding:9px 12px;border-radius:12px;background:#fff;border:1px solid var(--line-2);box-shadow:var(--shadow-lg);font-size:13.5px;line-height:1.35;color:var(--ink-2)}
 .maptip b{display:block;color:var(--ink);font-weight:600}
 .maptip span{display:block;color:var(--ink-3);font-size:13px}
@@ -82,7 +82,7 @@ button{cursor:pointer}
 .thumb .ar.ph-far{fill:var(--ph-far);stroke:var(--ph-far)} .thumb .ar.ph-disp{fill:var(--ph-disp);stroke:var(--ph-disp)}
 .thumb .ar.ph-sup{fill:var(--ph-sup);stroke:var(--ph-sup)}
 .thumb .ar.ph-land,.thumb .ar.ph-reent{fill:var(--ret);stroke:var(--ret)}
-.site-tag{position:absolute;left:10px;top:10px;padding:4px 9px;border-radius:99px;background:rgba(253,251,247,.92);font:600 12px/1.2 var(--font-ui);color:var(--ink-2)}
+.site-tag{position:absolute;left:10px;top:10px;padding:4px 9px;border-radius:99px;background:rgba(255,255,255,.92);font:600 12px/1.2 var(--font-ui);color:var(--ink-2)}
 
 /* Globe: the drawn stand-in, and MapLibre fading in over it */
 .skel{position:absolute;inset:0;width:100%;height:100%;z-index:0;pointer-events:none;transition:opacity .6s}
@@ -96,8 +96,8 @@ button{cursor:pointer}
 .mk-site i{position:absolute;inset:0;border-radius:50%;background:var(--ink);border:2.5px solid #fff;box-shadow:0 0 0 1px var(--ink)}
 .mk-site i::after{content:'';position:absolute;inset:-7px;border-radius:50%;border:1.5px solid var(--accent);animation:ping 2.8s var(--ease) infinite}
 .mk-site::before{content:'';position:absolute;inset:-14px;border-radius:50%}
-.mk-site span{position:absolute;left:18px;top:50%;transform:translateY(-50%);padding:5px 10px;border-radius:99px;background:rgba(253,251,247,.94);border:1px solid var(--line-2);
-  font:600 12.5px/1.2 var(--font-ui);color:var(--ink);white-space:nowrap;box-shadow:0 2px 8px rgba(70,48,20,.12)}
+.mk-site span{position:absolute;left:18px;top:50%;transform:translateY(-50%);padding:5px 10px;border-radius:99px;background:rgba(255,255,255,.94);border:1px solid var(--line-2);
+  font:600 12.5px/1.2 var(--font-ui);color:var(--ink);white-space:nowrap;box-shadow:0 2px 8px rgba(38,38,38,.12)}
 .mk-site span small{font:inherit;color:var(--ink-3);margin-left:5px}
 .mk-site[data-side=l] span{left:auto;right:18px}
 .mk-site[data-side=t] span{left:50%;top:auto;bottom:18px;transform:translateX(-50%)}

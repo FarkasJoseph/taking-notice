@@ -7,7 +7,7 @@ const line = c => ({type: 'Feature', properties: {}, geometry: {type: 'LineStrin
 const GRAT = {type: 'FeatureCollection', features: []};
 for (let x = -180; x < 180; x += 15) GRAT.features.push(line(Array.from({length: 33}, (_, i) => [x, -80 + i * 5])));
 for (let y = -75; y <= 75; y += 15) GRAT.features.push(line(Array.from({length: 73}, (_, i) => [-180 + i * 5, y])));
-const GRAT_COLOR = 'rgba(60,90,80,.09)';
+const GRAT_COLOR = 'rgba(51,51,51,.08)';
 
 // The pages load MapLibre with async so their data can arrive first; this waits for it
 export const mapLib = () => window.maplibregl ? Promise.resolve() : new Promise((ok, no) => {
@@ -19,7 +19,7 @@ export const mapLib = () => window.maplibregl ? Promise.resolve() : new Promise(
 // No tiles and no glyph server: the basemap is assets/world.json and every label is an HTML marker
 export function baseStyle(world, sources = {}, layers = []) {
   return {version: 8, projection: {type: 'globe'},
-    sky: {'sky-color': css('--paper'), 'horizon-color': css('--paper-2'), 'fog-color': css('--paper'), 'atmosphere-blend': ['interpolate', ['linear'], ['zoom'], 0, .6, 4, .35, 7, 0]},
+    sky: {'sky-color': css('--paper'), 'horizon-color': css('--paper-2'), 'fog-color': css('--paper'), 'atmosphere-blend': 0},
     sources: {w: {type: 'geojson', data: world}, g: {type: 'geojson', data: GRAT}, ...sources},
     layers: [
       {id: 'bg', type: 'background', paint: {'background-color': css('--sea')}},
