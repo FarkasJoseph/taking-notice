@@ -9,7 +9,3 @@ This repo holds only the built site. The pipeline code that turns the archives i
 ## Not for navigation
 
 Taking Notice is a research archive. Do not use it for flight planning or navigation. Notices may be incomplete or out of date, and the site is not an FAA product. Check official sources for current notices.
-
-## Cite
-
-Farkas, J. & McKay, L. *Taking Notice* (v1.0). 2026. Engineering Space Policy Lab, Georgia Institute of Technology. https://github.com/FarkasJoseph/taking-notice
