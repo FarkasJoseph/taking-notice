@@ -18,7 +18,7 @@
   --shadow-lg:0 18px 50px rgba(38,38,38,.14),0 2px 6px rgba(38,38,38,.06);
   --ease:cubic-bezier(.2,.72,.2,1);
   /* Hazard-area phases, one colour per group (GROUPS in common.js). Names match the c field of PHASES in common.js. */
-  --ph-site:#b3261e; --ph-area:var(--ph-site); --ph-cor:var(--ph-far); --ph-dr:#c48a00;
+  --ph-site:#b3261e; --ph-area:var(--ph-site); --ph-cor:var(--ph-far); --ph-dr:#2f9e5b;
   --live:#2563eb;
   --ph-far:#1f7a8c; --ph-disp:#4f5bd5; --ph-sup:#7a7f87; --ph-unk:#7a7f87;
   /* A spacecraft's return, after the launch: one colour for both its phases */

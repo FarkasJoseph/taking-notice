@@ -66,7 +66,7 @@ button{cursor:pointer}
 
 /* Empty search results */
 .empty{grid-column:1/-1;padding:40px 24px;text-align:center;border:1.5px dashed var(--line-2);border-radius:var(--radius);color:var(--ink-2)}
-.empty h3{margin:0 0 8px;font:700 22px/1.2 var(--font-display);letter-spacing:-.02em;color:var(--ink)}
+.empty h3{margin:0 0 8px;font:600 22px/1.2 var(--font-display);letter-spacing:-.02em;color:var(--ink)}
 .empty p{margin:0 0 12px;color:var(--ink-3)}
 .empty .btn{margin-bottom:14px}
 .empty .try-row{margin:6px 0 4px}
