@@ -31,8 +31,6 @@ $('#stats').innerHTML = [
   [num(areas.features.length), term('hazard', 'hazard areas')],
   [`${(lead / 24).toFixed(1)} days`, `median ${term('lead', 'warning')} before liftoff`],
 ].map(([v, c]) => `<li><b>${v}</b><span>${c}</span></li>`).join('');
-$('#footNote').innerHTML = `<b>Taking Notice</b> collects the airspace notices (${term('notam', 'NOTAMs')}) published for US rocket launches from ${fDL(sp.first)} to ${fDL(sp.last)}. Hours are FAA hours. Times are UTC.` +
-  (sp.through ? ' <a href="about.html#limits">Recent launches may be missing.</a>' : '');
 
 // ---------- Stories ----------
 const T = thumbs(world);
