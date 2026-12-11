@@ -1,6 +1,6 @@
 // Landing page: a globe of every hazard area, the headline numbers, four stories, and a finder of launch cards.
 // Every card and story opens that launch on the map page (map.html#<id>), the one launch view.
-import {$, esc, fD, fDL, fDay, t, num, hrs, pl, signed, median, SITE, MONTHS, monthKey} from '../common.js';
+import {$, esc, getJSON, fD, fDL, fDay, t, num, hrs, pl, signed, median, SITE, MONTHS, monthKey} from '../common.js';
 import {loadData, span, stories, parseQ, textOK, dayHits, emptyHTML, term, initTips, initMenu, thumbs, reduce, vehicle, css} from './shared.js';
 import {baseStyle, skeleton, reveal, siteMarkers, mapLib} from './globe.js';
 
@@ -36,9 +36,16 @@ $('#footNote').innerHTML = `<b>Taking Notice</b> collects the airspace notices (
 
 // ---------- Stories ----------
 const T = thumbs(world);
-$('#picks').innerHTML = stories(data).map(p => `<a class="pick" href="${launchLink(p.l.id)}">` +
-  `<div class="thumb">${T.svg(p.l._feats.map(f => ({r: f.geometry.coordinates[0], c: f.properties.p})), p.l.pad_ll, {w: 320, h: 200, pf: .3, min: 4})}<span class="site-tag">${esc(SITE[p.l.site])}</span></div>` +
+const pickSvg = (l, shapes) => T.svg(shapes, l.pad_ll, {w: 320, h: 200, pf: .3, min: 4});
+const picks = stories(data);
+$('#picks').innerHTML = picks.map(p => `<a class="pick" href="${launchLink(p.l.id)}">` +
+  `<div class="thumb">${pickSvg(p.l, p.l._feats.map(f => ({r: f.geometry.coordinates[0], c: f.properties.p})))}<span class="site-tag">${esc(SITE[p.l.site])}</span></div>` +
   `<div class="pb"><span class="fact">${p.n}<small>${p.u}</small></span><span class="what">${p.what}</span><span class="who"><span><b>${esc(p.l.mission)}</b> · ${fD(p.l._t)}</span><span class="go" aria-hidden="true">→</span></span></div></a>`).join('');
+// A return story shows the areas that closed for the craft's way back, which only the launch's own file has
+picks.forEach((p, i) => p.ret && getJSON(`data/launch/${p.l.id}.json`).then(D => {
+  const on = new Set(D.notams.filter(n => n.kept_as === 'return' && n.in_force_hours).flatMap(n => n.areas));
+  $('svg', $('#picks').children[i]).outerHTML = pickSvg(p.l, D.areas.filter(a => on.has(a.id)).map(a => ({r: a.coords, c: a.phase})));
+}));
 
 // ---------- Finder ----------
 // Each facet counts launches under every other active filter, so a count never promises what a click can't deliver.

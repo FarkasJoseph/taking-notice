@@ -54,7 +54,10 @@ svg [class^=s-]{vector-effect:non-scaling-stroke;stroke-linecap:round;stroke-lin
 .s-axis{stroke:var(--ink-3);stroke-width:1.5}
 .s-win{fill:color-mix(in srgb,var(--k) 18%,transparent);stroke:var(--k);stroke-width:1.5}
 .s-link{fill:none;stroke:var(--k);stroke-width:2;stroke-dasharray:4 4}
+.s-scrub{stroke-dasharray:3 3}
 .s-rocket{fill:var(--ink)}
+.s-port{fill:var(--card)}
+.s-flame{fill:var(--accent)}
 .s-bar{fill:color-mix(in srgb,var(--k,var(--accent)) 28%,transparent);stroke:var(--k,var(--accent));stroke-width:1.5}
 .s-span{fill:none;stroke:var(--k);stroke-width:2.5}
 .s-day{fill:var(--paper-2);stroke:var(--ink-3);stroke-width:1.5}

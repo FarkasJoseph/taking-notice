@@ -94,10 +94,11 @@
       </li>
       <li class="step k-link">
         <svg viewBox="0 0 120 80" aria-hidden="true">
-          <path class="s-axis" d="M10 60h100"/>
-          <rect class="s-win" x="22" y="34" width="34" height="14" rx="3"/><rect class="s-win" x="72" y="34" width="34" height="14" rx="3"/>
-          <path class="s-link" d="M39 30c6-14 44-14 50 0"/>
-          <path class="s-rocket" d="M84 60V16l4-8 4 8v44"/>
+          <path class="s-axis" d="M6 68h108"/>
+          <rect class="s-win s-scrub" x="12" y="54" width="42" height="10" rx="3"/><rect class="s-win" x="64" y="54" width="44" height="10" rx="3"/>
+          <path class="s-link" d="M33 50c0-14 24-22 40-20"/>
+          <path class="s-flame" d="M82 47 86 56 90 47Z"/>
+          <path class="s-rocket" d="M86 15C91 20 92 27 92 35V45H80V35C80 27 81 20 86 15ZM80 35 75 42V47L80 45ZM92 35 97 42V47L92 45Z"/><circle class="s-port" cx="86" cy="28" r="2.4"/>
         </svg>
         <h3><i>5</i>Tie it to a launch</h3>
         <p>A notice goes to the launch whose liftoff falls in its window; notices that share an ID follow it, so scrubs and backup days stay with the launch that flew.</p>
@@ -198,7 +199,6 @@
   <section class="sec" id="download" aria-labelledby="h-dl">
     <div class="sec-head">
       <h2 id="h-dl">Get the data</h2>
-      <p>Four files, free to use with credit (see Cite below). Notice text is the issuing authority's. Times are UTC. Built <span data-f="built">recently</span>.</p>
     </div>
     <div class="dls">
       <a class="dl" href="data/download/notams.csv" download data-file="notams.csv">
@@ -283,12 +283,8 @@
 
     <div class="cite">
       <div>
-        <h3>Cite</h3>
-        <p>Farkas, J. &amp; McKay, L. <i>Taking Notice</i> (v1.0). 2026. Engineering Space Policy Lab, Georgia Institute of Technology. <a href="https://github.com/FarkasJoseph/taking-notice">github.com/FarkasJoseph/taking-notice</a></p>
-      </div>
-      <div>
         <h3>Sources</h3>
-        <p>Notices: downloaded from the FAA's <a href="https://notams.aim.faa.gov/notamSearch/">NOTAM Search</a> archive in <span data-f="files">many</span> files, <span data-f="downloaded">over several months</span>. Notices issued by other countries come from those countries' aviation authorities and are shown as published. Each notice on a launch page links to an FAA copy, a PDF the FAA generates from that archive. The links will stop working when the FAA retires NOTAM Search. Liftoff times, pads and missions: <a href="https://ll.thespacedevs.com/docs">Launch Library 2</a> by The Space Devs. Coastlines: <a href="https://www.naturalearthdata.com/">Natural Earth</a>.</p>
+        <p>Notices: downloaded from the FAA's <a href="https://notams.aim.faa.gov/notamSearch/">NOTAM Search</a> archive in <span data-f="files">many</span> files, <span data-f="downloaded">over several months</span>. Notices issued by other countries come from those countries' aviation authorities and are shown as published. Each notice on a launch page links to the FAA's own PDF of it, generated from that archive. The links will stop working when the FAA retires NOTAM Search. Liftoff times, pads and missions: <a href="https://ll.thespacedevs.com/docs">Launch Library 2</a> by The Space Devs. Coastlines: <a href="https://www.naturalearthdata.com/">Natural Earth</a>.</p>
       </div>
       <div>
         <h3 id="not-for-navigation">Not for navigation</h3>

@@ -1,5 +1,5 @@
 // Data, search, glossary tooltips and small SVG maps shared by the landing page (home.js) and the map (map.js).
-import {$, esc, getJSON, t, fD, fDay, num, MONTHS, SITE, state, phase, GROUPS} from '../common.js';
+import {$, esc, getJSON, t, fD, fDay, num, hrs, MONTHS, SITE, state, phase, GROUPS} from '../common.js';
 
 export const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
 export const css = k => getComputedStyle(document.documentElement).getPropertyValue(k).trim();
@@ -43,20 +43,19 @@ export function span(meta, L) {
   return {first: L[0]._t, last: L.at(-1)._t, through: c.length ? through : ''};
 }
 
-// Four launches worth opening first: two showcase launches, and two records found in the data.
-// n and u make the big number, head is the short label for small cards, what the sentence for big ones.
+// Four launches worth opening first: three showcase launches, and a record found in the data.
+// n and u make the big number, head is the short label for small cards, what the sentence for big ones; ret draws the return's areas.
 export function stories({L, byId}) {
-  let far = null, farKm = 0;
-  for (const l of L) for (const f of l._feats) if (f.properties.km > farKm) { farKm = f.properties.km; far = l; }
-  const km = num(farKm);
   const big = L.reduce((a, l) => l.sum_distinct_area_km2 > a.sum_distinct_area_km2 ? l : a);
-  const s10 = byId.get('2025-11-09-starlink-group-10-51'), s6b = byId.get('2025-11-17-sentinel-6b');
+  const s15 = byId.get('2026-10-23-starlink-group-15-15'), s6b = byId.get('2025-11-17-sentinel-6b'), f15 = byId.get('2026-11-13-starlink-group-31-2-starship-flight-15');
   const vs = s6b ? L.filter(x => x.site === s6b.site) : [], vk = vs.filter(x => x.hours_tfr > 0).length;
+  const r = f15?.return;
   return [
-    s10?._scrub && {l: s10, n: 1 + s10._scrub, u: 'tries', head: 'Scrubbed, then flew', what: `${term('scrub', 'Scrubbed')} after its airspace had closed, then flew the next night.`},
+    s15?._scrub && {l: s15, n: 1 + s15._scrub, u: 'tries', head: 'Scrubbed three times', what: `${term('scrub', 'Scrubbed')} three days running after its airspace was reserved, then flew on the fourth.`},
     s6b && !s6b.hours_tfr && {l: s6b, n: 0, u: 'h under a flight ban', head: 'Airspace reserved',
       what: `${SITE[s6b.site]} launches rarely get a ${term('tfr', 'flight ban')} (${vk} of ${vs.length}). The FAA ${term('altrv', 'reserves the airspace')} instead.`},
-    far && {l: far, n: km, u: 'km out', head: 'Farthest hazard area', what: 'No other launch had a hazard area this far from its pad.'},
+    r && {l: f15, n: hrs(r.hours), u: 'h closed for its return', head: 'Closed again for the return', ret: true,
+      what: `${esc(r.craft)} came back to ${SITE[r.where] || esc(r.where)} the next day, and its ${term('ret', 'return')} closed airspace again from the Pacific across Mexico.`},
     big && {l: big, n: (big.sum_distinct_area_km2 / 1e6).toFixed(1) + 'M', u: 'km²', head: 'Most sky covered', what: 'The largest total hazard area of any launch.'},
   ].filter(Boolean);
 }

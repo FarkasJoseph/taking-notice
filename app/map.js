@@ -36,7 +36,7 @@ const filtered = () => !!(S.q.trim() || S.site || S.month || spot);
 // ---------- Panel: season view ----------
 const sp = span(meta, L);
 $('#season-range').textContent = `US rocket launches · ${MON3(L[0].time)} ${L[0].time.slice(0, 4)} to ${MON3(L.at(-1).time)} ${L.at(-1).time.slice(0, 4)}`;
-$('#built').innerHTML = `Built ${fD(t(meta.built))} from the FAA ${term('notam', 'NOTAM')} archive. ${sp.through ? 'Recent launches may be missing. ' : ''}<a href="about.html">Method, limits and how to cite</a>`;
+$('#built').innerHTML = `Built ${fD(t(meta.built))} from the FAA ${term('notam', 'NOTAM')} archive. ${sp.through ? 'Recent launches may be missing. ' : ''}<a href="about.html">Method and limits</a>`;
 $('#q-hint').innerHTML = 'Try ' + TRY.slice(0, 4).map(s => `<button type="button" class="chip" data-q="${s}">${s}</button>`).join('');
 let countTok = 0;
 function countTo(el, v) {
@@ -494,7 +494,7 @@ function renderNotices() {
       (open ? `<div class="more"><dl><dt>Kind</dt><dd>${esc(ty.l)}</dd><dt>Issued</dt><dd>${fD(t(n.issued))} ${fHM(t(n.issued))} UTC, by ${esc(cname(n.location))}</dd>` +
         `<dt>Altitude</dt><dd>${ft(n.floor_ft)} to ${ft(n.ceiling_ft)}</dd><dt>Times</dt><dd>${slots}</dd><dt>Ended</dt><dd>${esc(ENDED[n.ended_by] || n.ended_by || '')}${n.duplicate_of ? ` · ${term('copy', 'repost')} of ${esc(n.duplicate_of)}, counted once` : ''}</dd></dl>` +
         `<pre>${esc(n.text || '(No text in the archive.)')}</pre>${n.text ? `<button type="button" class="chip copy" data-copy="${esc(n.id)}">Copy text</button>` : ''}` +
-        `<a class="chip copy" href="${esc(n.faa_pdf)}" target="_blank" rel="noopener" title="The FAA's PDF of this notice, from its NOTAM Search archive">FAA copy</a></div>` : '') + '</li>';
+        `<a class="chip copy" href="${esc(n.faa_pdf)}" target="_blank" rel="noopener" title="The FAA's PDF of this notice, from its NOTAM Search archive">Open on FAA.gov</a></div>` : '') + '</li>';
   }).join('') || '<li class="none">No notice covers this day.</li>';
 }
 function setTab(k) {
