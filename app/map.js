@@ -1,6 +1,6 @@
 // The map page. The map fills the screen; one floating panel holds either the season (overview and finder) or one launch
 // (map.html#<launch id>), and the dock at the bottom replays time: the whole season, or one day of a launch around liftoff.
-import {$, esc, getJSON, t, fD, fDay, fHM, num, hrs, pl, signed, median, SITE, MONTHS, local, orbitOf, TYPES, ENDED, PHASES, phase} from '../common.js';
+import {$, esc, getJSON, t, fD, fDay, fHM, num, hrs, pl, signed, median, SITE, MONTHS, local, orbitOf, TYPES, ENDED, PHASES, phase, US, cshort, who} from '../common.js';
 import {loadData, span, parseQ, textOK, emptyHTML, TRY, TERMS, term, initTips, initMenu, thumbs, reduce, css, abbr, vehicle, km2} from './shared.js';
 import {baseStyle, skeleton, reveal, siteMarkers, mapLib} from './globe.js';
 
@@ -15,27 +15,31 @@ try { data = await loadData(); } catch (e) {
   $('#hero-lead').textContent = `The data did not load (${e.message}). Serve the site folder over http and reload.`;
   throw e;
 }
-const {meta, areas, world, L, byId, cname} = data;
+const {meta, areas, world, L, countries: COUNTRIES, middle, byId, cname} = data;
 const T = thumbs(world);
 const phc = p => css('--ph-' + phase(p).c);
 const near = f => !/far|disposal/.test(f.properties.p);
-const SITES = Object.keys(meta.sites).filter(s => L.some(l => l.site === s)).sort((a, b) => L.filter(l => l.site === b).length - L.filter(l => l.site === a).length);
+// US sites first, then by country, busiest first within each
+const SITES = Object.keys(meta.sites).filter(s => L.some(l => l.site === s))
+  .sort((a, b) => COUNTRIES.indexOf(meta.site_country[a]) - COUNTRIES.indexOf(meta.site_country[b]) || L.filter(l => l.site === b).length - L.filter(l => l.site === a).length);
 const MKEYS = [...new Set(L.map(l => l.time.slice(0, 7)))].sort();
 const MON3 = k => MONTHS[+k.slice(5, 7) - 1].slice(0, 3);
 const mname = k => MONTHS[+k.slice(5, 7) - 1] + ' ' + k.slice(0, 4);
 const big = v => v >= 100 ? num(v) : hrs(v);
 
 // ---------- Filter state ----------
-const S = {q: '', site: '', month: '', sort: 'new'};
+// The country is a scope rather than a filter: the map opens on US launches, '' means every country
+const S = {q: '', country: US, site: '', month: '', sort: 'new'};
+const inScope = l => !S.country || l.country === S.country;
 let Q = parseQ(''), shown = L.slice(), spot = null;  // spot: ids of the launches under a clicked point of the map
-const others = (l, skip) => (skip === 'site' || !S.site || l.site === S.site) && (skip === 'month' || !S.month || l.time.startsWith(S.month));
+const others = (l, skip) => (skip === 'country' || !S.country || l.country === S.country) && (skip === 'site' || !S.site || l.site === S.site) && (skip === 'month' || !S.month || l.time.startsWith(S.month));
 const pass = (l, skip) => others(l, skip) && textOK(Q, l) && (!spot || spot.has(l.id));
-const ORDER = {new: (a, b) => b._t - a._t, old: (a, b) => a._t - b._t, faa: (a, b) => b.hours_faa - a.hours_faa || b._t - a._t};
+const ORDER = {new: (a, b) => b._t - a._t, old: (a, b) => a._t - b._t, faa: (a, b) => b._h - a._h || b._t - a._t};
 const filtered = () => !!(S.q.trim() || S.site || S.month || spot);
 
 // ---------- Panel: season view ----------
 const sp = span(meta, L);
-$('#season-range').textContent = `US rocket launches · ${MON3(L[0].time)} ${L[0].time.slice(0, 4)} to ${MON3(L.at(-1).time)} ${L.at(-1).time.slice(0, 4)}`;
+const seasonRange0 = `${MON3(L[0].time)} ${L[0].time.slice(0, 4)} to ${MON3(L.at(-1).time)} ${L.at(-1).time.slice(0, 4)}`;
 $('#built').innerHTML = `Built ${fD(t(meta.built))} from the FAA ${term('notam', 'NOTAM')} archive. ${sp.through ? 'Recent launches may be missing. ' : ''}<a href="about.html">Method and limits</a>`;
 $('#q-hint').innerHTML = 'Try ' + TRY.slice(0, 4).map(s => `<button type="button" class="chip" data-q="${s}">${s}</button>`).join('');
 let countTok = 0;
@@ -52,48 +56,68 @@ function countTo(el, v) {
   };
   requestAnimationFrame(step);
 }
+// The launches the big number counts: the US ones shown (FAA hours), or with none of those, the others (any notice)
+const heroSet = () => shown.some(l => l._us) || !shown.length ? shown.filter(l => l._us) : shown;
+const sumH = ls => ls.reduce((a, l) => a + l._h, 0);
+const countries = ls => { const cs = [...new Set(ls.map(l => l.country))]; return cs.length > 2 ? cs.length + ' countries' : cs.join(' and '); };
 function renderHero() {
-  const n = shown.length, faa = shown.reduce((a, l) => a + l.hours_faa, 0), tfr = shown.reduce((a, l) => a + l.hours_tfr, 0);
-  const who = !filtered() ? `${n} launches` : `${n === 1 ? 'This launch' : n + ' launches'}${S.site ? ' from ' + SITE[S.site] : ''}${S.month ? ' in ' + mname(S.month) : ''}${spot ? ' at this spot' : ''}${S.q.trim() && n !== 1 ? ` matching “${esc(S.q.trim())}”` : ''}`;
-  $('#hero-lead').innerHTML = `${who} had airspace ${term('faa', 'closed or reserved')} by the FAA for`;
-  countTo($('#hero-n'), faa);
-  $('#hero-cap').innerHTML = `${big(tfr)} h of it under a flight ban (${term('tfr', 'TFR')})`;
-  const nA = shown.reduce((a, l) => a + l._feats.length, 0), lead = shown.map(l => l.first_faa_notice_hours_before).filter(x => x != null);
+  $('#season-range').textContent = `${!S.country ? 'Rocket launches' : S.country === US ? 'US rocket launches' : 'Rocket launches from ' + S.country} · ${seasonRange0}`;
+  const hs = heroSet(), n = hs.length, rest = shown.filter(l => !hs.includes(l)), us = !hs.length || hs[0]._us;
+  const where = `${S.site ? (S.site === 'Sea' ? ' at sea' : ' from ' + SITE[S.site]) : ''}${S.month ? ' in ' + mname(S.month) : ''}${spot ? ' at this spot' : ''}${S.q.trim() && n !== 1 ? ` matching “${esc(S.q.trim())}”` : ''}`;
+  const what = us ? (n === 1 ? 'This US launch' : n + ' US launches') : (n === 1 ? 'This launch' : n + ' launches') + ' from ' + esc(countries(hs));
+  $('#hero-lead').innerHTML = us ? `${what}${filtered() ? where : ''} had airspace ${term('faa', 'closed or reserved')} by the FAA for`
+    : `${what}${where} had a ${term('allh', 'hazard area in force')} for`;
+  countTo($('#hero-n'), sumH(hs));
+  if (us) {
+    $('#hero-cap').innerHTML = `${big(hs.reduce((a, l) => a + l.hours_tfr, 0))} h of it under a flight ban (${term('tfr', 'TFR')})` +
+      (rest.length ? `<span class="not">Not counted: ${pl(rest.length, 'launch', 'launches')} from ${esc(countries(rest))} in the list below</span>` : '');
+  } else {
+    // Each country's hours, summed over the launches; a launch's countries overlap, so these add up to more than the total
+    const by = {};
+    for (const l of hs) for (const [c, h] of l.hours_by_country) by[c] = (by[c] || 0) + h;
+    $('#hero-cap').innerHTML = 'Notices from ' + Object.entries(by).sort((a, b) => b[1] - a[1]).map(([c, h]) => `${esc(who(c))} ${big(h)} h`).join(' · ');
+  }
+  const nA = hs.reduce((a, l) => a + l._feats.length, 0), lead = hs.map(l => l._lead).filter(x => x != null);
   $('#facts').innerHTML = [
-    [n, '', n === 1 ? 'launch' : 'launches'],
+    [n, '', us ? (n === 1 ? 'US launch' : 'US launches') : n === 1 ? 'launch' : 'launches'],
     [num(nA), '', term('hazard', 'hazard areas')],
-    lead.length ? [(median(lead) / 24).toFixed(1), 'days', 'median ' + term('lead', 'warning')] : ['–', '', 'median warning'],
+    lead.length ? [(median(lead) / 24).toFixed(1), 'days', 'median ' + term(us ? 'lead' : 'lead2', 'warning')] : ['–', '', 'median warning'],
   ].map(([v, u, k]) => `<div class="fact"><b>${v}${u ? `<small>${u}</small>` : ''}</b><span>${k}</span></div>`).join('');
 }
 
 // Site picture cards: every hazard area near that site's pads, laid over each other
 const siteThumb = Object.fromEntries(SITES.map(s => [s, T.svg(L.filter(l => l.site === s).flatMap(l => l._feats.filter(near).map(f => f.geometry.coordinates[0])), meta.sites[s], {w: 168, h: 78, pf: .08, min: 4})]));
+function renderCountries() {
+  $('#countries').innerHTML = [...COUNTRIES, ''].map(c => `<option value="${esc(c)}"${S.country === c ? ' selected' : ''}>${c ? esc(c) : 'All countries'} · ` +
+    `${L.filter(l => (!c || l.country === c) && pass(l, 'country')).length}</option>`).join('');
+}
 function renderSites() {
-  $('#sites').innerHTML = SITES.map(s => {
+  $('#sites').innerHTML = SITES.filter(s => !S.country || meta.site_country[s] === S.country).map(s => {
     const n = L.filter(l => l.site === s && pass(l, 'site')).length, on = S.site === s;
     return `<button type="button" class="site thumb" data-site="${s}" aria-pressed="${on}" ${!n && !on ? 'disabled' : ''} aria-label="${esc(SITE[s])}, ${pl(n, 'launch', 'launches')}">${siteThumb[s]}<span class="nm">${esc(SITE[s])}</span><span class="ct">${n}</span></button>`;
   }).join('');
 }
 function renderMonths() {
-  const tot = Object.fromEntries(MKEYS.map(k => [k, L.filter(l => l.time.startsWith(k)).length])), max = Math.max(...Object.values(tot));
+  const tot = Object.fromEntries(MKEYS.map(k => [k, L.filter(l => inScope(l) && l.time.startsWith(k)).length])), max = Math.max(1, ...Object.values(tot));
   $('#months').innerHTML = MKEYS.map(k => {
-    const n = L.filter(l => l.time.startsWith(k) && pass(l, 'month')).length, on = S.month === k, h = Math.max(14, tot[k] / max * 54);
-    return `<button type="button" class="mo" data-m="${k}" aria-pressed="${on}" aria-label="${mname(k)}: ${pl(n, 'launch', 'launches')}"><span class="bar ${n / tot[k] * h < 14 ? 'sh' : ''}" style="height:${h}px"><i style="height:${n / tot[k] * 100}%"></i><b>${n}</b></span><span>${MON3(k)}</span></button>`;
+    const n = L.filter(l => l.time.startsWith(k) && pass(l, 'month')).length, on = S.month === k, h = Math.max(14, tot[k] / max * 54), f = tot[k] ? n / tot[k] : 0;
+    return `<button type="button" class="mo" data-m="${k}" aria-pressed="${on}" aria-label="${mname(k)}: ${pl(n, 'launch', 'launches')}"><span class="bar ${f * h < 14 ? 'sh' : ''}" style="height:${h}px"><i style="height:${f * 100}%"></i><b>${n}</b></span><span>${MON3(k)}</span></button>`;
   }).join('');
 }
 function renderList() {
   const n = shown.length;
-  $('#count').innerHTML = filtered() ? `${n} of ${L.length} launches<button type="button" class="linkish" data-clear>Clear</button>` : `All ${n} launches`;
+  const scope = L.filter(inScope).length;
+  $('#count').innerHTML = filtered() ? `${n} of ${scope} launches<button type="button" class="linkish" data-clear>Clear</button>` : `All ${n} launches`;
   if (!n) { $('#list').innerHTML = `<li>${emptyHTML(S.q, L, l => others(l))}</li>`; return; }
-  const maxH = Math.max(...L.map(l => l.hours_faa)), byMonth = S.sort !== 'faa';
+  const maxH = Math.max(...L.filter(inScope).map(l => l._h)), byMonth = S.sort !== 'faa';
   let out = '', cur = '';
   for (const l of shown) {
     const m = l.time.slice(0, 7);
     if (byMonth && m !== cur) { cur = m; out += `<li class="mhead" aria-hidden="true">${mname(m)}</li>`; }
-    const sc = (l._foreign.length === l.centres.length ? 'No FAA notice · ' : '') + (l._scrub ? `<em>${pl(l._scrub, 'scrub')}</em> · ` : '');
+    const sc = (l._foreign.length === l.centres.length ? (l._us ? 'No FAA notice · ' : `No notice from ${esc(l.country)} · `) : '') + (l._scrub ? `<em>${pl(l._scrub, 'scrub')}</em> · ` : '');
     out += `<li><button type="button" class="li" data-id="${l.id}"><span class="dt"><b>${new Date(l._t).getUTCDate()}</b><small>${MON3(l.time)}</small></span>` +
-      `<span class="tx"><b>${esc(l.mission)}</b><small>${sc}${esc(vehicle(l.vehicle))} · ${esc(SITE[l.site])}</small></span>` +
-      `<span class="hv"><b>${hrs(l.hours_faa)}<small>h</small></b><i><s style="width:${l.hours_faa / maxH * 100}%"></s></i></span></button></li>`;
+      `<span class="tx"><b>${esc(l.mission)}</b><small>${sc}${esc(vehicle(l.vehicle))} · ${esc(SITE[l.site])}, ${esc(cshort(l.country))}</small></span>` +
+      `<span class="hv${l._us ? '' : ' f'}" data-tip="${l._us ? 'FAA hours' : 'Hours under any notice: ' + esc(l.hours_by_country.map(([c, h]) => `${who(c)} ${hrs(h)} h`).join(', '))}"><b>${hrs(l._h)}<small>h</small></b><i><s style="width:${l._h / maxH * 100}%"></s></i></span></button></li>`;
   }
   $('#list').innerHTML = out;
 }
@@ -101,19 +125,28 @@ function renderList() {
 function apply({fit = true} = {}) {
   Q = parseQ(S.q);
   shown = L.filter(l => pass(l)).sort(ORDER[S.sort]);
-  renderHero(); renderSites(); renderMonths(); renderList();
+  renderHero(); renderCountries(); renderSites(); renderMonths(); renderList();
   $$('#sort button').forEach(b => b.setAttribute('aria-pressed', b.dataset.s === S.sort));
   if (mapReady && !cur) { seasonMap(); paintAll(); if (fit) fitSeason(); }
   seasonDock();
   writeHash();
 }
 let booted = false;
-const filterHash = () => { const p = new URLSearchParams(Object.entries(S).filter(([k, v]) => v && !(k === 'sort' && v === 'new'))); return p.size ? '#?' + p : ''; };
+const filterHash = () => {
+  const p = new URLSearchParams(Object.entries(S).filter(([k, v]) => v && k !== 'country' && !(k === 'sort' && v === 'new')));
+  if (S.country !== US) p.set('country', S.country || 'all');
+  return p.size ? '#?' + p : '';
+};
 function writeHash() { if (!cur && booted) history.replaceState(null, '', location.pathname + filterHash()); }
 
 const setQ = q => { $('#q').value = S.q = q; apply(); };
 const clear = () => { spot = null; Object.assign(S, {q: '', site: '', month: ''}); $('#q').value = ''; apply(); };
 $('#q').addEventListener('input', e => { S.q = e.target.value; apply(); });
+$('#countries').addEventListener('change', e => {
+  S.country = e.target.value;
+  if (S.country && S.site && meta.site_country[S.site] !== S.country) S.site = '';
+  apply();
+});
 $('#sites').addEventListener('click', e => { const b = e.target.closest('.site'); if (b) { S.site = S.site === b.dataset.site ? '' : b.dataset.site; apply(); $(`.site[data-site="${b.dataset.site}"]`).focus(); } });
 $('#months').addEventListener('click', e => { const b = e.target.closest('.mo'); if (b) { S.month = S.month === b.dataset.m ? '' : b.dataset.m; apply(); $(`.mo[data-m="${b.dataset.m}"]`).focus(); } });
 $('#sort').addEventListener('click', e => { const b = e.target.closest('button'); if (b) { S.sort = b.dataset.s; apply({fit: false}); } });
@@ -177,7 +210,8 @@ function padding() {
 }
 const dur = instant => reduce || instant ? 0 : 1100;
 // Fit shapes into the free part of the screen. cameraForBounds frames them on a flat map and comes out too tight on the globe,
-// so we measure where the points land and correct the zoom and centre (twice: the globe is not linear).
+// so we measure where the points land and correct the zoom and centre. The globe is not linear: two rounds left wide
+// launches such as BlueBird 7 partly off screen, six settle.
 function fitRings(rings, {maxZoom = 7, instant = false} = {}) {
   const pts = rings.flat();
   if (!pts.length) return;
@@ -189,7 +223,7 @@ function fitRings(rings, {maxZoom = 7, instant = false} = {}) {
   if (innerHeight - P.top - P.bottom < 2 * m + 40) return;  // the sheet covers the map: nothing to fit into
   map.setPadding({top: 0, right: 0, bottom: 0, left: 0});  // cameraForBounds adds the map's own padding to P
   map.jumpTo({...map.cameraForBounds(b, {padding: P, maxZoom}), padding: P});
-  for (let i = 0; i < 2; i++) {
+  for (let i = 0; i < 6; i++) {
     let x0 = Infinity, y0 = Infinity, x1 = -Infinity, y1 = -Infinity;
     for (const c of pts) { const q = map.project(c); x0 = Math.min(x0, q.x); x1 = Math.max(x1, q.x); y0 = Math.min(y0, q.y); y1 = Math.max(y1, q.y); }
     const k = Math.min((innerWidth - P.left - P.right - 2 * m) / Math.max(1, x1 - x0), (innerHeight - P.top - P.bottom - 2 * m) / Math.max(1, y1 - y0));
@@ -200,7 +234,7 @@ function fitRings(rings, {maxZoom = 7, instant = false} = {}) {
   map.easeTo({...cam, bearing: 0, pitch: 0, padding: P, duration: dur(instant)});
 }
 // The landing view: the whole globe, centred in the space the panel and dock leave free
-function overview(center = [-84, 22]) {
+function overview(center = S.country && S.country !== US ? middle(S.country) : [-84, 22]) {
   const p = padding(), w = innerWidth - p.left - p.right, h = innerHeight - p.top - p.bottom;
   return {center, zoom: Math.log2(Math.max(140, Math.min(w, h) * .92) / 149), bearing: 0, pitch: 0, padding: p};
 }
@@ -245,7 +279,7 @@ async function makeMap() {
       map.getCanvas().style.cursor = ls.length ? 'pointer' : '';
       if (!ls.length) { mt.hidden = true; hotLaunch(null); return; }
       hotLaunch(ls[0].id);
-      mt.innerHTML = `<b>${esc(ls[0].mission)}</b><span>${fD(ls[0]._t)} · ${esc(SITE[ls[0].site])}</span>${ls.length > 1 ? `<span>and ${pl(ls.length - 1, 'more launch', 'more launches')} here</span>` : ''}<span class="c">${ls.length > 1 ? 'Click to list them' : 'Click to open'}</span>`;
+      mt.innerHTML = `<b>${esc(ls[0].mission)}</b><span>${fD(ls[0]._t)} · ${esc(SITE[ls[0].site])}, ${esc(cshort(ls[0].country))}</span>${ls.length > 1 ? `<span>and ${pl(ls.length - 1, 'more launch', 'more launches')} here</span>` : ''}<span class="c">${ls.length > 1 ? 'Click to list them' : 'Click to open'}</span>`;
       placeTip(mt, e.originalEvent.clientX, e.originalEvent.clientY);
     } else if (D) {
       const mk = e.originalEvent.target.closest?.('.mk-l'), as = mk ? [mk.dataset.a] : selAt(e.point);  // a nudged marker sits off its own area
@@ -273,7 +307,7 @@ async function makeMap() {
   });
   map.on('movestart', () => { mt.hidden = true; });
   map.on('moveend', () => cur && declutter());
-  sites = siteMarkers(map, SITES.map(s => ({key: s, ll: meta.sites[s], label: SITE[s], n: L.filter(l => l.site === s).length})), s => { S.site = S.site === s ? '' : s; apply(); });
+  sites = siteMarkers(map, SITES.map(s => ({key: s, ll: meta.sites[s], label: SITE[s], n: L.filter(l => l.site === s).length})), s => { S.site = S.site === s ? '' : s; if (S.country && meta.site_country[s] !== S.country) S.country = meta.site_country[s]; apply(); });
   await new Promise(r => map.on('load', r));
   mapReady = true;
   paintAll();
@@ -288,7 +322,7 @@ let cur = null, D = null;
 const cache = new Map();
 const areaOf = k => D.areas.find(a => a.id === k) || {id: k, phase: '', area_km2: 0, centroid_km: 0, bearing_from_pad: 0};
 const compass = b => ['N', 'NE', 'E', 'SE', 'S', 'SW', 'W', 'NW'][Math.round(((b % 360) + 360) % 360 / 45) % 8];
-const dayDate = d => d.day === 0 ? cur._t : t(d.opens);
+const dayDate = d => !d || d.day === 0 ? cur._t : t(d.opens);  // a launch with no hazard notice has no days
 const OUT = {
   'flight': ['flight', 'Flew', 'Launched this day.'],
   'scrubbed': ['scrub', 'Scrub', TERMS.scrub[1]],
@@ -310,7 +344,7 @@ const OUTC = {flight: C.acc, scrub: css('--tfr'), called: C.mut, backup: css('--
 // "Ship 42's return to Starbase"; how is the word "return", plain or as a glossary term
 const retName = (how = 'return') => `${esc(cur.return.craft)}’s ${how} to ${esc(SITE[cur.return.where] || cur.return.where)}`;
 // A day when only the spacecraft's return was in force shows as its return, not as an empty backup day
-const outOf = d => !(d.hours_in_force > 0) && returnHours(d.day) > 0
+const outOf = d => !d ? ['backup', '', ''] : !(d.hours_in_force > 0) && returnHours(d.day) > 0
   ? ['ret', 'Return', `${cur.return.craft} came back this day. Its areas are not launch closures and add no launch hours.`]
   : OUT[d.outcome] || ['backup', d.outcome, ''];
 const P = {day: 0, t: null, letter: null, tab: 'areas'};  // launch view state: day, playhead (null = whole day), notice filter
@@ -394,12 +428,14 @@ function closeLaunch() {
 
 function renderLaunch() {
   const l = cur, T0 = l._t;
-  $('#l-eyebrow').textContent = `${vehicle(l.vehicle)} · ${abbr(l.pad)}, ${SITE[l.site]}`;
+  $('#l-eyebrow').textContent = `${vehicle(l.vehicle)} · ${abbr(l.pad)}, ${l.site === 'Sea' || l.pad.includes(SITE[l.site]) ? '' : SITE[l.site] + ', '}${l.country}`;
   $('#l-title').textContent = l.mission;
   $('#l-when').innerHTML = `<b>${fD(T0)}, ${fHM(T0)} UTC</b><span>${esc(local(T0, l.site))} · ${esc(orbitOf(l))}</span>`;
   $('#l-status').hidden = l.status === 'Launch Successful';
   $('#l-status').textContent = l.status === 'Launch Failure' ? 'This launch failed.' : l.status;
-  $('#l-n').textContent = hrs(l.hours_faa);
+  $('#l-n').textContent = hrs(l._h);
+  if (!l._us) return renderForeignHours(l);
+  $('#l-split').hidden = false;
   const nd = D.days.filter(d => d.hours_faa > 0).length;
   $('#l-cap').innerHTML = `${term('faa', 'closed or reserved by the FAA')}${nd > 1 ? `, across ${nd} days` : ''}`;
   // Shares from the rounded figures, so the parts add up to the big number
@@ -408,23 +444,50 @@ function renderLaunch() {
   $('#l-split').innerHTML = parts.map(([c, v]) => v > .05 ? `<i style="background:${c};flex-grow:${v}"></i>` : '').join('');
   $('#l-splitkey').innerHTML = parts.filter(([, v], i) => v > .05 || i === 0).map(([c, v, k]) => `<li style="--c:${c}">${k} <b>${hrs(v)} h</b></li>`).join('') +
     (forn > .05 ? `<li class="plain">Plus ${hrs(forn)} h when only a ${term('foreign', 'foreign notice')} was in force, not counted.</li>` : '') +
+    afterLine(l) +
     (l.return ? `<li class="plain">Plus ${hrs(l.return.hours)} h for ${retName(term('ret', 'return'))}, not counted.</li>` : '');
   // A zero needs a reason beside it, or it reads as a bug
   const same = L.filter(x => x.site === l.site), k = same.filter(x => x.hours_tfr > 0).length, s = esc(SITE[l.site]);
   const twin = same.find(x => x !== l && x.hours_tfr > 0 && Math.abs(x._t - l._t) < 12 * HOUR);
   const zero = !l.hours_faa ? `No FAA notice for this launch was found in the archive, only a ${term('foreign', 'foreign notice')}, which adds no FAA hours.`
     : l.hours_tfr ? ''
+    : same.length === 1 ? `No ${term('tfr', 'flight ban')} for the only ${s} launch here: the FAA ${term('altrv', 'reserved the airspace')} instead.`
     : k / same.length < .5 ? `${s} launches rarely get a ${term('tfr', 'flight ban')} (${k} of ${same.length}). The FAA ${term('altrv', 'reserves the airspace')} instead.`
     : `No ${term('tfr', 'flight ban')} is tied to this launch, though ${k} of ${same.length} ${s} launches had one. ` +
       (twin ? `${esc(twin.mission)} lifted off the same night, and a ban over both may be counted under that launch.` : 'A ban for it may survive in the archive only as a one-line record with no shape.');
   $('#l-zero').hidden = !zero;
   $('#l-zero').innerHTML = zero;
-  const w = l.first_faa_notice_hours_before, a2 = l.sum_distinct_area_km2;
+  renderFacts(l);
+}
+// Time in force on the days after the flight day, mostly backup days left open. Part of hours_in_force, so it is
+// inside a non-US headline but not a US one (FAA hours), and the wording says which.
+const afterLine = l => { const h = hrs(l.hours_after_flight_day);
+  return !(l.hours_after_flight_day >= .05) ? '' : `<li class="plain">${l._us ? `Notices of any country stayed in force ${h} h` : `Of these hours, ${h} h were`} on the days after it flew.</li>`; };
+// A launch from outside the US: hours under any country's notice, then each country's
+function renderForeignHours(l) {
+  const nd = D.days.filter(d => d.hours_in_force > 0).length, home = l.hours_by_country.some(([c]) => c === l.country);
+  $('#l-cap').innerHTML = `with a ${term('allh', 'hazard area in force')}${nd > 1 ? `, across ${nd} days` : ''}`;
+  $('#l-split').hidden = true;
+  $('#l-splitkey').innerHTML = l.hours_by_country.map(([c, h]) => `<li style="--c:var(${c === l.country ? '--accent' : '--foreign'})">${esc(who(c))} notices <b>${hrs(h)} h</b></li>`).join('') +
+    (l.hours_by_country.length > 1 ? '<li class="plain">Where two countries’ areas were in force at once, the total counts that time once.</li>' : '') +
+    afterLine(l) +
+    (l.return ? `<li class="plain">Plus ${hrs(l.return.hours)} h for ${retName(term('ret', 'return'))}, not counted.</li>` : '');
+  const zero = !l.hours_by_country.length ? `No hazard area for this launch took effect, only ${pl(D.notams.length, 'notice')} that ${D.notams.length === 1 ? 'warns' : 'warn'} pilots without closing airspace.`
+    : !home ? `No notice from ${esc(l.country)} for this launch was found in the archive. Its areas come from other countries’ notices.` : '';
+  $('#l-zero').hidden = !zero;
+  $('#l-zero').innerHTML = zero;
+  renderFacts(l);
+}
+function renderFacts(l) {
+  const w = l._lead, a2 = l.sum_distinct_area_km2;
   $('#l-facts').innerHTML = [
-    [w == null ? '–' : w >= 48 ? (w / 24).toFixed(1) : Math.round(w), w == null ? '' : w >= 48 ? 'days' : 'h', term('lead', 'warning')],
+    [w == null ? '–' : w >= 48 ? (w / 24).toFixed(1) : Math.round(w), w == null ? '' : w >= 48 ? 'days' : 'h', term(l._us ? 'lead' : 'lead2', 'warning')],
     [l.distinct_areas, '', term('hazard', l.distinct_areas === 1 ? 'counted area' : 'counted areas')],
     [km2(a2), 'km²', 'total area'],
   ].map(([v, u, k2]) => `<div class="fact"><b>${v}${u ? `<small>${u}</small>` : ''}</b><span>${k2}</span></div>`).join('');
+  renderRest(l);
+}
+function renderRest(l) {
   const base = `data/launch/${encodeURIComponent(l.id)}`;
   $('#l-dl').innerHTML = `Download this launch: <a href="${base}.csv" download>CSV</a> · <a href="${base}.geojson" download>GeoJSON</a> · <a href="${base}.json">JSON</a>`;
   navButtons();
@@ -438,11 +501,12 @@ function navButtons() { const {list, i} = shownIdx(); $('#prev').disabled = i <=
 function step(dir) { if (!cur) return; const {list, i} = shownIdx(), n = list[i + dir]; if (n) go(n.id); }
 
 function renderDays() {
+  $('#l-days').previousElementSibling.hidden = !D.days.length;  // a launch with no hazard notice has no days
   $('#l-days').innerHTML = D.days.map(d => {
-    const [cls, lab, tip] = outOf(d);
-    const h = d.hours_faa > 0 ? hrs(d.hours_faa) + ' h' : d.hours_in_force > 0 ? hrs(d.hours_in_force) + ' h' : cls === 'ret' ? hrs(returnHours(d.day)) + ' h' : '–';
-    return `<button type="button" class="day ${cls}${d.notams_in_force || cls === 'ret' ? '' : ' dim'}" data-d="${d.day}" aria-pressed="${P.day === d.day}" data-tip="${esc(tip)}" aria-label="Day ${signed(d.day)}, ${fDay(dayDate(d))}: ${esc(lab)}. ${h === '–' ? 'Nothing took effect.' : h + ' closed.'}">` +
-      `<span class="dn">DAY ${signed(d.day)}</span><span class="ic">${ICON[cls]}</span><span class="dd">${fDay(dayDate(d))}</span><span class="oc">${lab}</span><span class="hb">${h}</span></button>`;
+    const [cls, lab, tip] = outOf(d), at = dayDate(d);
+    const h = cur._us && d.hours_faa > 0 ? hrs(d.hours_faa) + ' h' : d.hours_in_force > 0 ? hrs(d.hours_in_force) + ' h' : cls === 'ret' ? hrs(returnHours(d.day)) + ' h' : '–';
+    return `<button type="button" class="day ${cls}${d.notams_in_force || cls === 'ret' ? '' : ' dim'}" data-d="${d.day}" aria-pressed="${P.day === d.day}" data-tip="${esc(tip)}" aria-label="Day ${signed(d.day)}, ${fDay(at)} ${fHM(at)} UTC: ${esc(lab)}. ${h === '–' ? 'Nothing took effect.' : h + ' closed.'}">` +
+      `<span class="dn">DAY ${signed(d.day)}</span><span class="ic">${ICON[cls]}</span><span class="dd">${fDay(at)}</span><span class="tm">${fHM(at)}</span><span class="oc">${lab}</span><span class="hb">${h}</span></button>`;
   }).join('');
 }
 const lettersOnDay = d => new Set(D.notams.filter(n => n.slots.some(s => s.day === d)).flatMap(n => n.areas || []));
@@ -459,7 +523,8 @@ const onAt = (k, T0) => D.notams.some(n => (n.areas || []).includes(k) && n.slot
 // Why an area adds no hours, shown in place of its phase
 const whyNot = a => { const k = new Set(D.notams.filter(n => (n.areas || []).includes(a.id)).map(n => n.kept_as));
   return k.has('hazard area') ? 'Cancelled before it took effect' : k.has('launch support') ? 'Support aircraft' : 'Advisory, not a closure'; };
-const foreignOnly = a => D.notams.filter(n => (n.areas || []).includes(a.id)).every(n => n.type === 'foreign');
+// Every notice for the area came from a country other than the launching one
+const foreignOnly = a => D.notams.filter(n => (n.areas || []).includes(a.id)).every(n => meta.centres[n.location]?.country !== cur.country);
 function renderAreas() {
   // In number order, group by group. The whole row is one button; the group name sits above it so its glossary tip still works.
   $('#l-areas').innerHTML = D.areas.map((a, i) => { const counted = a.counts_as_hazard || a.return;
@@ -469,7 +534,9 @@ function renderAreas() {
   liveMarks();
 }
 // The notice's kind: the export's type (TFR, ALTRV, foreign, other), else who issued it
-const kind = n => TYPES[n.type] || {s: n.type || n.issuer || '?', l: n.type || n.issuer || ''};
+// For a launch from outside the US, the country that posted it: its own country's or another's
+const kind = n => !cur._us ? {s: who(meta.centres[n.location]?.country), l: `Notice from ${meta.centres[n.location]?.country === US ? 'the FAA' : meta.centres[n.location]?.country}`, c: meta.centres[n.location]?.country === cur.country ? 'home' : 'foreign'}
+  : TYPES[n.type] || {s: n.type || n.issuer || '?', l: n.type || n.issuer || ''};
 function noticeStatus(n) {
   if (n.duplicate_of) return ['', 'Repost'];
   if (P.t != null && n.slots.some(s => s.in_force && t(s.in_force[0]) <= P.t && P.t < t(s.in_force[1]))) return ['on', 'In force now'];
@@ -489,7 +556,7 @@ function renderNotices() {
   $('#l-notams').innerHTML = list.map(n => {
     const [c, s] = noticeStatus(n), ty = kind(n), open = openN.has(n.id);
     const slots = n.slots.map(x => `Day ${signed(x.day)}: ${fDay(t(x.start))} ${fHM(t(x.start))}–${fHM(t(x.end))}${x.in_force ? '' : ' (not used)'}`).join('<br>');
-    return `<li class="nt" data-n="${esc(n.id)}"><button type="button" aria-expanded="${open}"><span class="ty ${esc(n.type || '')}">${esc(ty.s)}</span>` +
+    return `<li class="nt" data-n="${esc(n.id)}"><button type="button" aria-expanded="${open}"><span class="ty ${esc(ty.c || n.type || '')}">${esc(ty.s)}</span>` +
       `<span class="id">${esc(n.id)}<small>${esc(cname(n.location))}${(n.areas || []).length ? ' · area ' + n.areas.join(', ') : ''}${n.kept_as === 'return' ? ' · return' : ''}</small></span><span class="st ${c}" data-st="${esc(n.id)}"${n.duplicate_of ? ' data-term="copy"' : ''}>${s}</span></button>` +
       (open ? `<div class="more"><dl><dt>Kind</dt><dd>${esc(ty.l)}</dd><dt>Issued</dt><dd>${fD(t(n.issued))} ${fHM(t(n.issued))} UTC, by ${esc(cname(n.location))}</dd>` +
         `<dt>Altitude</dt><dd>${ft(n.floor_ft)} to ${ft(n.ceiling_ft)}</dd><dt>Times</dt><dd>${slots}</dd><dt>Ended</dt><dd>${esc(ENDED[n.ended_by] || n.ended_by || '')}${n.duplicate_of ? ` · ${term('copy', 'repost')} of ${esc(n.duplicate_of)}, counted once` : ''}</dd></dl>` +
@@ -552,14 +619,30 @@ function hotArea(k, ks) {
 // The map frames the launch's own areas, or on the day of its return the return areas in force that day
 const retDay = () => outOf(D.days.find(d => d.day === P.day))[0] === 'ret';
 const framed = () => retDay() ? D.areas.filter(a => a.return && inForceHours(a.id, P.day) > 0) : D.areas.filter(a => !a.return);
+// Rings with their longitudes taken the short way round, when that span fits on a globe: a Kuaizhou from Jiuquan
+// whose boxes lie off Tahiti frames across 180°, not across the rest of the world. Wider spans keep their own longitudes.
+function shortWay(rings) {
+  const w = lon => ((lon + 180) % 360 + 360) % 360 - 180, lons = rings.flat().map(c => w(c[0])).sort((a, b) => a - b);
+  let gap = lons[0] + 360 - lons.at(-1), from = lons[0];  // the widest stretch with nothing in it; the frame starts after it
+  for (let i = 1; i < lons.length; i++) if (lons[i] - lons[i - 1] > gap) { gap = lons[i] - lons[i - 1]; from = lons[i]; }
+  return 360 - gap > 150 ? rings : rings.map(r => r.map(([lon, lat]) => [w(lon) < from ? w(lon) + 360 : w(lon), lat]));
+}
 function isWide() {
-  const lons = framed().flatMap(a => a.coords.map(c => c[0])).concat(cur.pad_ll[0]);
-  return Math.max(...lons) - Math.min(...lons) > 150;
+  const lons = shortWay(framed().map(a => a.coords).concat([[cur.pad_ll]])).flat().map(c => c[0]);
+  // An area over 13,000 km (about 120°) from the pad puts it or the pad at the globe's edge or behind it
+  return Math.max(...lons) - Math.min(...lons) > 150 || framed().some(a => a.centroid_km > 13000);
 }
 // A launch spread that wide can't fit above a phone's sheet, so there we frame the pad and its near areas
 function fitLaunch(instant) {
   const as = isWide() && phone.matches ? framed().filter(a => !/far|disposal/.test(a.phase)) : framed();
-  fitRings(as.map(a => a.coords).concat([[cur.pad_ll]]), {maxZoom: 7.5, instant});
+  fitRings(shortWay(as.map(a => a.coords).concat([[cur.pad_ll]])), {maxZoom: 7.5, instant});
+  map.isMoving() ? map.once('moveend', rewrap) : rewrap();
+}
+// On a flat map MapLibre keeps each marker on the world copy nearest where it last drew it, so after the switch from the
+// globe one can sit on a copy under the panel. Move each to the copy nearest the centre, forgetting that last spot.
+function rewrap() {
+  const c = map.getCenter().lng;
+  for (const m of markers) { const p = m.getLngLat(); m._flatPos = null; m.setLngLat([p.lng + 360 * Math.round((c - p.lng) / 360), p.lat]); }
 }
 // Areas spread round the world (Starship's land off Australia) can't share one side of a globe with the pad, so show those flat
 function frameLaunch(instant) {
@@ -652,13 +735,13 @@ function seasonDock() {
   if (mapReady) setStates('all', 'live', new Set());
 }
 function seasonClock() {
-  const ls = seasonT == null ? shown : shown.filter(l => l._t <= seasonT), h = ls.reduce((a, l) => a + l.hours_faa, 0);
+  const hs = heroSet(), ls = seasonT == null ? hs : hs.filter(l => l._t <= seasonT), h = sumH(ls);
   if (seasonT == null) {
     $('#clock-a').textContent = S.month ? mname(S.month) : `${MON3(MKEYS[0])} ${MKEYS[0].slice(0, 4)} – ${MON3(MKEYS.at(-1))} ${MKEYS.at(-1).slice(0, 4)}`;
     $('#clock-b').textContent = S.month ? 'Replay this month' : 'Replay every launch';
   } else {
     $('#clock-a').textContent = fD(seasonT);
-    $('#clock-b').textContent = `${pl(ls.length, 'launch', 'launches')} · ${big(h)} h so far`;
+    $('#clock-b').textContent = `${pl(ls.length, hs[0]?._us ? 'US launch' : 'launch', hs[0]?._us ? 'US launches' : 'launches')} · ${big(h)} h so far`;
   }
   scrub.setAttribute('aria-valuetext', $('#clock-a').textContent);
 }
@@ -690,7 +773,7 @@ function launchDock() {
   [R0, R1] = launchRange();
   const ch = $('#chapters');
   ch.hidden = false;
-  ch.innerHTML = D.days.map(d => { const [cls, lab] = outOf(d); return `<button type="button" data-d="${d.day}" aria-pressed="${d.day === P.day}" style="--c:${OUTC[cls]}"><i></i>${fDay(dayDate(d))} · ${lab}</button>`; }).join('');
+  ch.innerHTML = D.days.map(d => { const [cls, lab] = outOf(d); return `<button type="button" data-d="${d.day}" aria-pressed="${d.day === P.day}" style="--c:${OUTC[cls]}"><i></i>${fDay(dayDate(d))} ${fHM(dayDate(d))} · ${lab}</button>`; }).join('');
   // One lane per area with a slot this day: hatched where planned, solid where in force. The areas the map frames come first.
   const mine = k => !!areaOf(k).return === retDay(), day = [...lettersOnDay(P.day)].sort((a, b) => mine(b) - mine(a) || a - b);
   $('#lanes').innerHTML = day.map(k => {
@@ -725,7 +808,7 @@ function launchClock() {
   } else {
     const rel = P.t - cur._t, m = Math.round(Math.abs(rel) / 60e3);
     $('#clock-a').textContent = `${fHM(P.t)} UTC`;
-    $('#clock-b').textContent = `T${rel < 0 ? '−' : '+'}${Math.floor(m / 60)}:${String(m % 60).padStart(2, '0')} · ${local(P.t, cur.site).replace(/ in \w+$/, ' local')}`;
+    $('#clock-b').textContent = `T${rel < 0 ? '−' : '+'}${Math.floor(m / 60)}:${String(m % 60).padStart(2, '0')} · ${local(P.t, cur.site).replace(/ in .+$/, ' local')}`;
   }
   scrub.setAttribute('aria-valuetext', $('#clock-a').textContent + ', ' + $('#clock-b').textContent);
 }
@@ -824,7 +907,7 @@ addEventListener('keydown', e => {
 });
 
 function go(id) { location.hash = id ? '#' + id : filterHash() || '#'; }
-const readS = p => ({q: p.get('q') || '', site: p.get('site') || '', month: p.get('month') || '', sort: ORDER[p.get('sort')] ? p.get('sort') : 'new'});
+const readS = p => ({q: p.get('q') || '', country: p.get('country') === 'all' ? '' : p.get('country') || US, site: p.get('site') || '', month: p.get('month') || '', sort: ORDER[p.get('sort')] ? p.get('sort') : 'new'});
 function route() {
   const h = decodeURIComponent(location.hash.slice(1));
   if (h && !h.startsWith('?') && byId.has(h)) return openLaunch(h);

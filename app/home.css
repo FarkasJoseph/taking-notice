@@ -68,8 +68,10 @@ body{background:var(--paper)}
 .search svg{width:20px;height:20px;flex:none}
 .search input{flex:1;min-width:0;border:0;outline:0;background:none;font:500 16px var(--font-ui);color:var(--ink)}
 .search input::placeholder{color:#777777}
-.sites{display:flex;gap:8px;flex-wrap:wrap}
-.site{display:flex;align-items:center;gap:9px;height:52px;padding:0 14px 0 8px;border-radius:14px;border:1.5px solid var(--line);background:#fff;text-align:left;transition:border-color .15s,box-shadow .15s,transform .15s}
+.bar select.ctry{height:52px;border-radius:99px;padding-left:18px}
+/* One row of sites; with every country's, it scrolls sideways */
+.sites{display:flex;gap:8px;flex:1 1 100%;min-width:0;overflow-x:auto;scrollbar-width:thin;padding:0 36px 2px 0;mask-image:linear-gradient(90deg,#000 calc(100% - 36px),transparent)}
+.site{flex:none;display:flex;align-items:center;gap:9px;height:52px;padding:0 14px 0 8px;border-radius:14px;border:1.5px solid var(--line);background:#fff;text-align:left;transition:border-color .15s,box-shadow .15s,transform .15s}
 .site:hover{border-color:var(--line-2);transform:translateY(-1px)}
 .site svg{width:50px;height:34px;flex:none;border-radius:7px;background:var(--sea)}
 .site svg .us{fill:var(--land);stroke:var(--coast);stroke-width:.6;vector-effect:non-scaling-stroke}
@@ -105,7 +107,10 @@ body{background:var(--paper)}
 .key{display:flex;gap:16px;font-size:13px;color:var(--ink-3)}
 .key>span{display:inline-flex;align-items:center;gap:6px}
 .key i{width:16px;height:7px;border-radius:99px}
-.k-t{background:var(--tfr)}.k-r{background:var(--altrv)}
+.k-t{background:var(--tfr)}.k-r{background:var(--altrv)}.k-f{background:var(--foreign)}
+.also{margin:14px 0 0;font-size:14px;color:var(--ink-3)}
+.also a{color:var(--accent-ink);font-weight:600}
+.card .when .ctry{display:none}
 
 /* Cards */
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(272px,1fr));gap:22px 20px}
@@ -130,6 +135,7 @@ body{background:var(--paper)}
 .hbar i{display:block;height:100%}
 .hbar .t{background:var(--tfr)}
 .hbar .r{background:var(--altrv)}
+.hbar .f{background:var(--foreign)}
 .hbar .t+.r{margin-left:2px}
 .hrs b{font:700 16px/1 var(--font-ui);font-variant-numeric:tabular-nums;white-space:nowrap}
 .hrs b small{font-size:12.5px;color:var(--ink-3);font-weight:600;margin-left:1px}
@@ -138,6 +144,7 @@ body{background:var(--paper)}
 .tag.scrub{background:var(--ink);color:#fff}
 .tag.fail{background:#f3dede;color:#9b1c1c}
 .tag.for{background:var(--foreign-wash);color:var(--foreign-ink)}
+.tag.home{background:var(--accent-wash);color:var(--accent-ink)}
 .tag.hit{background:var(--accent-wash);color:var(--accent-ink)}
 .foot{max-width:1360px;margin:0 auto;padding:28px 40px 48px;border-top:1px solid var(--line);font-size:14px;color:var(--ink-3);display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px 24px}
 .foot p{max-width:76ch}
@@ -175,6 +182,7 @@ body{background:var(--paper)}
   .sec-head p{font-size:14.5px}
   .bar{padding:12px;border-radius:18px}
   .search{flex-basis:100%;max-width:none;height:48px}
+  .bar select.ctry{width:100%;height:48px}
   /* Rows that scroll sideways fade out at the right edge, so a cut-off button reads as "more this way" */
   .sites,.months,.togs{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;mask-image:linear-gradient(90deg,#000 calc(100% - 36px),transparent)}
   .sites{margin:0 -12px;padding:0 36px 2px 12px;width:calc(100% + 24px)}
@@ -191,6 +199,7 @@ body{background:var(--paper)}
   .card{flex-direction:row;min-height:118px}
   .card .thumb{flex:0 0 112px;aspect-ratio:auto}
   .card .site-tag{display:none}
+  .card .when .ctry{display:inline}
   .card .thumb .far{left:6px;right:6px;bottom:6px;justify-content:center;padding:3px 4px;font-size:11px}
   .cb{padding:11px 13px 12px;gap:3px}
   .cb h3{font-size:17px}

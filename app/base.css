@@ -91,8 +91,16 @@ button{cursor:pointer}
 .maplibregl-map:not(.ready) .maplibregl-canvas{opacity:0}
 .maplibregl-canvas:focus-visible{outline:none}
 
-/* Launch-site markers: the button is the dot; globe.js puts the label on a free side */
-.mk-site{position:relative;width:12px;height:12px;border:0;padding:0;background:none;cursor:pointer}
+/* The country switch: a native select drawn like the other controls */
+select.ctry{appearance:none;-webkit-appearance:none;height:44px;padding:0 38px 0 15px;border-radius:12px;border:1.5px solid var(--line-2);cursor:pointer;
+  background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8'%3E%3Cpath d='M1 1.5l5 5 5-5' fill='none' stroke='%23555' stroke-width='1.6' stroke-linecap='round'/%3E%3C/svg%3E") no-repeat right 14px center/12px 8px;
+  font:600 14px var(--font-ui);color:var(--ink);transition:border-color .15s,box-shadow .15s}
+select.ctry:hover{border-color:var(--ink-3)}
+select.ctry:focus-visible{outline:none;border-color:var(--accent-ink);box-shadow:0 0 0 4px var(--ring)}
+
+/* Launch-site markers: the button is the dot; globe.js puts the label on a free side. Absolute, as MapLibre places
+   markers: in the flow, each one sat 12 px further right than the one before. */
+.mk-site{position:absolute;width:12px;height:12px;border:0;padding:0;background:none;cursor:pointer}
 .mk-site i{position:absolute;inset:0;border-radius:50%;background:var(--ink);border:2.5px solid #fff;box-shadow:0 0 0 1px var(--ink)}
 .mk-site i::after{content:'';position:absolute;inset:-7px;border-radius:50%;border:1.5px solid var(--accent);animation:ping 2.8s var(--ease) infinite}
 .mk-site::before{content:'';position:absolute;inset:-14px;border-radius:50%}

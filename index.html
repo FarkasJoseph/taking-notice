@@ -50,6 +50,7 @@
     <p class="lead" id="heroLead">&nbsp;</p>
     <h1 class="big" id="heroH"><span id="heroN">…</span><span class="u">hours</span></h1>
     <ul class="stats" id="stats"></ul>
+    <p class="also" id="also" hidden></p>
     <div class="cta">
       <a class="btn primary" href="#launches">Browse launches <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 3v10m-4-4 4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
       <a class="btn" href="map.html">Open the map <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
@@ -71,6 +72,7 @@
         <span class="sr">Search launches</span>
         <input id="q" type="search" autocomplete="off" spellcheck="false" placeholder="Mission, date or NOTAM">
       </label>
+      <select class="ctry" id="countries" aria-label="Country"></select>
       <div class="sites" id="sites" role="group" aria-label="Launch site"></div>
     </div>
   </div>
@@ -78,12 +80,12 @@
     <div class="months" id="months" role="group" aria-label="Month of liftoff"></div>
     <div class="togs" id="togs" role="group" aria-label="Show only launches that"></div>
     <div class="seg" id="sort" role="group" aria-label="Order">
-      <button type="button" data-v="new" aria-pressed="true">Newest</button><button type="button" data-v="old" aria-pressed="false">Oldest</button><button type="button" data-v="long" aria-pressed="false" data-tip="Most FAA hours first">Most hours</button>
+      <button type="button" data-v="new" aria-pressed="true">Newest</button><button type="button" data-v="old" aria-pressed="false">Oldest</button><button type="button" data-v="long" aria-pressed="false" data-tip="Most hours first: FAA hours for US launches, any country's notices for others">Most hours</button>
     </div>
   </div>
   <div class="countline">
     <p id="count" aria-live="polite"></p>
-    <p class="key" aria-hidden="true"><span><i class="k-t"></i>Flight ban (TFR)</span><span><i class="k-r"></i>Altitude reservation</span><span>bar length = FAA hours</span></p>
+    <p class="key" aria-hidden="true"><span><i class="k-t"></i>Flight ban (TFR)</span><span><i class="k-r"></i>Altitude reservation</span><span id="kf" hidden><i class="k-f"></i>Launches outside the US: every country's notices</span><span>bar length = hours</span></p>
   </div>
   <div class="grid" id="grid"></div>
 </section>

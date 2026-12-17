@@ -1,13 +1,16 @@
 // Data, search, glossary tooltips and small SVG maps shared by the landing page (home.js) and the map (map.js).
-import {$, esc, getJSON, t, fD, fDay, num, hrs, MONTHS, SITE, state, phase, GROUPS} from '../common.js';
+import {$, esc, getJSON, t, fD, fDay, num, hrs, MONTHS, SITE, state, phase, GROUPS, US, cshort} from '../common.js';
 
 export const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
 export const css = k => getComputedStyle(document.documentElement).getPropertyValue(k).trim();
 
 const MAKER = [[/Falcon|Starship/, 'spacex'], [/New Glenn/, 'blue origin'], [/Atlas|Vulcan/, 'ula united launch alliance'], [/Electron/, 'rocket lab'],
-  [/Firefly/, 'firefly'], [/SLS/, 'nasa artemis'], [/Minotaur/, 'northrop grumman']];
+  [/Firefly/, 'firefly'], [/SLS/, 'nasa artemis'], [/Minotaur|Pegasus/, 'northrop grumman'], [/Ariane|Vega/, 'arianespace'], [/PSLV|GSLV|LVM/, 'isro'],
+  [/Soyuz|Angara/, 'roscosmos'], [/Nuri/, 'kari'], [/KAIROS/, 'space one']];
 export const vehicle = v => v.replace(/ Block \d+$/, '').replace(/ VC4S$/, '');
-export const abbr = pad => { const m = pad.match(/^([A-Z][a-z]+(?: [A-Z][a-z]+)*) (\w+)$/); return m ? m[1].split(' ').map(w => w[0]).join('') + '-' + m[2] : pad; };
+// "Space Launch Complex 40" is SLC-40. Pads named without a number stay whole, and a few long ones get their usual name.
+const PAD = {'Rocket Lab Launch Complex 1A': 'LC-1A', 'Rocket Lab Launch Complex 1B': 'LC-1B', 'Satish Dhawan Space Centre Second Launch Pad': 'Second Launch Pad'};
+export const abbr = pad => { const m = pad.match(/^([A-Z][a-z]+(?: [A-Z][a-z]+)*) (\w*\d\w*)$/); return PAD[pad] || (m ? m[1].split(' ').map(w => w[0]).join('') + '-' + m[2] : pad); };
 export const km2 = k => k >= 1e6 ? (k / 1e6).toFixed(1) + 'M' : k >= 1e4 ? Math.round(k / 1e3) + 'k' : num(k);
 const norm = s => s.toLowerCase().replace(/['’]/g, '');
 
@@ -23,15 +26,24 @@ export async function loadData() {
     l._dates = [[null, l.time.slice(0, 10)], ...l.day_dates];
     l._feats = featsOf.get(l.id) || [];
     l._scrub = d.scrubbed || 0;
-    l._foreign = l.centres.filter(c => meta.centres[c]?.kind === 'foreign');
+    // Notices from a country other than the launching one; for a US launch, the non-FAA ones
+    l.country ??= US;
+    l._us = l.country === US;
+    l._foreign = l.centres.filter(c => meta.centres[c]?.country !== l.country);
+    // The launch's headline hours and warning: the FAA's for a US launch, any country's notices for one from elsewhere
+    l._h = l._us ? l.hours_faa : l.hours_in_force;
+    l._lead = l._us ? l.first_faa_notice_hours_before : l.first_notice_hours_before;
     const tags = [l._scrub && 'scrub scrubbed', d['called off before window'] && 'called off', (d['backup cancelled'] || d['backup left in force']) && 'backup',
       l._foreign.length && 'foreign', l.status !== 'Launch Successful' && 'failure failed'];
-    l._hay = norm([l.name, l.pad, abbr(l.pad), l.site, SITE[l.site], state(l.site), MAKER.find(([r]) => r.test(l.vehicle))?.[1], fD(l._t),
+    l._hay = norm([l.name, l.pad, abbr(l.pad), l.site, SITE[l.site], state(l.site), l.country, cshort(l.country), MAKER.find(([r]) => r.test(l.vehicle))?.[1], fD(l._t),
       MONTHS[+l.time.slice(5, 7) - 1] + ' ' + l.time.slice(0, 4), ...l._dates.map(x => x[1]), ...l.notams, ...l.centres.map(cname), ...tags].filter(Boolean).join(' '));
   }
   // Terms for the hazard-area groups, with the distances the pipeline used
   for (const g of GROUPS) TERMS['g-' + g.k] = [g.k, g.d(meta.thresholds)];
-  return {meta, areas, world, L, byId: new Map(L.map(l => [l.id, l])), cname};
+  // Countries, the US first, then busiest first; the middle of a country's sites, to turn the globe to it
+  const countries = [...new Set(L.map(l => l.country))].sort((a, b) => (b === US) - (a === US) || L.filter(l => l.country === b).length - L.filter(l => l.country === a).length);
+  const middle = c => { const ps = Object.keys(meta.sites).filter(s => meta.site_country[s] === c).map(s => meta.sites[s]); return [0, 1].map(i => ps.reduce((a, p) => a + p[i], 0) / ps.length); };
+  return {meta, areas, world, L, usL: L.filter(l => l._us), countries, middle, byId: new Map(L.map(l => [l.id, l])), cname};
 }
 
 // The span the data covers, for headlines: first and last liftoff, and how far each site's archives reach
@@ -116,12 +128,14 @@ export const TERMS = {
   tfr: ['Flight ban (TFR)', 'Temporary flight restriction: a legal no-fly zone. No pilot may enter without air traffic control’s permission.'],
   altrv: ['Altitude reservation (ALTRV)', 'Airspace that air traffic control keeps airliners and other instrument flights out of. Pilots flying by sight are not banned.'],
   hazard: ['Hazard area', 'A block of sky where the rocket, a falling stage or debris could be. Hour totals count only these, not support-aircraft blocks or advisories.'],
-  foreign: ['Foreign notice', 'A notice from another country’s air traffic control for its part of the rocket’s path, often far out at sea. It adds no FAA hours.'],
+  foreign: ['Foreign notice', 'A notice from a country other than the launching one, for its part of the rocket’s path, often far out at sea. For a US launch it adds no FAA hours.'],
+  allh: ['Hours under any notice', 'For a launch from outside the US: hours when at least one of its hazard areas was in force, whichever country posted it. Overlaps count once. These never add to the FAA hours of US launches.'],
   fonly: ['Foreign-only day', 'A day when only another country’s notice was in force.'],
   scrub: ['Scrub', 'A launch attempt cancelled after its airspace had already closed.'],
   called: ['Called off', 'An attempt cancelled before its airspace closure started.'],
   backup: ['Backup day', 'A later day reserved in case of delay. Usually cancelled unused.'],
   lead: ['Warning time', 'How long before liftoff the FAA posted its first notice for the day the rocket flew.'],
+  lead2: ['Warning time', 'How long before liftoff the first notice for the day the rocket flew was posted, by any country.'],
   cancelled: ['Cancelled before it took effect', 'Withdrawn before its window opened, usually because the launch had flown or moved.'],
   copy: ['Repost', 'The same notice posted again by another centre the area touches. Counted once.'],
   planned: ['Planned, not used', 'A time a notice reserved but never used.'],
@@ -204,10 +218,20 @@ export function thumbs(world) {
     return `<svg viewBox="${[vx, vy, pw, ph].map(v => +v.toFixed(4)).join(' ')}" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false">` +
       `<g transform="scale(${k.toFixed(4)} 1)">${uses}${ar}</g><circle class="pad" cx="${+(pad[0] * k).toFixed(4)}" cy="${-pad[1]}" r="${+pr.toFixed(4)}"/></svg>`;
   }
-  // A lower-48 outline with a dot at the site, for the site filter buttons
-  const us = feats.find(f => f.name === 'United States of America');
-  const site = ll => `<svg viewBox="-100.8 -50.5 48.8 27.5" preserveAspectRatio="xMidYMid meet" aria-hidden="true" focusable="false"><g transform="scale(.8 1)"><use href="#w${us.i}" class="us"/></g>` +
-    `<circle class="pin" cx="${ll[0] * .8}" cy="${-ll[1]}" r="2.6"/></svg>`;
+  // The country's outline (the lower 48 for the US, French Guiana for France) with a dot at the site, for the site filter
+  // buttons. The frame is x = longitude × 0.8, y = −latitude.
+  const OUTLINE = {[US]: ['United States of America', '-100.8 -50.5 48.8 27.5'], China: ['China', '57 -55 53 39'],
+    'New Zealand': ['New Zealand', '132 33.5 12 14'], 'French Guiana': ['France', '-44.4 -6.6 3.8 5.4'], Russia: ['Russia', '21.6 -78 122.4 37'],
+    Kazakhstan: ['Kazakhstan', '36.4 -56.4 34.4 16.7'], India: ['India', '53.6 -36.5 25.2 30'], 'South Korea': ['South Korea', '100.4 -39 3.6 5.5'],
+    Brazil: ['Brazil', '-60 -6 33.2 40.5'], Norway: ['Norway', '3.2 -72 22.4 14.5'], Japan: ['Japan', '102.8 -46 14.4 17']};
+  const site = (ll, c = US) => {
+    const [name, vb] = OUTLINE[c] || OUTLINE[US], f = feats.find(x => x.name === name), [px, py] = [ll[0] * .8, -ll[1]];
+    let [x, y, w, h] = vb.split(' ').map(Number);
+    // A site off its country's frame (Kwajalein) gets a frame of the same size around it
+    if (px < x || px > x + w || py < y || py > y + h) [x, y] = [px - w / 2, py - h / 2];
+    return `<svg viewBox="${[x, y, w, h].map(v => +v.toFixed(2)).join(' ')}" preserveAspectRatio="xMidYMid meet" aria-hidden="true" focusable="false"><g transform="scale(.8 1)"><use href="#w${f.i}" class="us"/></g>` +
+      `<circle class="pin" cx="${px}" cy="${py}" r="${+(2.6 * w / 48.8).toFixed(2)}"/></svg>`;
+  };
   return {svg, site};
 }
 

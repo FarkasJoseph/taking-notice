@@ -1,193 +1,390 @@
-launch,launch_time_utc,site,hazard_notams,distinct_areas,phases,scrubbed_attempt_notams,never_active_notams,first_faa_notice_hours_before,first_foreign_notice_hours_before,hours_tfr,hours_faa,hours_in_force,hours_return,sum_distinct_area_km2
-Falcon 9 Block 5 | Starlink Group 11-39,2025-10-03T14:06,Vandenberg,6,6,upper-stage disposal 3; downrange 2; launch area 1,0,3,52.2,114.1,0.0,3.27,4.23,0.0,1351980
-Falcon 9 Block 5 | Starlink Group 10-59,2025-10-07T06:46,Cape,4,4,upper-stage disposal 1; launch area 1; downrange 1; launch site airspace 1,0,3,134.0,127.5,4.87,4.87,12.37,0.0,1609158
-Falcon 9 Block 5 | Starlink Group 11-17,2025-10-08T03:54,Vandenberg,6,6,upper-stage disposal 3; downrange 2; launch area 1,0,0,41.9,107.7,0.0,6.4,6.4,0.0,1351980
-Starship | Flight 11,2025-10-13T23:23,Starbase,16,16,far downrange 9; upper-stage disposal 3; launch area 2; launch corridor 2,0,18,77.6,247.0,1.48,1.48,22.88,0.0,2248940
-Falcon 9 Block 5 | Amazon Leo (KF-03),2025-10-14T01:58,Cape,4,4,upper-stage disposal 1; downrange 1; launch site airspace 1; launch area 1,0,7,99.2,23.0,2.92,2.92,5.68,0.0,923347
-Falcon 9 Block 5 | SDA Tranche 1 Transport Layer C,2025-10-15T23:06,Vandenberg,3,4,upper-stage disposal 1; downrange 1; launch area 1,0,4,60.9,169.4,0.0,0.33,3.87,0.0,549453
-Falcon 9 Block 5 | Starlink Group 10-52,2025-10-16T09:27,Cape,5,4,upper-stage disposal 2; downrange 1; launch site airspace 1; launch area 1,1,5,45.8,226.8,3.45,3.85,12.37,0.0,1609158
-Falcon 9 Block 5 | Starlink Group 10-17,2025-10-19T17:39,Cape,4,4,upper-stage disposal 1; downrange 1; launch site airspace 1; launch area 1,0,7,55.6,162.4,3.23,3.7,7.43,0.0,1607001
-Falcon 9 Block 5 | Starlink Group 11-19,2025-10-19T19:24,Vandenberg,6,6,upper-stage disposal 3; downrange 2; launch area 1,0,4,57.5,216.3,0.0,4.43,19.2,0.0,1351980
-Falcon 9 Block 5 | Starlink Group 11-5,2025-10-22T14:16,Vandenberg,6,6,upper-stage disposal 3; downrange 2; launch area 1,0,7,51.9,137.7,0.0,2.42,32.0,0.0,1351980
-Falcon 9 Block 5 | SpainSat NG II,2025-10-24T01:30,Cape,6,5,launch site airspace 3; upper-stage disposal 1; launch area 1; downrange 1,0,4,59.0,,0.62,11.07,15.15,0.0,87007
-Falcon 9 Block 5 | Starlink Group 11-12,2025-10-25T14:20,Vandenberg,6,6,upper-stage disposal 3; downrange 2; launch area 1,0,3,75.1,192.1,0.0,1.88,36.8,0.0,1351980
-Falcon 9 Block 5 | Starlink Group 10-21,2025-10-26T15:00,Cape,4,4,upper-stage disposal 1; downrange 1; launch site airspace 1; launch area 1,0,5,52.9,160.1,2.12,2.12,7.05,0.0,1609158
-Falcon 9 Block 5 | Starlink Group 11-21,2025-10-28T00:43,Vandenberg,6,6,upper-stage disposal 3; downrange 2; launch area 1,0,3,62.9,173.9,0.0,6.4,35.2,0.0,1351980
-Falcon 9 Block 5 | Starlink Group 10-37,2025-10-29T16:35,Cape,5,4,downrange 2; upper-stage disposal 1; launch area 1; launch site airspace 1,0,3,51.8,182.4,4.33,4.7,7.43,0.0,1609158
-Falcon 9 Block 5 | Starlink Group 11-23,2025-10-31T20:41,Vandenberg,7,7,upper-stage disposal 4; downrange 2; launch area 1,0,5,58.6,197.8,0.0,7.72,36.8,0.0,1353486
-Falcon 9 Block 5 | Bandwagon 4 (Dedicated Mid-Inclination Rideshare),2025-11-02T05:09,Cape,4,4,upper-stage disposal 1; launch site airspace 1; launch area 1; downrange 1,0,4,57.9,167.4,1.22,1.22,2.07,0.0,516988
-Falcon 9 Block 5 | Starlink Group 6-81,2025-11-06T01:31,Cape,7,7,upper-stage disposal 3; downrange 2; launch site airspace 1; launch area 1,0,5,61.2,177.0,2.9,3.22,17.47,0.0,2945701
-Falcon 9 Block 5 | Starlink Group 11-14,2025-11-06T21:13,Vandenberg,6,7,upper-stage disposal 3; downrange 2; launch area 1,0,3,33.2,150.1,0.0,2.03,35.2,0.0,1353486
-Falcon 9 Block 5 | Starlink Group 10-51,2025-11-09T08:10,Cape,7,4,launch site airspace 2; launch area 2; downrange 2; upper-stage disposal 1,3,3,61.4,152.9,7.53,7.68,14.87,0.0,1612247
-Falcon 9 Block 5 | Starlink Group 6-87,2025-11-11T03:21,Cape,7,7,upper-stage disposal 3; downrange 2; launch area 1; launch site airspace 1,0,8,12.7,161.8,0.95,4.88,36.78,0.0,2945701
-New Glenn | EscaPADE,2025-11-13T20:55,Cape,12,7,far downrange 4; launch site airspace 4; launch corridor 2; downrange 2,6,18,44.3,82.4,3.58,6.03,13.95,0.0,316989
-Atlas V 551 | ViaSat-3 F2 (ViaSat-3 EMEA),2025-11-14T03:04,Cape,12,6,launch site airspace 4; downrange 4; launch area 2; far downrange 2,6,10,34.0,,1.58,5.7,5.7,0.0,111283
-Falcon 9 Block 5 | Starlink Group 6-89,2025-11-15T03:08,Cape,7,6,upper-stage disposal 3; downrange 2; launch site airspace 1; launch area 1,0,4,58.5,111.4,4.88,4.88,45.12,0.0,2222322
-Falcon 9 Block 5 | Starlink Group 6-85,2025-11-15T06:44,Cape,6,6,upper-stage disposal 3; downrange 2; launch area 1,0,7,43.6,53.8,0.0,4.72,7.07,0.0,2942724
-Falcon 9 Block 5 | Sentinel-6B,2025-11-17T05:21,Vandenberg,5,6,downrange 2; upper-stage disposal 2; launch area 1,0,3,52.6,152.8,0.0,1.57,1.88,0.0,333547
-Falcon 9 Block 5 | Starlink Group 6-94,2025-11-19T00:12,Cape,6,6,upper-stage disposal 2; downrange 2; launch site airspace 1; launch area 1,0,8,34.8,142.9,1.22,1.83,6.95,0.0,2271748
-Falcon 9 Block 5 | Starlink Group 6-78,2025-11-21T03:39,Cape,7,7,upper-stage disposal 3; downrange 2; launch area 1; launch site airspace 1,0,5,50.7,134.0,1.28,4.88,22.58,0.0,2945701
-Falcon 9 Block 5 | Starlink Group 6-79,2025-11-22T07:53,Cape,7,7,upper-stage disposal 3; downrange 2; launch site airspace 1; launch area 1,0,8,44.0,117.2,4.32,4.32,14.4,0.0,2945701
-Falcon 9 Block 5 | Starlink Group 11-30,2025-11-23T08:48,Vandenberg,6,7,upper-stage disposal 3; downrange 2; launch area 1,0,3,40.3,153.8,0.0,6.4,11.2,0.0,1353486
-Falcon 9 Block 5 | Transporter 15 (Dedicated SSO Rideshare),2025-11-28T18:44,Vandenberg,7,4,downrange 4; launch area 2; upper-stage disposal 1,3,5,79.9,,0.0,2.65,2.65,0.0,361749
-Falcon 9 Block 5 | Starlink Group 6-86,2025-12-01T07:44,Cape,7,7,upper-stage disposal 3; downrange 2; launch site airspace 1; launch area 1,0,6,109.7,151.7,4.88,4.88,37.93,0.0,2945701
-Falcon 9 Block 5 | Starlink Group 15-10,2025-12-02T05:28,Vandenberg,3,3,downrange 1; upper-stage disposal 1; launch area 1,0,4,41.0,181.7,0.0,4.38,15.27,0.0,981503
-Falcon 9 Block 5 | Starlink Group 6-95,2025-12-02T22:18,Cape,7,7,upper-stage disposal 3; downrange 2; launch site airspace 1; launch area 1,0,5,57.7,190.2,2.63,3.58,7.23,0.0,2946472
-Falcon 9 Block 5 | Starlink Group 11-25,2025-12-04T20:42,Vandenberg,6,7,upper-stage disposal 3; downrange 2; launch area 1,0,3,74.1,196.3,0.0,5.58,35.0,0.0,1353486
-Falcon 9 Block 5 | Starlink Group 11-15,2025-12-07T17:58,Vandenberg,6,7,upper-stage disposal 3; downrange 2; launch area 1,0,3,54.9,123.8,0.0,2.68,6.4,0.0,1353486
-Falcon 9 Block 5 | Starlink Group 6-92,2025-12-08T22:26,Cape,12,6,upper-stage disposal 4; downrange 4; launch site airspace 2; launch area 2,6,7,96.0,246.1,3.65,6.85,14.32,0.0,2273451
-Falcon 9 Block 5 | NROL-77,2025-12-09T19:16,Cape,5,5,upper-stage disposal 2; downrange 1; launch site airspace 1; launch area 1,0,4,118.7,99.0,1.0,1.23,2.1,0.0,468264
-Falcon 9 Block 5 | Starlink Group 15-11,2025-12-10T11:40,Vandenberg,4,3,upper-stage disposal 2; downrange 1; launch area 1,0,2,48.0,119.2,0.0,4.38,6.32,0.0,981503
-Falcon 9 Block 5 | Starlink Group 6-90,2025-12-11T22:01,Cape,8,7,upper-stage disposal 3; launch site airspace 2; downrange 2; launch area 1,0,4,57.1,158.8,9.77,9.77,12.12,0.0,2946472
-Falcon 9 Block 5 | Starlink Group 15-12,2025-12-14T05:49,Vandenberg,3,3,downrange 1; upper-stage disposal 1; launch area 1,0,3,36.6,135.6,0.0,4.38,9.4,0.0,981503
-Falcon 9 Block 5 | Starlink Group 6-82,2025-12-15T05:25,Cape,6,6,upper-stage disposal 2; downrange 2; launch site airspace 1; launch area 1,0,5,59.7,149.2,4.88,4.88,7.23,0.0,2272519
-Atlas V 551 | Amazon Leo (LA-04),2025-12-16T08:28,Cape,8,8,upper-stage disposal 2; launch site airspace 2; downrange 2; far downrange 1; launch area 1,0,7,109.8,178.0,1.5,3.55,3.63,0.0,743107
-Falcon 9 Block 5 | Starlink Group 6-99,2025-12-17T13:42,Cape,8,6,upper-stage disposal 4; downrange 2; launch site airspace 1; launch area 1,1,10,116.2,236.6,2.63,2.63,22.58,0.0,2272519
-Falcon 9 Block 5 | Starlink Group 15-13,2025-12-17T15:27,Vandenberg,3,3,downrange 1; upper-stage disposal 1; launch area 1,0,2,48.1,142.4,0.0,0.52,7.7,0.0,981503
-Electron | Don't Be Such A Square (STP-S30),2025-12-18T05:03,Wallops,4,4,launch area 2; downrange 1; far downrange 1,0,4,33.6,,0.0,4.0,4.0,0.0,205042
-Falcon 9 Block 5 | CSG-3,2026-01-03T02:09,Vandenberg,3,3,upper-stage disposal 1; downrange 1; launch area 1,0,3,38.9,,0.0,2.13,2.13,0.0,318559
-Falcon 9 Block 5 | Starlink Group 6-88,2026-01-04T06:48,Cape,9,6,downrange 4; upper-stage disposal 2; launch area 2; launch site airspace 1,1,9,86.3,97.3,4.17,8.17,17.98,0.0,2272519
-Falcon 9 Block 5 | Starlink Group 6-96,2026-01-09T21:41,Cape,6,6,upper-stage disposal 2; downrange 2; launch site airspace 1; launch area 1,0,4,76.0,244.9,4.12,4.88,17.47,0.0,2275043
-Falcon 9 Block 5 | Pandora / Twilight rideshare mission,2026-01-11T13:44,Vandenberg,4,4,downrange 2; upper-stage disposal 1; launch area 1,0,4,50.2,,0.0,3.1,3.1,0.0,355427
-Falcon 9 Block 5 | Starlink Group 6-97,2026-01-12T21:08,Cape,6,6,upper-stage disposal 2; downrange 2; launch site airspace 1; launch area 1,0,12,129.2,221.5,3.98,4.88,7.23,0.0,2272519
-Falcon 9 Block 5 | Starlink Group 6-98,2026-01-14T18:08,Cape,6,6,upper-stage disposal 2; downrange 2; launch site airspace 1; launch area 1,0,7,54.2,181.2,0.62,1.05,2.82,0.0,2272519
-Falcon 9 Block 5 | NROL-105,2026-01-17T04:39,Vandenberg,4,5,downrange 2; upper-stage disposal 1; launch area 1,0,2,34.7,179.9,0.0,0.98,2.43,0.0,984817
-Falcon 9 Block 5 | Starlink Group 6-100,2026-01-18T23:31,Cape,6,6,upper-stage disposal 3; downrange 1; launch site airspace 1; launch area 1,0,4,83.2,165.9,2.0,2.4,37.93,0.0,2944380
-Falcon 9 Block 5 | Starlink Group 17-30,2026-01-22T05:47,Vandenberg,3,3,upper-stage disposal 1; downrange 1; launch area 1,0,2,38.8,54.5,0.0,4.72,5.6,0.0,1084993
-Falcon 9 Block 5 | Starlink Group 17-20,2026-01-25T17:30,Vandenberg,3,3,upper-stage disposal 1; downrange 1; launch area 1,0,2,54.9,137.5,0.0,4.72,4.72,0.0,1084993
-Falcon 9 Block 5 | GPS III SV09,2026-01-28T04:53,Cape,3,3,downrange 1; launch area 1; launch site airspace 1,0,6,134.2,,1.47,1.47,1.47,0.0,32836
-Falcon 9 Block 5 | Starlink Group 17-19,2026-01-29T17:53,Vandenberg,3,3,upper-stage disposal 1; downrange 1; launch area 1,0,4,46.7,160.0,0.0,3.4,4.0,0.0,1084993
-Falcon 9 Block 5 | Starlink Group 6-101,2026-01-30T07:22,Cape,6,6,upper-stage disposal 3; launch site airspace 1; launch area 1; downrange 1,0,4,85.0,167.0,4.88,4.88,22.0,0.0,2944380
-Falcon 9 Block 5 | Starlink Group 17-32,2026-02-02T15:47,Vandenberg,3,3,upper-stage disposal 1; downrange 1; launch corridor 1,0,0,60.8,20.9,0.0,1.23,2.38,0.0,1091194
-Falcon 9 Block 5 | Starlink Group 17-33,2026-02-07T20:58,Vandenberg,3,3,upper-stage disposal 1; downrange 1; launch area 1,0,3,79.4,78.7,0.0,4.72,6.33,0.0,1084993
-Falcon 9 Block 5 | Starlink Group 17-34,2026-02-11T17:11,Vandenberg,3,3,upper-stage disposal 1; downrange 1; launch area 1,0,6,49.0,159.0,0.0,3.95,5.6,0.0,1422587
-Vulcan VC4S | USSF-87,2026-02-12T09:22,Cape,4,4,launch site airspace 1; launch corridor 1; launch area 1; far downrange 1,0,6,42.2,,3.13,3.13,3.13,0.0,95324
-Falcon 9 Block 5 | Crew-12,2026-02-13T10:15,Cape,5,5,upper-stage disposal 2; launch area 1; downrange 1; launch site airspace 1,0,4,45.8,202.9,1.0,1.0,1.95,0.0,244159
-Falcon 9 Block 5 | Starlink Group 17-13,2026-02-15T01:59,Vandenberg,3,3,upper-stage disposal 1; downrange 1; launch area 1,0,2,62.5,120.9,0.0,4.72,6.5,0.0,1423590
-Falcon 9 Block 5 | Starlink Group 6-103,2026-02-16T07:59,Cape,6,6,upper-stage disposal 3; launch site airspace 1; launch area 1; downrange 1,0,7,63.3,195.6,4.88,4.88,16.75,0.0,2944380
-Falcon 9 Block 5 | Starlink Group 10-36,2026-02-20T01:41,Cape,7,7,downrange 3; upper-stage disposal 2; launch site airspace 1; launch area 1,0,10,147.9,221.7,4.33,12.72,42.37,0.0,1094460
-Falcon 9 Block 5 | Starlink Group 17-25,2026-02-21T09:04,Vandenberg,3,3,upper-stage disposal 1; downrange 1; launch area 1,0,3,41.4,59.9,0.0,2.87,3.63,0.0,1423590
-Falcon 9 Block 5 | Starlink Group 6-104,2026-02-22T03:47,Cape,8,7,upper-stage disposal 4; downrange 2; launch area 1; launch site airspace 1,1,6,63.2,422.5,2.35,4.88,10.15,0.0,2945601
-Falcon 9 Block 5 | Starlink Group 6-110,2026-02-24T23:04,Cape,6,6,upper-stage disposal 3; launch site airspace 1; downrange 1; launch area 1,0,7,101.6,167.3,2.62,3.05,7.23,0.0,2944380
-Falcon 9 Block 5 | Starlink Group 17-26,2026-02-25T14:17,Vandenberg,3,3,upper-stage disposal 1; downrange 1; launch area 1,0,3,51.3,43.5,0.0,1.02,2.43,0.0,1423590
-Falcon 9 Block 5 | Starlink Group 6-108,2026-02-27T12:16,Cape,6,6,upper-stage disposal 2; downrange 2; launch site airspace 1; launch area 1,0,8,44.0,163.9,3.18,3.3,7.23,0.0,2271648
-Falcon 9 Block 5 | Starlink Group 17-23,2026-03-01T10:10,Vandenberg,4,3,upper-stage disposal 2; downrange 1; launch area 1,0,5,65.3,88.9,0.0,3.03,4.67,0.0,1423590
-Falcon 9 Block 5 | Starlink Group 10-41,2026-03-02T02:56,Cape,4,4,upper-stage disposal 1; downrange 1; launch area 1; launch site airspace 1,0,6,54.3,67.9,3.5,4.87,7.43,0.0,1609158
-Falcon 9 Block 5 | Starlink Group 10-40,2026-03-04T10:52,Cape,4,4,upper-stage disposal 1; downrange 1; launch site airspace 1; launch area 1,0,4,45.8,148.1,4.48,4.87,7.37,0.0,1609158
-Falcon 9 Block 5 | Starlink Group 17-18,2026-03-08T11:00,Vandenberg,5,3,downrange 2; launch area 2; upper-stage disposal 1,2,7,70.5,156.4,0.0,3.98,4.83,0.0,1423495
-Falcon 9 Block 5 | EchoStar 25,2026-03-10T04:19,Cape,6,6,upper-stage disposal 3; launch site airspace 1; launch area 1; downrange 1,0,4,59.4,153.4,3.7,3.7,7.1,0.0,608663
-Firefly Alpha | Stairway to Seven,2026-03-12T00:50,Vandenberg,6,3,far downrange 2; launch area 2; launch corridor 2,3,7,74.8,,2.77,2.77,2.77,0.0,227911
-Falcon 9 Block 5 | Starlink Group 17-31,2026-03-13T14:57,Vandenberg,3,3,upper-stage disposal 1; downrange 1; launch area 1,0,5,74.2,70.0,0.0,4.72,6.48,0.0,1423495
-Falcon 9 Block 5 | Starlink Group 10-48,2026-03-14T12:37,Cape,7,4,launch site airspace 2; downrange 2; launch area 2; upper-stage disposal 1,3,7,93.7,27.5,3.9,4.35,8.27,0.0,1649925
-Falcon 9 Block 5 | Starlink Group 17-24,2026-03-17T05:19,Vandenberg,3,3,upper-stage disposal 1; downrange 1; launch area 1,0,4,43.0,32.2,0.0,4.72,5.33,0.0,1423495
-Falcon 9 Block 5 | Starlink Group 10-46,2026-03-17T13:27,Cape,4,4,upper-stage disposal 1; downrange 1; launch site airspace 1; launch area 1,0,5,88.4,104.6,4.58,4.58,7.43,0.0,1649925
-Falcon 9 Block 5 | Starlink Group 10-33,2026-03-19T14:20,Cape,4,4,upper-stage disposal 1; launch site airspace 1; downrange 1; launch area 1,0,5,50.0,183.9,4.73,4.73,7.43,0.0,1649925
-Falcon 9 Block 5 | Starlink Group 17-15,2026-03-20T21:51,Vandenberg,3,3,upper-stage disposal 1; downrange 1; launch area 1,0,2,58.6,120.5,0.0,4.72,4.72,0.0,1423495
-Falcon 9 Block 5 | Starlink Group 10-62,2026-03-22T14:47,Cape,4,4,upper-stage disposal 1; downrange 1; launch area 1; launch site airspace 1,0,6,46.0,161.6,0.55,0.95,5.88,0.0,1649925
-Falcon 9 Block 5 | Starlink Group 17-17,2026-03-26T23:03,Vandenberg,4,3,upper-stage disposal 2; downrange 1; launch area 1,0,5,58.7,30.4,0.0,0.85,1.68,0.0,1314440
-Falcon 9 Block 5 | Transporter 16 (Dedicated SSO Rideshare),2026-03-30T11:02,Vandenberg,3,3,downrange 2; launch area 1,0,9,64.9,,0.0,1.18,1.18,0.0,10460
-Falcon 9 Block 5 | Starlink Group 10-44,2026-03-30T21:15,Cape,4,4,upper-stage disposal 1; downrange 1; launch site airspace 1; launch area 1,0,6,101.3,190.4,0.52,0.95,1.97,0.0,1652594
-SLS Block 1 | Artemis II,2026-04-01T22:35,Cape,6,6,upper-stage disposal 2; downrange 2; launch site airspace 1; launch corridor 1,0,2,51.2,,1.7,5.9,5.9,0.0,3003253
-Falcon 9 Block 5 | Starlink Group 10-58,2026-04-02T11:55,Cape,4,4,upper-stage disposal 1; downrange 1; launch area 1; launch site airspace 1,0,4,47.0,83.3,0.85,1.35,6.28,0.0,1649925
-Atlas V 551 | Amazon Leo (LA-05),2026-04-04T05:46,Cape,8,8,upper-stage disposal 2; downrange 2; launch site airspace 2; far downrange 1; launch area 1,0,3,43.2,274.0,1.52,3.98,3.98,0.0,743107
-Falcon 9 Block 5 | Starlink Group 17-35,2026-04-07T02:50,Vandenberg,5,3,downrange 2; launch area 2; upper-stage disposal 1,2,5,64.8,23.6,0.0,9.43,11.2,0.0,1314440
-Minotaur IV | STP-S29A,2026-04-07T11:33,Vandenberg,4,5,far downrange 2; launch area 2,0,1,49.3,118.8,0.0,0.6,5.78,0.0,26233
-Falcon 9 Block 5 | Starlink Group 17-21,2026-04-11T05:04,Vandenberg,3,3,upper-stage disposal 1; downrange 1; launch area 1,0,3,43.3,89.1,0.0,4.72,5.05,0.0,1423495
-Falcon 9 Block 5 | Cygnus CRS-2 NG-24 (S.S. Steven R. Nagel),2026-04-11T11:41,Cape,4,4,upper-stage disposal 1; downrange 1; launch site airspace 1; launch area 1,0,5,90.5,66.5,0.6,1.08,1.9,0.0,512278
-Falcon 9 Block 5 | Starlink Group 10-24,2026-04-14T09:33,Cape,4,4,upper-stage disposal 1; launch site airspace 1; downrange 1; launch area 1,0,4,59.3,106.5,4.05,4.28,7.43,0.0,1649925
-Falcon 9 Block 5 | Starlink Group 17-27,2026-04-15T04:29,Vandenberg,3,3,upper-stage disposal 1; downrange 1; launch area 1,0,2,42.6,149.4,0.0,4.72,4.98,0.0,1423495
-New Glenn | BlueBird 7 (Block 2 #2),2026-04-19T11:25,Cape,10,11,far downrange 4; launch site airspace 2; downrange 2; upper-stage disposal 1; launch corridor 1,0,12,66.8,125.6,1.97,5.45,72.13,0.0,527086
-Falcon 9 Block 5 | Starlink Group 17-22,2026-04-19T16:03,Vandenberg,4,3,upper-stage disposal 2; downrange 1; launch area 1,0,3,71.5,27.5,0.0,3.17,4.55,0.0,1423495
-Falcon 9 Block 5 | GPS III SV10,2026-04-21T06:53,Cape,4,3,launch site airspace 2; downrange 1; launch area 1,0,5,43.9,,2.93,2.93,2.93,0.0,32836
-Falcon 9 Block 5 | Starlink Group 17-14,2026-04-23T03:23,Vandenberg,3,3,upper-stage disposal 1; downrange 1; launch area 1,0,5,38.6,63.4,0.0,4.72,4.72,0.0,1084898
-Falcon 9 Block 5 | Starlink Group 17-16,2026-04-26T14:37,Vandenberg,3,3,upper-stage disposal 1; downrange 1; launch area 1,0,2,72.7,121.7,0.0,1.38,3.02,0.0,1423495
-Atlas V 551 | Amazon Leo (LA-06),2026-04-28T00:53,Cape,8,8,upper-stage disposal 2; downrange 2; launch site airspace 2; far downrange 1; launch area 1,0,10,23.3,172.8,1.5,3.97,3.97,0.0,743872
-Falcon Heavy | ViaSat-3 F3 (ViaSat-3 Asia-Pacific),2026-04-29T14:13,Cape,7,4,launch site airspace 3; launch corridor 2; far downrange 2,4,8,88.2,,2.28,10.03,10.03,0.0,151489
-Falcon 9 Block 5 | Starlink Group 17-36,2026-04-30T02:42,Vandenberg,3,3,upper-stage disposal 1; downrange 1; launch area 1,0,2,53.8,171.1,0.0,4.72,4.72,0.0,1423705
-Falcon 9 Block 5 | Starlink Group 10-38,2026-05-01T18:06,Cape,5,5,launch site airspace 2; upper-stage disposal 1; downrange 1; launch area 1,0,4,52.8,83.2,1.52,3.35,7.22,0.0,1654903
-Falcon 9 Block 5 | CAS500-2 & Others,2026-05-03T07:00,Vandenberg,4,4,downrange 2; upper-stage disposal 1; launch area 1,0,4,45.1,,0.0,2.88,2.88,0.0,491873
-Falcon 9 Block 5 | Starlink Group 17-29,2026-05-06T03:59,Vandenberg,3,3,upper-stage disposal 1; downrange 1; launch area 1,0,2,59.7,126.3,0.0,4.72,4.72,0.0,1315029
-Falcon 9 Block 5 | NROL-172,2026-05-12T02:13,Vandenberg,3,3,downrange 1; upper-stage disposal 1; launch area 1,0,2,101.4,102.7,0.0,4.38,6.42,0.0,815568
-Falcon 9 Block 5 | Dragon CRS-2 SpX-34,2026-05-15T22:05,Cape,9,5,launch site airspace 4; upper-stage disposal 3; launch corridor 2,4,14,46.1,243.3,2.77,4.6,5.67,0.0,278035
-Falcon 9 Block 5 | Starlink Group 17-42,2026-05-20T02:46,Vandenberg,3,3,upper-stage disposal 1; downrange 1; launch area 1,0,7,37.8,103.5,0.0,4.72,4.72,0.0,1315029
-Falcon 9 Block 5 | Starlink Group 10-31,2026-05-21T10:04,Cape,5,5,launch site airspace 2; upper-stage disposal 1; downrange 1; launch area 1,0,4,66.3,58.4,2.13,2.13,3.83,0.0,1652150
-Starship | Flight 12,2026-05-22T22:30,Starbase,21,15,launch area 7; far downrange 6; downrange 5; launch corridor 2; upper-stage disposal 1,8,7,93.6,244.1,3.2,5.3,16.07,0.0,1389324
-Falcon 9 Block 5 | Starlink Group 10-47,2026-05-25T11:48,Cape,5,4,launch site airspace 2; upper-stage disposal 1; downrange 1; launch area 1,0,3,71.9,155.6,3.83,3.88,8.82,0.0,1651334
-Falcon 9 Block 5 | Starlink Group 17-37,2026-05-26T14:50,Vandenberg,3,3,upper-stage disposal 1; downrange 1; launch area 1,0,10,52.7,69.2,0.0,1.93,3.88,0.0,1315029
-Falcon 9 Block 5 | Starlink Group 10-53,2026-05-29T12:57,Cape,6,4,launch site airspace 3; upper-stage disposal 1; downrange 1; launch area 1,0,2,62.2,85.7,9.97,10.37,15.3,0.0,1651334
-Atlas V 551 | Amazon Leo (LA-07),2026-05-29T23:53,Cape,8,8,upper-stage disposal 2; downrange 2; launch site airspace 2; far downrange 1; launch area 1,0,8,53.4,192.2,1.52,4.98,8.05,0.0,743872
-Falcon 9 Block 5 | Starlink Group 17-41,2026-05-30T15:25,Vandenberg,3,3,upper-stage disposal 1; downrange 1; launch area 1,0,6,72.8,99.9,0.0,2.38,4.12,0.0,1315029
-Falcon 9 Block 5 | Starlink Group 17-47,2026-06-03T15:40,Vandenberg,3,3,upper-stage disposal 1; downrange 1; launch area 1,0,4,47.0,132.5,0.0,2.47,4.38,0.0,1315004
-Falcon 9 Block 5 | Starlink Group 10-43,2026-06-04T10:26,Cape,7,4,downrange 2; launch site airspace 2; launch area 2; upper-stage disposal 1,3,3,134.9,171.8,6.82,6.85,14.87,0.0,1651334
-Falcon 9 Block 5 | Starlink Group 17-43,2026-06-07T04:24,Vandenberg,3,3,upper-stage disposal 1; downrange 1; launch area 1,0,2,65.6,55.4,0.0,4.72,4.93,0.0,1315004
-Falcon 9 Block 5 | Starlink Group 10-35,2026-06-08T10:13,Cape,4,4,upper-stage disposal 1; downrange 1; launch area 1; launch site airspace 1,0,4,19.4,75.3,1.2,1.2,2.67,0.0,1658877
-HASTE | Curveball,2026-06-11T08:00,Wallops,2,2,downrange 1; far downrange 1,0,3,38.3,,0.0,5.25,5.25,0.0,256495
-Falcon 9 Block 5 | Starlink Group 17-44,2026-06-11T15:05,Vandenberg,3,3,upper-stage disposal 1; downrange 1; launch area 1,0,5,52.4,47.1,0.0,1.83,3.37,0.0,1315004
-Falcon 9 Block 5 | Starlink Group 10-54,2026-06-12T12:37,Cape,4,4,upper-stage disposal 1; downrange 1; launch area 1; launch site airspace 1,0,4,48.0,80.7,1.13,1.13,6.07,0.0,1651334
-Falcon 9 Block 5 | Starlink Group 17-54,2026-06-15T15:34,Vandenberg,3,3,upper-stage disposal 1; downrange 1; launch area 1,0,3,53.8,94.1,0.0,2.37,4.25,0.0,1315004
-Falcon 9 Block 5 | BlueBird 8-10 (Block 2 #3-5),2026-06-17T06:39,Cape,6,4,launch site airspace 3; upper-stage disposal 1; downrange 1; launch area 1,0,2,41.3,50.2,8.45,8.45,9.85,0.0,1698452
-Falcon 9 Block 5 | NROL-179,2026-06-19T08:50,Vandenberg,3,4,downrange 2; launch area 1,0,2,64.0,157.4,0.0,0.98,2.6,0.0,18305
-Falcon 9 Block 5 | Starlink Group 17-28,2026-06-21T16:39,Vandenberg,3,3,upper-stage disposal 1; downrange 1; launch area 1,0,3,54.0,76.9,0.0,3.57,5.33,0.0,1315004
-Falcon 9 Block 5 | Project Starfall Demonstration Mission,2026-06-23T10:53,Cape,4,4,upper-stage disposal 1; launch area 1; downrange 1; launch site airspace 1,0,5,71.1,,0.5,2.73,2.73,0.0,548102
-Falcon 9 Block 5 | Starlink Group 17-45,2026-06-25T03:30,Vandenberg,3,3,upper-stage disposal 1; downrange 1; launch area 1,0,2,31.6,54.9,0.0,2.72,3.48,0.0,1315004
-Falcon 9 Block 5 | Starlink Group 17-40,2026-06-28T16:09,Vandenberg,4,4,downrange 2; upper-stage disposal 1; launch area 1,0,6,26.9,137.0,0.0,2.93,4.8,0.0,1322796
-Falcon 9 Block 5 | Sirius SXM-11,2026-06-29T02:25,Cape,3,3,launch site airspace 1; launch area 1; downrange 1,0,4,55.0,,4.82,4.82,4.82,0.0,24909
-Falcon 9 Block 5 | Starlink Group 17-46,2026-07-02T02:58,Vandenberg,4,4,downrange 2; upper-stage disposal 1; launch area 1,0,3,38.2,79.1,0.0,2.33,3.5,0.0,1322796
-Atlas V 551 | Amazon Leo (LA-08),2026-07-02T04:30,Cape,8,8,upper-stage disposal 2; launch site airspace 2; downrange 2; far downrange 1; launch area 1,0,0,56.0,148.1,1.5,4.97,4.97,0.0,749001
-Falcon 9 Block 5 | Starlink Group 10-50,2026-07-05T10:50,Cape,4,4,upper-stage disposal 1; downrange 1; launch site airspace 1; launch area 1,0,3,115.0,77.5,1.05,1.13,6.07,0.0,1651334
-Falcon 9 Block 5 | Transporter 17 (Dedicated SSO Rideshare),2026-07-07T07:12,Vandenberg,3,3,upper-stage disposal 1; downrange 1; launch area 1,0,3,44.7,,0.0,3.27,3.27,0.0,341184
-Falcon 9 Block 5 | Starlink Group 10-42,2026-07-09T09:25,Cape,4,4,upper-stage disposal 1; downrange 1; launch site airspace 1; launch area 1,0,4,45.7,80.2,1.67,1.67,3.08,0.0,1650446
-Falcon 9 Block 5 | Starlink Group 17-48,2026-07-11T03:01,Vandenberg,4,4,downrange 2; upper-stage disposal 1; launch area 1,0,3,40.6,98.6,0.0,4.72,4.72,0.0,1322796
-Falcon 9 Block 5 | Starlink Group 15-14,2026-07-14T01:28,Vandenberg,3,3,downrange 2; launch area 1,0,2,11.6,123.1,0.0,0.32,3.65,0.0,20750
-Falcon 9 Block 5 | Starlink Group 10-45,2026-07-14T09:10,Cape,4,4,upper-stage disposal 1; downrange 1; launch area 1; launch site airspace 1,0,4,21.5,150.8,3.13,3.63,7.43,0.0,1651334
-Falcon 9 Block 5 | SDA Tranche 1 Transport Layer E,2026-07-16T20:32,Vandenberg,3,4,upper-stage disposal 1; downrange 1; launch area 1,0,1,57.8,100.7,0.0,0.27,1.95,0.0,1897503
-Falcon 9 Block 5 | Starlink Group 17-39,2026-07-21T14:49,Vandenberg,8,4,downrange 4; upper-stage disposal 2; launch area 2,4,3,52.5,21.8,0.0,2.68,5.68,0.0,1322796
-Falcon 9 Block 5 | MRV-1,2026-07-21T21:15,Cape,4,4,upper-stage disposal 1; launch site airspace 1; launch area 1; downrange 1,0,7,75.6,,0.7,1.85,1.85,0.0,1203396
-Starship | Flight 13,2026-07-24T22:51,Starbase,23,13,upper-stage disposal 6; downrange 6; far downrange 5; launch area 4; launch corridor 2,13,24,77.9,110.7,1.88,1.88,77.68,0.0,1669008
-Falcon 9 Block 5 | Starlink Group 17-51,2026-07-25T15:51,Vandenberg,4,4,downrange 2; upper-stage disposal 1; launch area 1,0,4,53.9,117.0,0.0,2.63,4.37,0.0,1322796
-Falcon 9 Block 5 | NROL-95,2026-07-30T07:10,Cape,3,3,upper-stage disposal 1; launch area 1; downrange 1,0,4,59.7,149.3,0.0,1.28,2.53,0.0,213226
-Falcon 9 Block 5 | Starlink Group 17-52,2026-08-01T03:08,Vandenberg,4,4,downrange 2; upper-stage disposal 1; launch area 1,0,5,81.7,39.0,0.0,4.72,4.72,0.0,1322796
-Falcon 9 Block 5 | Starlink Group 17-53,2026-08-04T17:05,Vandenberg,4,4,downrange 2; upper-stage disposal 1; launch area 1,0,8,54.6,119.2,0.0,3.9,5.6,0.0,1322389
-Falcon 9 Block 5 | BlueBird 11-13 (Block 2 #6-8),2026-08-05T07:49,Cape,5,4,downrange 2; upper-stage disposal 1; launch area 1; launch site airspace 1,0,3,44.6,27.6,2.83,5.48,8.03,0.0,1678149
-Falcon 9 Block 5 | Starlink Group 17-38,2026-08-08T16:35,Vandenberg,4,4,downrange 2; upper-stage disposal 1; launch area 1,0,0,26.6,139.2,0.0,3.42,5.13,0.0,1322389
-Falcon 9 Block 5 | Starlink Group 10-19,2026-08-11T15:58,Cape,7,4,launch site airspace 3; upper-stage disposal 2; downrange 1; launch area 1,3,7,100.0,107.4,2.48,2.73,12.6,0.0,1608125
-Falcon 9 Block 5 | Starlink Group 17-49,2026-08-12T04:46,Vandenberg,5,4,upper-stage disposal 2; downrange 2; launch area 1,0,6,36.6,149.1,0.0,4.72,5.27,0.0,1322389
-Falcon 9 Block 5 | Globalstar 2-R Mission 1 (x 8),2026-08-16T01:12,Cape,3,3,downrange 1; launch area 1; launch site airspace 1,0,4,62.8,,0.75,1.07,1.07,0.0,29069
-Falcon 9 Block 5 | USSF-366,2026-08-16T01:50,Vandenberg,3,3,downrange 2; launch area 1,0,4,83.7,220.9,0.0,4.12,14.15,0.0,20750
-Falcon 9 Block 5 | Starlink Group 17-50,2026-08-19T04:01,Vandenberg,4,4,downrange 2; upper-stage disposal 1; launch area 1,0,6,33.5,148.5,0.0,4.72,4.98,0.0,1322389
-Falcon 9 Block 5 | Starlink Group 10-39,2026-08-21T15:14,Cape,8,4,upper-stage disposal 2; launch site airspace 2; launch area 2; downrange 2,4,1,120.8,111.4,6.13,6.13,13.63,0.0,1648989
-Falcon 9 Block 5 | Starlink Group 15-20,2026-08-22T07:25,Vandenberg,3,3,downrange 2; launch area 1,0,2,45.7,110.7,0.0,2.43,4.72,0.0,20750
-Falcon 9 Block 5 | Starlink Group 10-49,2026-08-25T09:33,Cape,4,4,upper-stage disposal 1; launch site airspace 1; launch area 1; downrange 1,0,4,86.9,32.5,4.45,4.88,7.22,0.0,1648682
-Falcon 9 Block 5 | Starlink Group 15-22,2026-08-26T09:35,Vandenberg,3,3,downrange 2; launch area 1,0,2,47.2,177.9,0.0,4.38,9.1,0.0,20750
-Falcon Heavy | Nancy Grace Roman Space Telescope,2026-08-30T11:26,Cape,3,3,launch corridor 1; launch site airspace 1; far downrange 1,0,4,70.3,,1.1,1.27,1.27,0.0,49725
-Falcon 9 Block 5 | Starlink Group 15-23,2026-09-02T08:42,Vandenberg,3,3,downrange 2; launch area 1,0,2,45.5,175.4,0.0,4.42,9.43,0.0,30007
-Falcon 9 Block 5 | Starlink Group 15-24,2026-09-06T14:26,Vandenberg,3,3,downrange 2; launch area 1,0,0,100.2,138.8,0.0,3.72,7.52,0.0,30007
-Falcon 9 Block 5 | USSF-153,2026-09-10T15:42,Vandenberg,4,4,downrange 2; upper-stage disposal 1; launch area 1,0,4,53.6,170.1,0.0,0.58,5.03,0.0,836734
-Falcon 9 Block 5 | O3b mPower 11-13,2026-09-13T18:49,Cape,3,3,launch site airspace 1; launch area 1; downrange 1,0,4,76.5,,0.83,1.18,1.18,0.0,42608
-Falcon 9 Block 5 | USSF-259,2026-09-17T01:07,Vandenberg,6,6,downrange 3; upper-stage disposal 2; launch area 1,0,9,58.4,176.1,0.0,0.43,12.75,0.0,1098791
-Falcon 9 Block 5 | Starlink Group 15-27,2026-09-20T01:47,Vandenberg,4,4,downrange 2; upper-stage disposal 1; launch area 1,0,4,78.9,134.5,0.0,0.17,2.3,0.0,836734
-Falcon 9 Block 5 | USSF-385,2026-09-26T14:00,Vandenberg,4,4,downrange 2; upper-stage disposal 1; launch area 1,0,2,73.2,120.8,0.0,2.27,5.42,0.0,836734
-Starship | Starlink Group 31-1 (Starship Flight 14),2026-09-28T12:48,Starbase,12,14,far downrange 5; downrange 2; upper-stage disposal 2; launch area 2; launch corridor 1,0,7,58.8,306.6,1.5,3.05,9.95,0.0,2438557
-Falcon 9 Block 5 | Crew-13,2026-10-01T15:10,Cape,4,4,upper-stage disposal 1; launch site airspace 1; downrange 1; launch area 1,0,4,65.2,162.3,1.0,1.0,1.82,0.0,542601
-Falcon 9 Block 5 | Transporter 18 (Dedicated SSO Rideshare),2026-10-01T18:32,Vandenberg,3,3,upper-stage disposal 1; downrange 1; launch corridor 1,0,2,30.2,165.6,0.0,1.2,2.28,0.0,1210919
-Falcon Heavy | NROL-97,2026-10-02T03:54,Cape,4,4,upper-stage disposal 1; launch site airspace 1; launch corridor 1; far downrange 1,0,5,54.3,,1.87,2.72,2.72,0.0,267072
-Falcon 9 Block 5 | SDA Tranche 1 Transport Layer A,2026-10-10T07:39,Vandenberg,13,5,downrange 8; launch area 3; upper-stage disposal 2,8,11,20.4,272.3,0.0,3.25,6.62,0.0,1864759
-Falcon 9 Block 5 | Starlink Group 15-25,2026-10-13T00:28,Vandenberg,4,4,downrange 2; upper-stage disposal 1; launch area 1,0,2,62.6,246.0,0.0,1.67,14.15,0.0,836734
-Falcon 9 Block 5 | Dragon CRS-2 SpX-35,2026-10-13T10:33,Cape,3,3,upper-stage disposal 1; launch site airspace 1; launch corridor 1,0,4,48.7,129.5,1.0,1.0,1.8,0.0,555568
-Falcon 9 Block 5 | USSF-481,2026-10-16T00:01,Vandenberg,6,6,downrange 3; upper-stage disposal 2; launch area 1,0,4,61.6,172.5,0.0,0.43,6.4,0.0,1164410
-Falcon 9 Block 5 | Bandwagon 5 (Dedicated Mid-Inclination Rideshare),2026-10-20T11:04,Cape,5,4,launch site airspace 2; upper-stage disposal 1; downrange 1; launch area 1,1,5,48.9,179.2,2.85,3.17,8.87,0.0,35745
-Falcon 9 Block 5 | Starlink Group 15-15,2026-10-23T22:48,Vandenberg,10,4,downrange 5; launch area 4; upper-stage disposal 1,6,0,37.0,246.2,0.0,4.72,39.57,0.0,836734
-Falcon 9 Block 5 | Starlink Group 15-16,2026-10-27T07:25,Vandenberg,5,4,downrange 3; upper-stage disposal 1; launch area 1,0,3,45.4,256.9,0.0,8.83,30.08,0.0,836734
-Falcon 9 Block 5 | Starlink Group 15-18,2026-10-31T04:04,Vandenberg,4,4,downrange 2; upper-stage disposal 1; launch area 1,0,6,64.2,228.8,0.0,4.42,27.1,0.0,836734
-Falcon 9 Block 5 | USSF-432,2026-11-07T00:48,Vandenberg,5,4,downrange 3; upper-stage disposal 1; launch area 1,1,6,82.8,275.1,0.0,0.2,30.4,0.0,831731
-Falcon 9 Block 5 | USSF-627,2026-11-12T04:36,Vandenberg,4,4,downrange 2; upper-stage disposal 1; launch area 1,0,5,54.4,297.4,0.0,2.68,30.38,0.0,831731
-Starship | Starlink Group 31-2 (Starship Flight 15),2026-11-13T22:47,Starbase,8,11,far downrange 3; launch area 2; launch corridor 1; upper-stage disposal 1; downrange 1,0,6,58.4,77.3,1.52,1.52,2.73,1.3,1060500
-Vulcan VC6L | Amazon Leo (LV-01),2026-11-15T17:40,Cape,8,6,far downrange 3; upper-stage disposal 2; launch corridor 1; launch site airspace 1; launch area 1,2,17,98.3,132.1,1.82,1.82,6.18,0.0,2594928
-Falcon 9 Block 5 | USSF-317,2026-11-21T04:20,Vandenberg,8,4,downrange 4; upper-stage disposal 2; launch area 2,4,8,85.0,175.7,0.0,4.9,32.08,0.0,831835
-Falcon 9 Block 5 | NROL-136,2026-11-22T12:23,Vandenberg,3,4,downrange 1; upper-stage disposal 1; launch area 1,0,3,69.4,189.7,0.0,0.55,5.0,0.0,830885
-Falcon 9 Block 5 | USSF-266,2026-11-24T16:08,Vandenberg,6,4,downrange 4; upper-stage disposal 1; launch area 1,2,5,53.3,190.6,0.0,0.77,14.65,0.0,477982
-Falcon 9 Block 5 | Cygnus CRS-2 NG-25 (S.S. James “Jim” A. Lovell),2026-11-29T15:47,Cape,4,4,upper-stage disposal 1; launch site airspace 1; downrange 1; launch area 1,0,6,63.3,134.1,1.22,1.22,2.0,0.0,694020
-Falcon 9 Block 5 | USSF-380,2026-11-30T04:22,Vandenberg,4,4,downrange 2; upper-stage disposal 1; launch area 1,0,6,64.3,226.3,0.0,4.4,19.25,0.0,831731
-Falcon 9 Block 5 | CHORUS,2026-12-04T12:55,Cape,4,4,upper-stage disposal 1; launch site airspace 1; launch area 1; downrange 1,0,3,47.7,,0.8,2.42,2.42,0.0,460987
-Falcon 9 Block 5 | NROL-132,2026-12-05T21:00,Vandenberg,4,4,downrange 2; upper-stage disposal 1; launch area 1,0,4,56.1,212.2,0.0,1.37,23.9,0.0,831731
-Falcon 9 Block 5 | OneWeb 21,2026-12-07T15:50,Vandenberg,4,4,downrange 2; upper-stage disposal 1; launch corridor 1,0,4,52.7,55.3,0.0,0.93,1.92,0.0,746268
+launch,launch_time_utc,site,hazard_notams,distinct_areas,phases,scrubbed_attempt_notams,never_active_notams,first_faa_notice_hours_before,first_foreign_notice_hours_before,hours_tfr,hours_faa,hours_in_force,hours_after_flight_day,hours_return,sum_distinct_area_km2
+Falcon 9 Block 5 | Starlink Group 11-39,2025-10-03T14:06,Vandenberg,6,6,upper-stage disposal 3; downrange 2; launch area 1,0,3,52.2,114.1,0.0,3.27,4.23,0.0,0.0,1351980
+Falcon 9 Block 5 | Starlink Group 10-59,2025-10-07T06:46,Cape,4,4,upper-stage disposal 1; launch area 1; downrange 1; launch site airspace 1,0,3,134.0,127.5,4.87,4.87,12.37,0.0,0.0,1609158
+Falcon 9 Block 5 | Starlink Group 11-17,2025-10-08T03:54,Vandenberg,6,6,upper-stage disposal 3; downrange 2; launch area 1,0,0,41.9,107.7,0.0,6.4,6.4,0.0,0.0,1351980
+Gravity-1 | 3 satellites,2025-10-11T02:20,Yellow Sea (Haiyang),1,1,downrange 1,0,0,,89.4,0.0,0.0,0.37,0.0,0.0,1996
+Long March 2D | Shiyan 31,2025-10-13T10:00,Jiuquan,0,0,,0,0,,,0.0,0.0,0.0,0.0,0.0,0
+Starship | Flight 11,2025-10-13T23:23,Starbase,16,16,far downrange 9; upper-stage disposal 3; launch area 2; launch corridor 2,0,18,77.6,247.0,1.48,1.48,22.88,18.8,0.0,2248940
+Falcon 9 Block 5 | Amazon Leo (KF-03),2025-10-14T01:58,Cape,5,4,upper-stage disposal 2; downrange 1; launch site airspace 1; launch area 1,1,7,99.2,94.3,2.92,2.92,8.73,0.0,0.0,923347
+Electron | Owl New World (StriX Launch 7),2025-10-14T16:33,Mahia,4,4,launch site airspace 1; launch area 1; far downrange 1; downrange 1,0,4,,42.2,0.0,0.0,1.28,0.0,0.0,176857
+Falcon 9 Block 5 | SDA Tranche 1 Transport Layer C,2025-10-15T23:06,Vandenberg,3,4,upper-stage disposal 1; downrange 1; launch area 1,0,4,60.9,169.4,0.0,0.33,3.87,0.0,0.0,549453
+Long March 8A | SatNet LEO Group 12,2025-10-16T01:33,Wenchang,2,2,far downrange 1; downrange 1,0,0,,181.7,0.0,0.0,0.63,0.0,0.0,20794
+Falcon 9 Block 5 | Starlink Group 10-52,2025-10-16T09:27,Cape,5,4,upper-stage disposal 2; downrange 1; launch site airspace 1; launch area 1,1,5,45.8,226.8,3.45,3.85,12.37,0.0,0.0,1609158
+Long March 6A | SpaceSail Polar Group #6,2025-10-17T07:08,Taiyuan,2,2,downrange 2,0,0,,71.7,0.0,0.0,0.43,0.0,0.0,3401
+Kinetica 1 | PRSC-HS1 & AIRSAT-03/04,2025-10-19T03:33,Jiuquan,3,3,far downrange 2; launch area 1,0,0,,114.8,0.0,0.0,2.27,1.5,0.0,41614
+Falcon 9 Block 5 | Starlink Group 10-17,2025-10-19T17:39,Cape,4,4,upper-stage disposal 1; downrange 1; launch site airspace 1; launch area 1,0,8,55.6,258.0,3.23,3.7,7.43,0.0,0.0,1607001
+Falcon 9 Block 5 | Starlink Group 11-19,2025-10-19T19:24,Vandenberg,6,6,upper-stage disposal 3; downrange 2; launch area 1,0,4,57.5,216.3,0.0,4.43,19.2,0.0,0.0,1351980
+Falcon 9 Block 5 | Starlink Group 11-5,2025-10-22T14:16,Vandenberg,6,6,upper-stage disposal 3; downrange 2; launch area 1,0,7,51.9,137.7,0.0,2.42,32.0,19.2,0.0,1351980
+Long March 5 | TJSW-20,2025-10-23T14:30,Wenchang,3,3,far downrange 2; downrange 1,0,0,47.1,76.0,0.0,1.33,1.43,0.0,0.0,36008
+Falcon 9 Block 5 | SpainSat NG II,2025-10-24T01:30,Cape,6,5,launch site airspace 3; upper-stage disposal 1; launch area 1; downrange 1,0,4,59.0,,0.62,11.07,15.15,9.62,0.0,87007
+Falcon 9 Block 5 | Starlink Group 11-12,2025-10-25T14:20,Vandenberg,6,6,upper-stage disposal 3; downrange 2; launch area 1,0,3,75.1,192.1,0.0,1.88,36.8,24.0,0.0,1351980
+H3-24 | HTV-X1,2025-10-26T00:00,Tanegashima,2,2,far downrange 2,0,0,29.3,52.1,0.0,0.5,5.05,0.0,0.0,1938499
+Long March 3B/E | Gaofen-14 02,2025-10-26T03:55,Xichang,1,1,downrange 1,0,0,,92.8,0.0,0.0,0.5,0.0,0.0,3697
+Falcon 9 Block 5 | Starlink Group 10-21,2025-10-26T15:00,Cape,4,4,upper-stage disposal 1; downrange 1; launch site airspace 1; launch area 1,0,5,52.9,160.1,2.12,2.12,7.05,0.0,0.0,1609158
+Falcon 9 Block 5 | Starlink Group 11-21,2025-10-28T00:43,Vandenberg,6,6,upper-stage disposal 3; downrange 2; launch area 1,0,3,62.9,173.9,0.0,6.4,35.2,28.8,0.0,1351980
+Falcon 9 Block 5 | Starlink Group 10-37,2025-10-29T16:35,Cape,5,4,downrange 2; upper-stage disposal 1; launch area 1; launch site airspace 1,0,3,51.8,182.4,4.33,4.7,7.43,0.0,0.0,1609158
+Long March 2F/G | Shenzhou 21,2025-10-31T15:44,Jiuquan,1,1,launch corridor 1,0,0,,272.5,0.0,0.0,0.67,0.0,0.0,194954
+Falcon 9 Block 5 | Starlink Group 11-23,2025-10-31T20:41,Vandenberg,7,7,upper-stage disposal 4; downrange 2; launch area 1,0,5,58.6,197.8,0.0,7.72,36.8,24.0,0.0,1353486
+Falcon 9 Block 5 | Bandwagon 4 (Dedicated Mid-Inclination Rideshare),2025-11-02T05:09,Cape,4,4,upper-stage disposal 1; launch site airspace 1; launch area 1; downrange 1,0,4,57.9,167.4,1.22,1.22,2.07,0.0,0.0,516988
+LVM-3 | CMS-03 (GSAT-7R),2025-11-02T11:56,Sriharikota,1,3,launch area 1,0,0,,239.4,0.0,0.0,1.23,0.0,0.0,41048
+Long March 7A | Yaogan 46,2025-11-03T03:47,Wenchang,3,3,far downrange 2; downrange 1,0,0,82.3,87.5,0.0,0.4,0.48,0.0,0.0,44049
+Ariane 62 | Sentinel-1D,2025-11-04T21:02,Kourou,7,7,downrange 3; launch area 2; launch site airspace 1; far downrange 1,0,0,101.9,269.9,0.0,1.27,12.48,0.0,0.0,97701
+Electron | The Nation God Navigates (iQPS Launch 5),2025-11-05T19:51,Mahia,4,4,launch area 1; launch site airspace 1; far downrange 1; downrange 1,0,4,,66.1,0.0,0.0,1.08,0.0,0.0,321510
+Falcon 9 Block 5 | Starlink Group 6-81,2025-11-06T01:31,Cape,7,7,upper-stage disposal 3; downrange 2; launch site airspace 1; launch area 1,0,5,61.2,177.0,2.9,3.22,17.47,10.23,0.0,2945701
+Falcon 9 Block 5 | Starlink Group 11-14,2025-11-06T21:13,Vandenberg,6,7,upper-stage disposal 3; downrange 2; launch area 1,0,3,33.2,150.1,0.0,2.03,35.2,28.8,0.0,1353486
+Long March 11 | Shiyan 32 01-03,2025-11-08T21:01,Yellow Sea (Haiyang),2,2,far downrange 1; downrange 1,0,0,,85.9,0.0,0.0,0.52,0.0,0.0,16107
+Kinetica 1 | Chutian-2 01 & 02,2025-11-09T03:32,Jiuquan,3,3,far downrange 2; launch area 1,0,1,,50.1,0.0,0.0,0.82,0.0,0.0,42165
+Falcon 9 Block 5 | Starlink Group 10-51,2025-11-09T08:10,Cape,7,4,launch site airspace 2; launch area 2; downrange 2; upper-stage disposal 1,3,3,61.4,152.9,7.53,7.68,14.87,0.0,0.0,1612247
+Long March 12 | SatNet LEO Group 13,2025-11-10T02:41,Wenchang,1,1,far downrange 1,0,0,,162.9,0.0,0.0,0.47,0.0,0.0,2784
+Ceres-1 | Jilin-1 High Resolution-04C and others,2025-11-10T04:02,Jiuquan,1,1,far downrange 1,0,0,,93.1,0.0,0.0,0.62,0.0,0.0,23982
+Falcon 9 Block 5 | Starlink Group 6-87,2025-11-11T03:21,Cape,7,7,upper-stage disposal 3; downrange 2; launch area 1; launch site airspace 1,0,8,12.7,161.8,0.95,4.88,36.78,29.55,0.0,2945701
+New Glenn | EscaPADE,2025-11-13T20:55,Cape,12,7,far downrange 4; launch site airspace 4; launch corridor 2; downrange 2,6,18,44.3,82.4,3.58,6.03,13.95,1.98,0.0,316989
+Atlas V 551 | ViaSat-3 F2 (ViaSat-3 EMEA),2025-11-14T03:04,Cape,12,6,launch site airspace 4; downrange 4; launch area 2; far downrange 2,6,10,34.0,,1.58,5.7,5.7,0.0,0.0,111283
+Falcon 9 Block 5 | Starlink Group 6-89,2025-11-15T03:08,Cape,7,6,upper-stage disposal 3; downrange 2; launch site airspace 1; launch area 1,0,4,58.5,111.4,4.88,4.88,45.12,25.58,0.0,2222322
+Falcon 9 Block 5 | Starlink Group 6-85,2025-11-15T06:44,Cape,6,6,upper-stage disposal 3; downrange 2; launch area 1,0,7,43.6,53.8,0.0,4.72,7.07,0.0,0.0,2942724
+Falcon 9 Block 5 | Sentinel-6B,2025-11-17T05:21,Vandenberg,5,6,downrange 2; upper-stage disposal 2; launch area 1,0,3,52.6,152.8,0.0,1.57,1.88,0.0,0.0,333547
+Falcon 9 Block 5 | Starlink Group 6-94,2025-11-19T00:12,Cape,6,6,upper-stage disposal 2; downrange 2; launch site airspace 1; launch area 1,0,8,34.8,142.9,1.22,1.83,6.95,0.0,0.0,2271748
+Long March 2C | Shijian 30 A-C,2025-11-19T04:01,Jiuquan,2,2,downrange 2,0,0,,63.6,0.0,0.0,0.57,0.0,0.0,4512
+Electron | Follow My Speed (BlackSky Gen-3 3),2025-11-20T12:43,Mahia,8,4,launch site airspace 2; launch area 2; downrange 2; far downrange 2,0,0,,61.2,0.0,0.0,6.17,3.08,0.0,137272
+Falcon 9 Block 5 | Starlink Group 6-78,2025-11-21T03:39,Cape,7,7,upper-stage disposal 3; downrange 2; launch area 1; launch site airspace 1,0,5,50.7,134.0,1.28,4.88,22.58,15.35,0.0,2945701
+Long March 3B/E | TJSW-21,2025-11-21T10:55,Xichang,2,2,downrange 2,0,0,,104.3,0.0,0.0,0.62,0.0,0.0,3673
+Falcon 9 Block 5 | Starlink Group 6-79,2025-11-22T07:53,Cape,7,7,upper-stage disposal 3; downrange 2; launch site airspace 1; launch area 1,0,8,44.0,117.2,4.32,4.32,14.4,7.17,0.0,2945701
+Falcon 9 Block 5 | Starlink Group 11-30,2025-11-23T08:48,Vandenberg,6,7,upper-stage disposal 3; downrange 2; launch area 1,0,3,40.3,153.8,0.0,6.4,11.2,4.8,0.0,1353486
+Long March 2F/G | Shenzhou 22,2025-11-25T04:11,Jiuquan,1,1,launch corridor 1,0,0,,191.7,0.0,0.0,0.67,0.0,0.0,194954
+"Angara 1.2 | 3 x Rodnik (Kosmos 2597, 2598, 2599)",2025-11-25T13:42,Plesetsk,1,2,downrange 1,0,0,,55.8,0.0,0.0,1.5,0.0,0.0,12258
+Nuri | CAS500-3,2025-11-26T16:13,Naro,4,5,far downrange 2; downrange 1; launch area 1,0,0,,651.1,0.0,0.0,1.53,0.0,0.0,59721
+Soyuz 2.1a | Soyuz MS-28,2025-11-27T09:27,Baikonur,5,4,downrange 2; launch area 2; launch corridor 1,0,0,,188.1,0.0,0.0,1.05,0.0,0.0,255144
+Falcon 9 Block 5 | Transporter 15 (Dedicated SSO Rideshare),2025-11-28T18:44,Vandenberg,7,4,downrange 4; launch area 2; upper-stage disposal 1,3,5,79.9,,0.0,2.65,2.65,0.0,0.0,361749
+Long March 7A | Shijian 28,2025-11-30T12:20,Wenchang,3,3,far downrange 2; downrange 1,0,0,41.1,52.5,0.0,1.32,1.4,0.0,0.0,44570
+Falcon 9 Block 5 | Starlink Group 6-86,2025-12-01T07:44,Cape,7,7,upper-stage disposal 3; downrange 2; launch site airspace 1; launch area 1,0,6,109.7,151.7,4.88,4.88,37.93,30.7,0.0,2945701
+Vega-C | KOMPSAT-7,2025-12-01T17:21,Kourou,6,6,launch area 2; launch site airspace 1; downrange 1; upper-stage disposal 1; far downrange 1,0,3,148.8,250.1,10.5,10.5,29.08,15.5,0.0,189021
+Falcon 9 Block 5 | Starlink Group 15-10,2025-12-02T05:28,Vandenberg,3,3,downrange 1; upper-stage disposal 1; launch area 1,0,4,41.0,181.7,0.0,4.38,15.27,0.0,0.0,981503
+Falcon 9 Block 5 | Starlink Group 6-95,2025-12-02T22:18,Cape,7,7,upper-stage disposal 3; downrange 2; launch site airspace 1; launch area 1,0,5,57.7,190.2,2.63,3.58,7.23,0.0,0.0,2946472
+Zhuque-3 | Demo Flight,2025-12-03T04:00,Jiuquan,2,2,downrange 2,0,0,,26.6,0.0,0.0,1.13,0.0,0.0,2931
+Falcon 9 Block 5 | Starlink Group 11-25,2025-12-04T20:42,Vandenberg,6,7,upper-stage disposal 3; downrange 2; launch area 1,0,3,74.1,196.3,0.0,5.58,35.0,19.2,0.0,1353486
+Kuaizhou 1A | Traffic VDES A & B,2025-12-05T09:00,Jiuquan,1,1,far downrange 1,0,1,,35.0,0.0,0.0,1.0,0.0,0.0,58574
+Long March 8A | SatNet LEO Group 14,2025-12-06T07:53,Wenchang,2,2,far downrange 1; downrange 1,0,2,,119.2,0.0,0.0,0.6,0.0,0.0,20752
+Falcon 9 Block 5 | Starlink Group 11-15,2025-12-07T17:58,Vandenberg,6,7,upper-stage disposal 3; downrange 2; launch area 1,0,3,54.9,123.8,0.0,2.68,6.4,0.0,0.0,1353486
+Long March 6A | SatNet LEO Group 15,2025-12-08T22:11,Taiyuan,1,1,downrange 1,0,0,,108.6,0.0,0.0,0.27,0.0,0.0,893
+Falcon 9 Block 5 | Starlink Group 6-92,2025-12-08T22:26,Cape,12,6,upper-stage disposal 4; downrange 4; launch site airspace 2; launch area 2,6,7,96.0,246.1,3.65,6.85,14.32,0.0,0.0,2273451
+Long March 4B | Yaogan 47,2025-12-09T03:41,Jiuquan,1,1,downrange 1,0,0,,113.8,0.0,0.0,0.38,0.0,0.0,909
+Long March 3B/E | TJSW-22,2025-12-09T15:08,Xichang,2,2,far downrange 1; downrange 1,0,0,,125.0,0.0,0.0,1.05,0.0,0.0,4512
+Falcon 9 Block 5 | NROL-77,2025-12-09T19:16,Cape,5,5,upper-stage disposal 2; downrange 1; launch site airspace 1; launch area 1,0,4,118.7,99.0,1.0,1.23,2.1,0.0,0.0,468264
+Kinetica 1 | 9 satellites,2025-12-10T04:03,Jiuquan,3,3,far downrange 2; launch area 1,0,0,,137.6,0.0,0.0,0.68,0.0,0.0,41611
+Falcon 9 Block 5 | Starlink Group 15-11,2025-12-10T11:40,Vandenberg,4,3,upper-stage disposal 2; downrange 1; launch area 1,0,2,48.0,119.2,0.0,4.38,6.32,0.0,0.0,981503
+Falcon 9 Block 5 | Starlink Group 6-90,2025-12-11T22:01,Cape,8,7,upper-stage disposal 3; launch site airspace 2; downrange 2; launch area 1,0,4,57.1,158.8,9.77,9.77,12.12,4.88,0.0,2946472
+Long March 12 | SatNet LEO Group 16,2025-12-11T23:00,Wenchang,1,1,far downrange 1,0,0,,206.9,0.0,0.0,0.47,0.0,0.0,2863
+Kuaizhou 11 | DEAR-5,2025-12-13T01:08,Jiuquan,1,1,far downrange 1,0,0,,52.3,0.0,0.0,1.17,0.0,0.0,162614
+Electron | Raise and Shine (RAISE-4),2025-12-14T03:09,Mahia,4,4,launch site airspace 1; launch area 1; downrange 1; far downrange 1,0,4,,68.8,0.0,0.0,1.58,0.0,0.0,148819
+Falcon 9 Block 5 | Starlink Group 15-12,2025-12-14T05:49,Vandenberg,3,3,downrange 1; upper-stage disposal 1; launch area 1,0,3,36.6,135.6,0.0,4.38,9.4,0.0,0.0,981503
+Falcon 9 Block 5 | Starlink Group 6-82,2025-12-15T05:25,Cape,6,6,upper-stage disposal 2; downrange 2; launch site airspace 1; launch area 1,0,5,59.7,149.2,4.88,4.88,7.23,0.0,0.0,2272519
+Long March 4B | Ziyuan-3-04,2025-12-16T03:17,Taiyuan,2,2,far downrange 1; downrange 1,0,0,,97.5,0.0,0.0,1.47,0.0,0.0,9077
+Atlas V 551 | Amazon Leo (LA-04),2025-12-16T08:28,Cape,8,8,upper-stage disposal 2; launch site airspace 2; downrange 2; far downrange 1; launch area 1,0,7,109.8,178.0,1.5,3.55,3.63,0.0,0.0,743107
+Ariane 62 | Galileo L14 (FOC FM33 & FM34),2025-12-17T05:01,Kourou,5,5,downrange 2; far downrange 1; launch site airspace 1; launch area 1,0,0,,178.1,0.0,0.0,26.27,15.28,0.0,83215
+Falcon 9 Block 5 | Starlink Group 6-99,2025-12-17T13:42,Cape,8,6,upper-stage disposal 4; downrange 2; launch site airspace 1; launch area 1,1,10,116.2,236.6,2.63,2.63,22.58,0.0,0.0,2272519
+Falcon 9 Block 5 | Starlink Group 15-13,2025-12-17T15:27,Vandenberg,3,3,downrange 1; upper-stage disposal 1; launch area 1,0,2,48.1,142.4,0.0,0.52,7.7,0.0,0.0,981503
+Electron | Don't Be Such A Square (STP-S30),2025-12-18T05:03,Wallops,5,5,launch area 2; downrange 2; far downrange 1,0,4,135.7,,4.0,4.0,4.0,0.0,0.0,363618
+Long March 5 | TJSW-23,2025-12-20T12:30,Wenchang,3,3,far downrange 2; downrange 1,0,2,92.1,533.0,0.0,12.0,12.0,8.0,0.0,34924
+Electron | The Wisdom God Guides (iQPS Launch 6),2025-12-21T06:36,Mahia,8,7,launch area 2; launch site airspace 2; far downrange 2; downrange 2,4,8,,73.8,0.0,0.0,3.5,0.0,0.0,282248
+H3-22 | Michibiki 5 (QZS-5),2025-12-22T01:51,Tanegashima,1,1,far downrange 1,0,0,55.6,,0.0,1.0,1.0,0.0,0.0,166299
+HANBIT-Nano | Spaceward,2025-12-23T01:13,Alcantara,4,4,downrange 3; far downrange 1,2,0,,195.8,0.0,0.0,292.57,23.97,0.0,157030
+Long March 12A | Demo Flight,2025-12-23T02:00,Jiuquan,1,1,downrange 1,0,1,,22.0,0.0,0.0,2.33,0.0,0.0,2872
+LVM-3 | BlueBird 6 (Block 2 #1),2025-12-24T03:25,Sriharikota,2,3,launch area 1; far downrange 1,0,0,,187.4,0.0,0.0,4.0,0.0,0.0,96485
+Soyuz 2.1a | Obzor-R No.1,2025-12-25T14:11,Plesetsk,3,5,downrange 3,0,0,,241.8,0.0,0.0,14.3,2.3,0.0,24482
+Long March 8A | SatNet LEO Group 17,2025-12-25T23:26,Wenchang,2,2,far downrange 1; downrange 1,0,0,,157.7,0.0,0.0,0.6,0.0,0.0,21024
+Long March 3B/E | Fengyun-4C,2025-12-26T16:07,Xichang,2,2,far downrange 1; downrange 1,0,0,,100.3,0.0,0.0,1.03,0.0,0.0,4512
+Long March 4B | Tianhui 7,2025-12-30T04:12,Jiuquan,2,2,downrange 2,0,0,,95.7,0.0,0.0,0.53,0.0,0.0,3543
+Long March 7A | Shijian 29 A-B,2025-12-30T22:40,Wenchang,3,3,far downrange 2; downrange 1,0,0,30.8,109.2,0.0,0.63,0.7,0.0,0.0,44282
+Falcon 9 Block 5 | CSG-3,2026-01-03T02:09,Vandenberg,3,3,upper-stage disposal 1; downrange 1; launch area 1,0,3,38.9,,0.0,2.13,2.13,0.0,0.0,318559
+Falcon 9 Block 5 | Starlink Group 6-88,2026-01-04T06:48,Cape,9,6,downrange 4; upper-stage disposal 2; launch area 2; launch site airspace 1,1,11,86.3,106.9,4.17,8.17,17.98,4.0,0.0,2272519
+Falcon 9 Block 5 | Starlink Group 6-96,2026-01-09T21:41,Cape,6,6,upper-stage disposal 2; downrange 2; launch site airspace 1; launch area 1,0,4,76.0,244.9,4.12,4.88,17.47,0.0,0.0,2275043
+Falcon 9 Block 5 | Pandora / Twilight rideshare mission,2026-01-11T13:44,Vandenberg,4,4,downrange 2; upper-stage disposal 1; launch area 1,0,4,50.2,,0.0,3.1,3.1,0.0,0.0,355427
+PSLV-DL | EOS-N1 and others,2026-01-12T04:48,Sriharikota,2,2,launch area 1; far downrange 1,0,0,,256.3,0.0,0.0,6.0,0.0,0.0,192586
+Falcon 9 Block 5 | Starlink Group 6-97,2026-01-12T21:08,Cape,6,6,upper-stage disposal 2; downrange 2; launch site airspace 1; launch area 1,0,12,129.2,221.5,3.98,4.88,7.23,0.0,0.0,2272519
+Long March 6A | Yaogan 50-01,2026-01-13T14:16,Taiyuan,1,1,downrange 1,0,0,,103.2,0.0,0.0,0.35,0.0,0.0,869
+Long March 8A | SatNet LEO Group 18,2026-01-13T15:25,Wenchang,2,2,far downrange 1; downrange 1,0,0,,29.9,0.0,0.0,0.6,0.0,0.0,18470
+Falcon 9 Block 5 | Starlink Group 6-98,2026-01-14T18:08,Cape,6,6,upper-stage disposal 2; downrange 2; launch site airspace 1; launch area 1,0,7,54.2,181.2,0.62,1.05,2.82,0.0,0.0,2272519
+Long March 2C | AlSat 3A,2026-01-15T04:01,Jiuquan,2,2,downrange 2,0,0,,45.1,0.0,0.0,0.53,0.0,0.0,8806
+Ceres-1S | Tianqi 37-40,2026-01-15T20:10,Yellow Sea (Rizhao),2,2,downrange 1; launch area 1,0,0,,61.0,0.0,0.0,0.65,0.0,0.0,5692
+Long March 3B/E | Shijian 32,2026-01-16T16:55,Xichang,3,3,far downrange 2; downrange 1,0,0,,55.0,0.0,0.0,0.93,0.0,0.0,7547
+Ceres-2 | Demo Flight,2026-01-17T04:08,Jiuquan,3,3,downrange 2; launch area 1,0,0,,92.3,0.0,0.0,0.48,0.0,0.0,10359
+Falcon 9 Block 5 | NROL-105,2026-01-17T04:39,Vandenberg,4,5,downrange 2; upper-stage disposal 1; launch area 1,0,2,34.7,179.9,0.0,0.98,2.43,0.0,0.0,984817
+Falcon 9 Block 5 | Starlink Group 6-100,2026-01-18T23:31,Cape,6,6,upper-stage disposal 3; downrange 1; launch site airspace 1; launch area 1,0,4,83.2,165.9,2.0,2.4,37.93,30.7,0.0,2944380
+Long March 12 | SatNet LEO Group 19,2026-01-19T07:48,Wenchang,1,1,far downrange 1,0,0,,174.2,0.0,0.0,0.45,0.0,0.0,3232
+Falcon 9 Block 5 | Starlink Group 17-30,2026-01-22T05:47,Vandenberg,3,3,upper-stage disposal 1; downrange 1; launch area 1,0,2,38.8,54.5,0.0,4.72,5.6,0.0,0.0,1084993
+Electron | The Cosmos Will See You Now (Open Cosmos Constellation Launch 1),2026-01-22T10:52,Mahia,4,4,launch area 1; launch site airspace 1; far downrange 1; downrange 1,0,4,,55.6,0.0,0.0,1.83,0.0,0.0,266422
+Falcon 9 Block 5 | Starlink Group 17-20,2026-01-25T17:30,Vandenberg,3,3,upper-stage disposal 1; downrange 1; launch area 1,0,2,54.9,137.5,0.0,4.72,4.72,0.0,0.0,1084993
+Falcon 9 Block 5 | GPS III SV09,2026-01-28T04:53,Cape,3,3,downrange 1; launch area 1; launch site airspace 1,0,6,134.2,,1.47,1.47,1.47,0.0,0.0,32836
+Falcon 9 Block 5 | Starlink Group 17-19,2026-01-29T17:53,Vandenberg,3,3,upper-stage disposal 1; downrange 1; launch area 1,0,4,46.7,160.0,0.0,3.4,4.0,0.0,0.0,1084993
+Electron | Bridging The Swarm (NeonSat-1A),2026-01-30T01:21,Mahia,4,4,launch site airspace 1; launch area 1; downrange 1; far downrange 1,0,4,,48.9,0.0,0.0,1.83,0.0,0.0,170708
+Falcon 9 Block 5 | Starlink Group 6-101,2026-01-30T07:22,Cape,6,6,upper-stage disposal 3; launch site airspace 1; launch area 1; downrange 1,0,4,85.0,167.0,4.88,4.88,22.0,9.65,0.0,2944380
+Long March 2C | AlSat 3B,2026-01-31T04:01,Jiuquan,1,1,downrange 1,0,0,,43.0,0.0,0.0,0.52,0.0,0.0,7100
+Falcon 9 Block 5 | Starlink Group 17-32,2026-02-02T15:47,Vandenberg,3,3,upper-stage disposal 1; downrange 1; launch corridor 1,0,0,60.8,20.9,0.0,1.23,2.38,0.0,0.0,1091194
+Soyuz 2.1b/Fregat-M | Kosmos 2600-2608,2026-02-05T18:59,Plesetsk,5,5,downrange 3; far downrange 2,1,1,121.9,220.2,0.0,28.0,28.0,0.0,0.0,78026
+Long March 2F/G | Chinese Reusable Space Vehicle,2026-02-07T03:58,Jiuquan,2,2,downrange 2,0,0,,116.5,0.0,0.0,0.37,0.0,0.0,4656
+Falcon 9 Block 5 | Starlink Group 17-33,2026-02-07T20:58,Vandenberg,3,3,upper-stage disposal 1; downrange 1; launch area 1,0,3,79.4,78.7,0.0,4.72,6.33,0.0,0.0,1084993
+Falcon 9 Block 5 | Starlink Group 17-34,2026-02-11T17:11,Vandenberg,3,3,upper-stage disposal 1; downrange 1; launch area 1,0,6,49.0,159.0,0.0,3.95,5.6,0.0,0.0,1422587
+Smart Dragon 3 | PRSC-EO2 & 6 satellites,2026-02-12T06:37,South China Sea,3,3,launch area 2; far downrange 1,0,0,,73.5,0.0,0.0,0.68,0.0,0.0,25892
+Proton-M/Blok DM-03 | Elektro-L No.5,2026-02-12T08:52,Baikonur,2,2,downrange 1; launch area 1,0,0,,188.3,0.0,0.0,0.73,0.0,0.0,8319
+Vulcan VC4S | USSF-87,2026-02-12T09:22,Cape,4,4,launch site airspace 1; launch corridor 1; launch area 1; far downrange 1,0,6,42.2,,3.13,3.13,3.13,0.0,0.0,95324
+Ariane 64 | Amazon Leo LE-01,2026-02-12T16:45,Kourou,6,6,downrange 2; far downrange 2; launch area 1; launch site airspace 1,0,0,,215.5,0.0,0.0,33.15,19.33,0.0,418000
+Falcon 9 Block 5 | Crew-12,2026-02-13T10:15,Cape,5,5,upper-stage disposal 2; launch area 1; downrange 1; launch site airspace 1,0,4,45.8,202.9,1.0,1.0,1.95,0.0,0.0,244159
+Falcon 9 Block 5 | Starlink Group 17-13,2026-02-15T01:59,Vandenberg,3,3,upper-stage disposal 1; downrange 1; launch area 1,0,2,62.5,120.9,0.0,4.72,6.5,0.0,0.0,1423590
+Falcon 9 Block 5 | Starlink Group 6-103,2026-02-16T07:59,Cape,6,6,upper-stage disposal 3; launch site airspace 1; launch area 1; downrange 1,0,8,63.3,195.6,4.88,4.88,16.75,0.0,0.0,2944380
+Falcon 9 Block 5 | Starlink Group 10-36,2026-02-20T01:41,Cape,7,7,downrange 3; upper-stage disposal 2; launch site airspace 1; launch area 1,0,10,147.9,221.7,4.33,12.72,42.37,18.53,0.0,1094460
+Falcon 9 Block 5 | Starlink Group 17-25,2026-02-21T09:04,Vandenberg,3,3,upper-stage disposal 1; downrange 1; launch area 1,0,3,41.4,59.9,0.0,2.87,3.63,0.0,0.0,1423590
+Falcon 9 Block 5 | Starlink Group 6-104,2026-02-22T03:47,Cape,8,7,upper-stage disposal 4; downrange 2; launch area 1; launch site airspace 1,1,7,63.2,422.5,2.35,4.88,10.15,0.0,0.0,2945601
+Falcon 9 Block 5 | Starlink Group 6-110,2026-02-24T23:04,Cape,6,6,upper-stage disposal 3; launch site airspace 1; downrange 1; launch area 1,0,7,101.6,167.3,2.62,3.05,7.23,0.0,0.0,2944380
+Falcon 9 Block 5 | Starlink Group 17-26,2026-02-25T14:17,Vandenberg,3,3,upper-stage disposal 1; downrange 1; launch area 1,0,3,51.3,43.5,0.0,1.02,2.43,0.0,0.0,1423590
+Falcon 9 Block 5 | Starlink Group 6-108,2026-02-27T12:16,Cape,6,6,upper-stage disposal 2; downrange 2; launch site airspace 1; launch area 1,0,8,44.0,163.9,3.18,3.3,7.23,0.0,0.0,2271648
+Falcon 9 Block 5 | Starlink Group 17-23,2026-03-01T10:10,Vandenberg,4,3,upper-stage disposal 2; downrange 1; launch area 1,0,5,65.3,88.9,0.0,3.03,4.67,0.0,0.0,1423590
+Falcon 9 Block 5 | Starlink Group 10-41,2026-03-02T02:56,Cape,4,4,upper-stage disposal 1; downrange 1; launch area 1; launch site airspace 1,0,6,54.3,67.9,3.5,4.87,7.43,0.0,0.0,1609158
+Falcon 9 Block 5 | Starlink Group 10-40,2026-03-04T10:52,Cape,4,4,upper-stage disposal 1; downrange 1; launch site airspace 1; launch area 1,0,4,45.8,148.1,4.48,4.87,7.37,0.0,0.0,1609158
+KAIROS | Flight 3,2026-03-05T02:10,Kii,4,3,far downrange 3; launch area 1,2,0,200.4,-0.6,0.0,7.17,7.27,0.0,0.0,75082
+Electron | Insight At Speed Is A Friend Indeed (BlackSky Gen-3 4),2026-03-05T23:53,Mahia,3,3,launch area 1; far downrange 1; downrange 1,0,0,,28.5,0.0,0.0,2.67,0.0,0.0,122800
+Falcon 9 Block 5 | Starlink Group 17-18,2026-03-08T11:00,Vandenberg,6,3,upper-stage disposal 2; downrange 2; launch area 2,3,7,70.5,156.4,0.0,3.98,5.48,0.0,0.0,1423495
+Falcon 9 Block 5 | EchoStar 25,2026-03-10T04:19,Cape,6,6,upper-stage disposal 3; launch site airspace 1; launch area 1; downrange 1,0,4,59.4,153.4,3.7,3.7,7.1,0.0,0.0,608663
+Firefly Alpha | Stairway to Seven,2026-03-12T00:50,Vandenberg,6,3,far downrange 2; launch area 2; launch corridor 2,3,9,74.8,,2.77,2.77,2.77,0.0,0.0,227911
+Long March 8A | SatNet LEO Group 20,2026-03-12T19:48,Wenchang,2,2,far downrange 1; downrange 1,0,0,,65.7,0.0,0.0,0.6,0.0,0.0,18570
+Long March 2D | Shiyan 30 03-04,2026-03-12T22:33,Xichang,2,2,downrange 2,0,0,,89.9,0.0,0.0,0.43,0.0,0.0,3299
+Falcon 9 Block 5 | Starlink Group 17-31,2026-03-13T14:57,Vandenberg,3,3,upper-stage disposal 1; downrange 1; launch area 1,0,6,74.2,70.0,0.0,4.72,6.48,0.0,0.0,1423495
+Falcon 9 Block 5 | Starlink Group 10-48,2026-03-14T12:37,Cape,7,4,launch site airspace 2; downrange 2; launch area 2; upper-stage disposal 1,3,7,93.7,27.5,3.9,4.35,8.27,0.0,0.0,1649925
+Long March 6A | Yaogan 50-02,2026-03-15T13:22,Taiyuan,1,1,downrange 1,0,0,,152.7,0.0,0.0,0.35,0.0,0.0,942
+Kuaizhou 11 | 8 satellites,2026-03-16T04:12,Jiuquan,2,2,far downrange 2,0,0,,92.9,0.0,0.0,1.03,0.0,0.0,37277
+Falcon 9 Block 5 | Starlink Group 17-24,2026-03-17T05:19,Vandenberg,3,3,upper-stage disposal 1; downrange 1; launch area 1,0,4,43.0,32.2,0.0,4.72,5.33,0.0,0.0,1423495
+Falcon 9 Block 5 | Starlink Group 10-46,2026-03-17T13:27,Cape,4,4,upper-stage disposal 1; downrange 1; launch site airspace 1; launch area 1,0,5,88.4,104.6,4.58,4.58,7.43,0.0,0.0,1649925
+Falcon 9 Block 5 | Starlink Group 10-33,2026-03-19T14:20,Cape,4,4,upper-stage disposal 1; launch site airspace 1; downrange 1; launch area 1,0,5,50.0,183.9,4.73,4.73,7.43,0.0,0.0,1649925
+Electron | Eight Days A Week (StriX Launch 8),2026-03-20T18:10,Mahia,4,4,launch area 1; launch site airspace 1; far downrange 1; downrange 1,0,4,,42.2,0.0,0.0,2.23,0.0,0.0,256603
+Falcon 9 Block 5 | Starlink Group 17-15,2026-03-20T21:51,Vandenberg,3,3,upper-stage disposal 1; downrange 1; launch area 1,0,2,58.6,120.5,0.0,4.72,4.72,0.0,0.0,1423495
+Soyuz 2.1a | Progress MS-33 (94P),2026-03-22T11:59,Baikonur,4,4,downrange 3; launch area 1,0,0,,219.0,0.0,0.0,0.67,0.0,0.0,13338
+Falcon 9 Block 5 | Starlink Group 10-62,2026-03-22T14:47,Cape,4,4,upper-stage disposal 1; downrange 1; launch area 1; launch site airspace 1,0,6,46.0,161.6,0.55,0.95,5.88,0.0,0.0,1649925
+Smart Dragon 3 | 10 x CentiSpace-1,2026-03-22T15:49,Yellow Sea (Haiyang),3,3,far downrange 2; launch area 1,0,0,,105.6,0.0,0.0,0.62,0.0,0.0,26252
+Soyuz 2.1b | 16 x Rassvet-3,2026-03-23T17:24,Plesetsk,2,3,downrange 2,0,0,,28.8,0.0,0.0,15.73,0.0,0.0,18125
+Long March 2D | SuperView Neo 2-05 & 06,2026-03-25T22:51,Taiyuan,1,1,downrange 1,0,0,,66.4,0.0,0.0,0.37,0.0,0.0,852
+Falcon 9 Block 5 | Starlink Group 17-17,2026-03-26T23:03,Vandenberg,4,3,upper-stage disposal 2; downrange 1; launch area 1,0,7,58.7,30.4,0.0,0.85,1.68,0.0,0.0,1314440
+Long March 2C/YZ-1S | Shiyan 33,2026-03-27T04:11,Jiuquan,2,2,far downrange 1; downrange 1,0,0,,161.1,0.0,0.0,0.78,0.0,0.0,110199
+Electron | Daughter Of The Stars (LEO-PNT Pathfinder A),2026-03-28T09:14,Mahia,6,4,far downrange 2; downrange 2; launch area 1; launch site airspace 1,2,6,,56.4,0.0,0.0,1.33,0.0,0.0,131242
+Kinetica 2 | Demo Flight (Qingzhou Prototype Spacecraft),2026-03-30T11:00,Jiuquan,2,2,downrange 2,0,0,,100.7,0.0,0.0,2.55,0.0,0.0,9450
+Falcon 9 Block 5 | Transporter 16 (Dedicated SSO Rideshare),2026-03-30T11:02,Vandenberg,3,3,downrange 2; launch area 1,0,9,64.9,,0.0,1.18,1.18,0.0,0.0,10460
+Falcon 9 Block 5 | Starlink Group 10-44,2026-03-30T21:15,Cape,4,4,upper-stage disposal 1; downrange 1; launch site airspace 1; launch area 1,0,8,101.3,190.4,0.52,0.95,1.97,0.0,0.0,1652594
+SLS Block 1 | Artemis II,2026-04-01T22:35,Cape,6,6,upper-stage disposal 2; downrange 2; launch site airspace 1; launch corridor 1,0,2,51.2,,1.7,5.9,5.9,2.83,0.0,3003253
+Falcon 9 Block 5 | Starlink Group 10-58,2026-04-02T11:55,Cape,4,4,upper-stage disposal 1; downrange 1; launch area 1; launch site airspace 1,0,4,47.0,83.3,0.85,1.35,6.28,0.0,0.0,1649925
+Tianlong-3 | Demo Flight,2026-04-03T04:17,Jiuquan,2,2,downrange 2,0,2,,69.7,0.0,0.0,2.42,0.0,0.0,6751
+Soyuz 2.1a/Fregat-M | Meridian-M No.21L,2026-04-03T06:28,Plesetsk,1,2,downrange 1,0,0,,96.8,0.0,0.0,25.8,0.0,0.0,7746
+Atlas V 551 | Amazon Leo (LA-05),2026-04-04T05:46,Cape,8,8,upper-stage disposal 2; downrange 2; launch site airspace 2; far downrange 1; launch area 1,0,3,43.2,274.0,1.52,3.98,3.98,0.0,0.0,743107
+Falcon 9 Block 5 | Starlink Group 17-35,2026-04-07T02:50,Vandenberg,6,3,upper-stage disposal 2; downrange 2; launch area 2,3,6,64.8,23.6,0.0,9.43,11.2,0.0,0.0,1314440
+Minotaur IV | STP-S29A,2026-04-07T11:33,Vandenberg,4,5,far downrange 2; launch area 2,0,1,49.3,118.8,0.0,0.6,5.78,0.0,0.0,26233
+Long March 8 | SpaceSail Polar Group #7,2026-04-07T13:32,Wenchang,1,1,downrange 1,0,0,,130.6,0.0,0.0,0.38,0.0,0.0,4175
+Long March 6A | SatNet LEO Group 21,2026-04-08T19:38,Taiyuan,2,2,downrange 2,0,0,,159.0,0.0,0.0,0.37,0.0,0.0,3284
+Falcon 9 Block 5 | Starlink Group 17-21,2026-04-11T05:04,Vandenberg,3,3,upper-stage disposal 1; downrange 1; launch area 1,0,3,43.3,89.1,0.0,4.72,5.05,0.0,0.0,1423495
+Smart Dragon 3 | SatNet test satellite,2026-04-11T11:32,South China Sea,3,3,launch area 2; far downrange 1,0,0,,100.8,0.0,0.0,0.73,0.0,0.0,27308
+Falcon 9 Block 5 | Cygnus CRS-2 NG-24 (S.S. Steven R. Nagel),2026-04-11T11:41,Cape,4,4,upper-stage disposal 1; downrange 1; launch site airspace 1; launch area 1,0,6,90.5,66.5,0.6,1.08,1.9,0.0,0.0,512278
+Kinetica 1 | 8 x Jilin-1,2026-04-14T04:03,Jiuquan,5,3,far downrange 3; launch area 2,2,0,,145.9,0.0,0.0,1.37,0.0,0.0,41986
+Falcon 9 Block 5 | Starlink Group 10-24,2026-04-14T09:33,Cape,4,4,upper-stage disposal 1; launch site airspace 1; downrange 1; launch area 1,0,4,59.3,106.5,4.05,4.28,7.43,0.0,0.0,1649925
+Falcon 9 Block 5 | Starlink Group 17-27,2026-04-15T04:29,Vandenberg,3,3,upper-stage disposal 1; downrange 1; launch area 1,0,2,42.6,149.4,0.0,4.72,4.98,0.0,0.0,1423495
+Soyuz 2.1b/Volga | Kosmos 2609-2614,2026-04-16T23:17,Plesetsk,5,9,downrange 3; far downrange 2,0,0,151.1,197.2,0.0,208.12,208.12,132.12,0.0,293272
+Long March 4C | Daqi-2 (AEMS),2026-04-17T04:10,Jiuquan,1,1,downrange 1,0,0,,161.4,0.0,0.0,0.37,0.0,0.0,919
+New Glenn | BlueBird 7 (Block 2 #2),2026-04-19T11:25,Cape,10,11,far downrange 4; launch site airspace 2; downrange 2; upper-stage disposal 1; launch corridor 1,0,12,66.8,125.6,1.97,5.45,72.13,2.13,0.0,527086
+Falcon 9 Block 5 | Starlink Group 17-22,2026-04-19T16:03,Vandenberg,4,3,upper-stage disposal 2; downrange 1; launch area 1,0,4,71.5,27.5,0.0,3.17,4.55,0.0,0.0,1423495
+Falcon 9 Block 5 | GPS III SV10,2026-04-21T06:53,Cape,4,3,launch site airspace 2; downrange 1; launch area 1,0,5,43.9,,2.93,2.93,2.93,1.47,0.0,32836
+Electron | Kakushin Rising (JAXA Rideshare),2026-04-23T03:09,Mahia,3,3,launch area 1; launch site airspace 1; far downrange 1,0,3,,26.1,0.0,0.0,1.43,0.0,0.0,640969
+Falcon 9 Block 5 | Starlink Group 17-14,2026-04-23T03:23,Vandenberg,3,3,upper-stage disposal 1; downrange 1; launch area 1,0,5,38.6,63.4,0.0,4.72,4.72,0.0,0.0,1084898
+Angara 1.2 | Kosmos 2615-2618,2026-04-23T08:29,Plesetsk,2,3,downrange 2,0,0,,26.5,0.0,0.0,15.43,0.0,0.0,14581
+Long March 2D | 4 x SatNet test satellites,2026-04-24T06:35,Xichang,3,3,downrange 2; launch area 1,0,0,,93.0,0.0,0.0,0.52,0.0,0.0,4313
+Long March 6 | PRSC-EO3,2026-04-25T12:15,Taiyuan,1,1,far downrange 1,0,0,,37.9,0.0,0.0,0.83,0.0,0.0,23977
+Soyuz 2.1a | Progress MS-34 (95P),2026-04-25T22:21,Baikonur,2,2,downrange 1; launch area 1,0,0,,218.7,0.0,0.0,2.67,2.0,0.0,6597
+Falcon 9 Block 5 | Starlink Group 17-16,2026-04-26T14:37,Vandenberg,3,3,upper-stage disposal 1; downrange 1; launch area 1,0,2,72.7,121.7,0.0,1.38,3.02,0.0,0.0,1423495
+Atlas V 551 | Amazon Leo (LA-06),2026-04-28T00:53,Cape,8,8,upper-stage disposal 2; downrange 2; launch site airspace 2; far downrange 1; launch area 1,0,10,23.3,172.8,1.5,3.97,3.97,0.0,0.0,743872
+Falcon Heavy | ViaSat-3 F3 (ViaSat-3 Asia-Pacific),2026-04-29T14:13,Cape,7,4,launch site airspace 3; launch corridor 2; far downrange 2,4,8,88.2,,2.28,10.03,10.03,0.0,0.0,151489
+Falcon 9 Block 5 | Starlink Group 17-36,2026-04-30T02:42,Vandenberg,3,3,upper-stage disposal 1; downrange 1; launch area 1,0,2,53.8,171.1,0.0,4.72,4.72,0.0,0.0,1423705
+Ariane 64 | Amazon Leo LE-02,2026-04-30T08:57,Kourou,5,5,downrange 2; launch site airspace 1; launch area 1; far downrange 1,0,4,,164.0,0.0,0.0,10.15,0.0,0.0,84935
+Falcon 9 Block 5 | Starlink Group 10-38,2026-05-01T18:06,Cape,5,5,launch site airspace 2; upper-stage disposal 1; downrange 1; launch area 1,0,4,52.8,83.2,1.52,3.35,7.22,0.0,0.0,1654903
+Falcon 9 Block 5 | CAS500-2 & Others,2026-05-03T07:00,Vandenberg,4,4,downrange 2; upper-stage disposal 1; launch area 1,0,4,45.1,,0.0,2.88,2.88,0.0,0.0,491873
+Falcon 9 Block 5 | Starlink Group 17-29,2026-05-06T03:59,Vandenberg,3,3,upper-stage disposal 1; downrange 1; launch area 1,0,2,59.7,126.3,0.0,4.72,4.72,0.0,0.0,1315029
+Long March 7 | Tianzhou-10,2026-05-11T00:14,Wenchang,1,1,downrange 1,0,0,,89.0,0.0,0.0,0.4,0.0,0.0,22492
+Falcon 9 Block 5 | NROL-172,2026-05-12T02:13,Vandenberg,3,3,downrange 1; upper-stage disposal 1; launch area 1,0,2,101.4,102.7,0.0,4.38,6.42,0.0,0.0,815568
+Long March 6A | SpaceSail Polar Group #8,2026-05-12T11:59,Taiyuan,2,2,downrange 2,0,0,,222.9,0.0,0.0,0.43,0.0,0.0,3401
+Zhuque-2E Block 2 | Mass Simulator,2026-05-14T03:00,Jiuquan,3,3,downrange 2; far downrange 1,0,2,,47.8,0.0,0.0,2.47,0.0,0.0,11680
+Kinetica 1 | 5 satellites,2026-05-15T04:33,Jiuquan,3,3,far downrange 2; launch area 1,0,0,,141.8,0.0,0.0,0.77,0.0,0.0,41792
+Falcon 9 Block 5 | Dragon CRS-2 SpX-34,2026-05-15T22:05,Cape,9,5,launch site airspace 4; upper-stage disposal 3; launch corridor 2,4,14,46.1,243.3,2.77,4.6,5.67,0.0,0.0,278035
+Long March 8 | SpaceSail Polar Group #9,2026-05-17T14:42,Wenchang,1,1,downrange 1,0,0,,176.3,0.0,0.0,0.38,0.0,0.0,4680
+Vega-C | Solar wind Magnetosphere Ionosphere Link Explorer (SMILE),2026-05-19T03:52,Kourou,6,6,upper-stage disposal 2; launch area 1; downrange 1; launch site airspace 1; far downrange 1,0,0,79.8,176.4,0.0,2.75,9.12,0.0,0.0,492896
+Falcon 9 Block 5 | Starlink Group 17-42,2026-05-20T02:46,Vandenberg,3,3,upper-stage disposal 1; downrange 1; launch area 1,0,7,37.8,103.5,0.0,4.72,4.72,0.0,0.0,1315029
+Falcon 9 Block 5 | Starlink Group 10-31,2026-05-21T10:04,Cape,5,5,launch site airspace 2; upper-stage disposal 1; downrange 1; launch area 1,0,4,66.3,58.4,2.13,2.13,3.83,0.0,0.0,1652150
+Electron | Viva La StriX (StriX Launch 9),2026-05-22T09:33,Mahia,4,4,launch area 1; launch site airspace 1; far downrange 1; downrange 1,0,4,,58.6,0.0,0.0,1.15,0.0,0.0,138082
+Starship | Flight 12,2026-05-22T22:30,Starbase,21,15,launch area 7; far downrange 6; downrange 5; launch corridor 2; upper-stage disposal 1,8,9,93.6,244.1,3.2,5.3,16.07,5.78,0.0,1389324
+Long March 2F/G | Shenzhou 23,2026-05-24T15:08,Jiuquan,1,1,launch corridor 1,0,0,,153.3,0.0,0.0,0.67,0.0,0.0,194954
+Falcon 9 Block 5 | Starlink Group 10-47,2026-05-25T11:48,Cape,5,4,launch site airspace 2; upper-stage disposal 1; downrange 1; launch area 1,0,3,71.9,155.6,3.83,3.88,8.82,2.7,0.0,1651334
+Falcon 9 Block 5 | Starlink Group 17-37,2026-05-26T14:50,Vandenberg,3,3,upper-stage disposal 1; downrange 1; launch area 1,0,10,52.7,69.2,0.0,1.93,3.88,0.0,0.0,1315029
+Long March 7A | TJSW-24,2026-05-26T16:16,Wenchang,2,2,far downrange 1; downrange 1,0,0,,103.5,0.0,0.0,1.07,0.0,0.0,16872
+Falcon 9 Block 5 | Starlink Group 10-53,2026-05-29T12:57,Cape,6,4,launch site airspace 3; upper-stage disposal 1; downrange 1; launch area 1,0,2,62.2,85.7,9.97,10.37,15.3,8.33,0.0,1651334
+Atlas V 551 | Amazon Leo (LA-07),2026-05-29T23:53,Cape,8,8,upper-stage disposal 2; downrange 2; launch site airspace 2; far downrange 1; launch area 1,0,8,53.4,192.2,1.52,4.98,8.05,3.07,0.0,743872
+Falcon 9 Block 5 | Starlink Group 17-41,2026-05-30T15:25,Vandenberg,3,3,upper-stage disposal 1; downrange 1; launch area 1,0,6,72.8,99.9,0.0,2.38,4.12,0.0,0.0,1315029
+Long March 2D | 4 x SatNet test satellites,2026-05-30T18:07,Xichang,2,2,downrange 1; launch area 1,0,0,,129.6,0.0,0.0,0.48,0.0,0.0,3303
+Falcon 9 Block 5 | Starlink Group 17-47,2026-06-03T15:40,Vandenberg,3,3,upper-stage disposal 1; downrange 1; launch area 1,0,4,47.0,132.5,0.0,2.47,4.38,0.0,0.0,1315004
+Falcon 9 Block 5 | Starlink Group 10-43,2026-06-04T10:26,Cape,7,4,downrange 2; launch site airspace 2; launch area 2; upper-stage disposal 1,3,3,134.9,171.8,6.82,6.85,14.87,0.0,0.0,1651334
+Long March 6A | SpaceSail Polar Group #11,2026-06-04T11:39,Taiyuan,2,2,downrange 2,0,0,,170.4,0.0,0.0,0.43,0.0,0.0,3401
+Long March 8 | SpaceSail Polar Group #12,2026-06-05T06:34,Wenchang,1,1,downrange 1,0,0,,74.5,0.0,0.0,0.38,0.0,0.0,4119
+Falcon 9 Block 5 | Starlink Group 17-43,2026-06-07T04:24,Vandenberg,3,3,upper-stage disposal 1; downrange 1; launch area 1,0,2,65.6,55.4,0.0,4.72,4.93,0.0,0.0,1315004
+Falcon 9 Block 5 | Starlink Group 10-35,2026-06-08T10:13,Cape,4,4,upper-stage disposal 1; downrange 1; launch area 1; launch site airspace 1,0,4,19.4,75.3,1.2,1.2,2.67,0.0,0.0,1658877
+Zhuque-2E Block 2 | 2 x SatNet DTC test satellites,2026-06-09T08:23,Jiuquan,1,1,downrange 1,0,0,,121.7,0.0,0.0,0.73,0.0,0.0,1884
+Long March 5 | TJSW-25,2026-06-11T07:30,Wenchang,3,3,far downrange 2; downrange 1,0,2,19.1,71.6,0.0,1.33,1.43,0.0,0.0,35432
+HASTE | Curveball,2026-06-11T08:00,Wallops,3,4,launch area 1; downrange 1; far downrange 1,0,3,38.3,,0.0,5.25,5.25,0.0,0.0,314486
+Falcon 9 Block 5 | Starlink Group 17-44,2026-06-11T15:05,Vandenberg,3,3,upper-stage disposal 1; downrange 1; launch area 1,0,5,52.4,47.1,0.0,1.83,3.37,0.0,0.0,1315004
+Falcon 9 Block 5 | Starlink Group 10-54,2026-06-12T12:37,Cape,4,4,upper-stage disposal 1; downrange 1; launch area 1; launch site airspace 1,0,4,48.0,80.7,1.13,1.13,6.07,0.0,0.0,1651334
+Kinetica 1 | 8 x Jilin-1,2026-06-15T03:44,Jiuquan,3,3,far downrange 2; launch area 1,0,0,,165.5,0.0,0.0,0.68,0.0,0.0,42388
+Falcon 9 Block 5 | Starlink Group 17-54,2026-06-15T15:34,Vandenberg,3,3,upper-stage disposal 1; downrange 1; launch area 1,0,3,53.8,94.1,0.0,2.37,4.25,0.0,0.0,1315004
+Long March 3B/E | Shijian 31,2026-06-16T09:45,Xichang,3,3,downrange 2; far downrange 1,0,0,,195.5,0.0,0.0,0.87,0.0,0.0,12134
+Long March 12 | SatNet LEO Group 22,2026-06-17T02:44,Wenchang,1,1,far downrange 1,0,0,,162.3,0.0,0.0,0.48,0.0,0.0,2586
+Kuaizhou 11 | CentiSpace-1 Group 05,2026-06-17T03:58,Jiuquan,2,2,far downrange 1; downrange 1,0,0,,116.4,0.0,0.0,1.48,0.0,0.0,114357
+Falcon 9 Block 5 | BlueBird 8-10 (Block 2 #3-5),2026-06-17T06:39,Cape,6,4,launch site airspace 3; upper-stage disposal 1; downrange 1; launch area 1,0,2,41.3,50.2,8.45,8.45,9.85,5.63,0.0,1698452
+Ariane 64 Block 2 | Amazon Leo LE-03,2026-06-17T12:21,Kourou,2,2,launch site airspace 1; downrange 1,0,0,,121.0,0.0,0.0,9.87,0.0,0.0,14600
+Falcon 9 Block 5 | NROL-179,2026-06-19T08:50,Vandenberg,3,4,downrange 2; launch area 1,0,2,64.0,157.4,0.0,0.98,2.6,0.0,0.0,18305
+Electron | VICTUS HAZE Puma,2026-06-19T10:19,Mahia,4,4,launch area 1; launch site airspace 1; far downrange 1; downrange 1,0,0,,13.0,0.0,0.0,0.85,0.0,0.0,202614
+Falcon 9 Block 5 | Starlink Group 17-28,2026-06-21T16:39,Vandenberg,3,3,upper-stage disposal 1; downrange 1; launch area 1,0,3,54.0,76.9,0.0,3.57,5.33,0.0,0.0,1315004
+Long March 7A | TJSW-26A,2026-06-23T02:10,Wenchang,3,3,far downrange 2; downrange 1,0,0,106.2,119.2,0.0,0.98,1.07,0.0,0.0,44764
+Falcon 9 Block 5 | Project Starfall Demonstration Mission,2026-06-23T10:53,Cape,4,4,upper-stage disposal 1; launch area 1; downrange 1; launch site airspace 1,0,5,71.1,,0.5,2.73,2.73,0.0,0.0,548102
+Falcon 9 Block 5 | Starlink Group 17-45,2026-06-25T03:30,Vandenberg,3,3,upper-stage disposal 1; downrange 1; launch area 1,0,2,31.6,54.9,0.0,2.72,3.48,0.0,0.0,1315004
+Electron | Ten Owl Of Ten (StriX Launch 10),2026-06-26T17:43,Mahia,4,4,launch area 1; launch site airspace 1; far downrange 1; downrange 1,0,8,,36.6,0.0,0.0,2.07,0.0,0.0,151510
+Falcon 9 Block 5 | Starlink Group 17-40,2026-06-28T16:09,Vandenberg,4,4,downrange 2; upper-stage disposal 1; launch area 1,0,6,26.9,137.0,0.0,2.93,4.8,0.0,0.0,1322796
+Falcon 9 Block 5 | Sirius SXM-11,2026-06-29T02:25,Cape,3,3,launch site airspace 1; launch area 1; downrange 1,0,4,55.0,,4.82,4.82,4.82,0.0,0.0,24909
+Long March 4B | Haiyang 2E,2026-07-01T23:46,Jiuquan,2,2,downrange 2,0,0,,160.2,0.0,0.0,0.57,0.0,0.0,3371
+Falcon 9 Block 5 | Starlink Group 17-46,2026-07-02T02:58,Vandenberg,4,4,downrange 2; upper-stage disposal 1; launch area 1,0,3,38.2,79.1,0.0,2.33,3.5,0.0,0.0,1322796
+Atlas V 551 | Amazon Leo (LA-08),2026-07-02T04:30,Cape,8,8,upper-stage disposal 2; launch site airspace 2; downrange 2; far downrange 1; launch area 1,0,0,56.0,148.1,1.5,4.97,4.97,0.0,0.0,749001
+Pegasus XL | Swift Boost Mission,2026-07-03T08:36,Kwajalein,13,3,far downrange 9; downrange 4,9,5,12.6,,0.0,21.22,21.22,6.0,0.0,275584
+Long March 6A | SpaceSail Polar Group #13,2026-07-04T09:30,Taiyuan,2,2,downrange 2,0,0,,23.0,0.0,0.0,0.43,0.0,0.0,3293
+Falcon 9 Block 5 | Starlink Group 10-50,2026-07-05T10:50,Cape,4,4,upper-stage disposal 1; downrange 1; launch site airspace 1; launch area 1,0,4,115.0,150.9,1.05,1.13,6.07,0.0,0.0,1651334
+Long March 8A | SpaceSail Polar Group #14,2026-07-05T13:43,Wenchang,1,1,downrange 1,0,0,,49.4,0.0,0.0,0.42,0.0,0.0,7411
+Falcon 9 Block 5 | Transporter 17 (Dedicated SSO Rideshare),2026-07-07T07:12,Vandenberg,3,3,upper-stage disposal 1; downrange 1; launch area 1,0,3,44.7,,0.0,3.27,3.27,0.0,0.0,341184
+Falcon 9 Block 5 | Starlink Group 10-42,2026-07-09T09:25,Cape,4,4,upper-stage disposal 1; downrange 1; launch site airspace 1; launch area 1,0,4,45.7,80.2,1.67,1.67,3.08,0.0,0.0,1650446
+Long March 10B | Demo Flight,2026-07-10T04:15,Wenchang,1,1,downrange 1,0,0,,16.9,0.0,0.0,0.77,0.0,0.0,4401
+Falcon 9 Block 5 | Starlink Group 17-48,2026-07-11T03:01,Vandenberg,4,4,downrange 2; upper-stage disposal 1; launch area 1,0,3,40.6,98.6,0.0,4.72,4.72,0.0,0.0,1322796
+Falcon 9 Block 5 | Starlink Group 15-14,2026-07-14T01:28,Vandenberg,3,3,downrange 2; launch area 1,0,2,11.6,123.1,0.0,0.32,3.65,0.0,0.0,20750
+Falcon 9 Block 5 | Starlink Group 10-45,2026-07-14T09:10,Cape,4,4,upper-stage disposal 1; downrange 1; launch area 1; launch site airspace 1,0,4,21.5,150.8,3.13,3.63,7.43,0.0,0.0,1651334
+Soyuz 2.1a | Soyuz MS-29,2026-07-14T14:47,Baikonur,3,2,launch area 2; launch corridor 1,0,0,,202.3,0.0,0.0,1.08,0.0,0.0,239881
+Falcon 9 Block 5 | SDA Tranche 1 Transport Layer E,2026-07-16T20:32,Vandenberg,3,4,upper-stage disposal 1; downrange 1; launch area 1,0,1,57.8,100.7,0.0,0.27,1.95,0.0,0.0,1897503
+Vikram-I | Demo Flight,2026-07-18T06:35,Sriharikota,2,2,launch area 1; far downrange 1,0,0,,192.6,0.0,0.0,4.0,0.0,0.0,539097
+Soyuz 2.1b | 16 x Rassvet-3,2026-07-19T17:51,Plesetsk,5,6,downrange 5,0,0,,84.1,0.0,0.0,52.53,13.0,0.0,17858
+Falcon 9 Block 5 | Starlink Group 17-39,2026-07-21T14:49,Vandenberg,8,4,downrange 4; upper-stage disposal 2; launch area 2,4,3,52.5,21.8,0.0,2.68,5.68,0.0,0.0,1322796
+Falcon 9 Block 5 | MRV-1,2026-07-21T21:15,Cape,4,4,upper-stage disposal 1; launch site airspace 1; launch area 1; downrange 1,0,7,75.6,,0.7,1.85,1.85,0.88,0.0,1203396
+Gravity-1 | 9 satellites,2026-07-22T02:54,Yellow Sea (point 5),3,3,downrange 1; far downrange 1; launch area 1,0,0,,142.1,0.0,0.0,0.75,0.0,0.0,47531
+Long March 3B/E | Tianlian 2-06,2026-07-23T12:00,Xichang,2,2,far downrange 1; downrange 1,0,0,,152.0,0.0,0.0,1.12,0.0,0.0,4512
+Kinetica 1 | 5 satellites,2026-07-23T23:33,Jiuquan,3,3,far downrange 2; launch area 1,0,0,,139.3,0.0,0.0,0.77,0.0,0.0,42490
+Starship | Flight 13,2026-07-24T22:51,Starbase,23,13,upper-stage disposal 6; downrange 6; far downrange 5; launch area 4; launch corridor 2,13,25,77.9,110.7,1.88,1.88,77.68,0.0,0.0,1669008
+Falcon 9 Block 5 | Starlink Group 17-51,2026-07-25T15:51,Vandenberg,4,4,downrange 2; upper-stage disposal 1; launch area 1,0,4,53.9,117.0,0.0,2.63,4.37,0.0,0.0,1322796
+Long March 7A | Tianlian 3-01,2026-07-29T11:50,Wenchang,3,3,far downrange 2; downrange 1,0,0,115.6,219.1,0.0,1.97,2.05,0.0,0.0,44466
+Long March 6A | TJSW-27A & B,2026-07-30T01:00,Taiyuan,1,1,far downrange 1,0,1,,396.6,0.0,0.0,0.42,0.0,0.0,5353
+Falcon 9 Block 5 | NROL-95,2026-07-30T07:10,Cape,3,3,upper-stage disposal 1; launch area 1; downrange 1,0,4,59.7,149.3,0.0,1.28,2.53,0.0,0.0,213226
+Falcon 9 Block 5 | Starlink Group 17-52,2026-08-01T03:08,Vandenberg,4,4,downrange 2; upper-stage disposal 1; launch area 1,0,7,81.7,39.0,0.0,4.72,4.72,0.0,0.0,1322796
+Long March 8A | SatNet LEO Group 23,2026-08-04T08:52,Wenchang,2,2,far downrange 1; downrange 1,0,0,,334.0,0.0,0.0,0.6,0.0,0.0,18216
+Falcon 9 Block 5 | Starlink Group 17-53,2026-08-04T17:05,Vandenberg,4,4,downrange 2; upper-stage disposal 1; launch area 1,0,8,54.6,119.2,0.0,3.9,5.6,0.0,0.0,1322389
+Smart Dragon 3 | OSE HS-01 & 02,2026-08-05T02:38,Yellow Sea (Haiyang),2,2,far downrange 1; launch area 1,0,0,,141.7,0.0,0.0,0.72,0.0,0.0,30589
+Falcon 9 Block 5 | BlueBird 11-13 (Block 2 #6-8),2026-08-05T07:49,Cape,5,4,downrange 2; upper-stage disposal 1; launch area 1; launch site airspace 1,0,3,44.6,27.6,2.83,5.48,8.03,2.65,0.0,1678149
+Electron | The Grain Goddess Provides (iQPS Launch 7),2026-08-06T09:18,Mahia,4,4,launch site airspace 1; launch area 1; far downrange 1; downrange 1,0,2,,78.7,0.0,0.0,2.1,0.0,0.0,167518
+Falcon 9 Block 5 | Starlink Group 17-38,2026-08-08T16:35,Vandenberg,4,4,downrange 2; upper-stage disposal 1; launch area 1,0,0,26.6,139.2,0.0,3.42,5.13,0.0,0.0,1322389
+Long March 7A | ChinaSat 4B,2026-08-10T12:02,Wenchang,3,3,far downrange 2; downrange 1,0,0,68.5,130.4,0.0,1.32,1.4,0.0,0.0,43746
+H3-22 | Michibiki 7 (QZS-7),2026-08-10T19:23,Tanegashima,1,1,far downrange 1,0,0,6.2,,0.0,1.68,1.68,0.0,0.0,161307
+Falcon 9 Block 5 | Starlink Group 10-19,2026-08-11T15:58,Cape,7,4,launch site airspace 3; upper-stage disposal 2; downrange 1; launch area 1,3,7,100.0,107.4,2.48,2.73,12.6,0.0,0.0,1608125
+Falcon 9 Block 5 | Starlink Group 17-49,2026-08-12T04:46,Vandenberg,5,4,upper-stage disposal 2; downrange 2; launch area 1,0,6,36.6,149.1,0.0,4.72,5.27,0.0,0.0,1322389
+Falcon 9 Block 5 | Globalstar 2-R Mission 1 (x 8),2026-08-16T01:12,Cape,3,3,downrange 1; launch area 1; launch site airspace 1,0,4,62.8,,0.75,1.07,1.07,0.0,0.0,29069
+Falcon 9 Block 5 | USSF-366,2026-08-16T01:50,Vandenberg,3,3,downrange 2; launch area 1,0,4,83.7,220.9,0.0,4.12,14.15,9.43,0.0,20750
+Long March 12 | SatNet LEO Group 24,2026-08-16T04:10,Wenchang,1,1,far downrange 1,0,0,,92.5,0.0,0.0,0.48,0.0,0.0,2586
+Long March 2C | Satellite for Earth Observation (SEO),2026-08-17T03:02,Taiyuan,1,1,downrange 1,0,0,,162.5,0.0,0.0,0.4,0.0,0.0,1665
+Zhuque-3 | Honghu-03,2026-08-18T23:35,Jiuquan,2,2,downrange 2,0,0,,110.9,0.0,0.0,0.83,0.0,0.0,2640
+Falcon 9 Block 5 | Starlink Group 17-50,2026-08-19T04:01,Vandenberg,4,4,downrange 2; upper-stage disposal 1; launch area 1,0,6,33.5,148.5,0.0,4.72,4.98,0.0,0.0,1322389
+Electron | The Lightning God Defends (iQPS Launch 8),2026-08-20T13:04,Mahia,4,4,launch area 1; launch site airspace 1; far downrange 1; downrange 1,0,0,,26.9,0.0,0.0,1.0,0.0,0.0,298049
+Falcon 9 Block 5 | Starlink Group 10-39,2026-08-21T15:14,Cape,8,4,upper-stage disposal 2; launch site airspace 2; launch area 2; downrange 2,4,1,120.8,111.4,6.13,6.13,13.63,0.0,0.0,1648989
+Falcon 9 Block 5 | Starlink Group 15-20,2026-08-22T07:25,Vandenberg,3,3,downrange 2; launch area 1,0,2,45.7,110.7,0.0,2.43,4.72,0.0,0.0,20750
+Soyuz 2.1b/Fregat | Glonass-K1 No. 23 (Kosmos 2619),2026-08-24T02:40,Plesetsk,9,9,downrange 9,0,0,,116.5,0.0,0.0,145.53,61.53,0.0,38811
+Long March 6C | 7 satellites,2026-08-25T03:21,Taiyuan,2,2,far downrange 2,0,0,,113.0,0.0,0.0,0.52,0.0,0.0,4127
+Falcon 9 Block 5 | Starlink Group 10-49,2026-08-25T09:33,Cape,4,4,upper-stage disposal 1; launch site airspace 1; launch area 1; downrange 1,0,4,86.9,32.5,4.45,4.88,7.22,0.0,0.0,1648682
+Falcon 9 Block 5 | Starlink Group 15-22,2026-08-26T09:35,Vandenberg,3,3,downrange 2; launch area 1,0,2,47.2,177.9,0.0,4.38,9.1,0.0,0.0,20750
+Ariane 62 | MTG-I2,2026-08-27T20:11,Kourou,6,5,far downrange 2; downrange 2; launch area 1; launch site airspace 1,0,0,,395.9,0.0,0.0,11.67,0.0,0.0,118458
+Falcon Heavy | Nancy Grace Roman Space Telescope,2026-08-30T11:26,Cape,3,3,launch corridor 1; launch site airspace 1; far downrange 1,0,4,70.3,,1.1,1.27,1.27,0.0,0.0,49725
+Pallas-1 | Demo Flight,2026-09-01T02:00,Jiuquan,3,3,downrange 3,0,0,,114.7,0.0,0.0,2.43,0.0,0.0,5274
+Falcon 9 Block 5 | Starlink Group 15-23,2026-09-02T08:42,Vandenberg,3,3,downrange 2; launch area 1,0,2,45.5,175.4,0.0,4.42,9.43,0.0,0.0,30007
+Electron | Owl Around The World (StriX Launch 11),2026-09-02T12:01,Mahia,4,4,launch area 1; launch site airspace 1; far downrange 1; downrange 1,0,4,,62.8,0.0,0.0,2.15,0.0,0.0,161961
+GSLV Mk II | GISAT-1A (EOS-05),2026-09-03T21:25,Sriharikota,1,3,launch area 1,0,0,,34.1,0.0,0.0,1.42,0.0,0.0,46450
+Spectrum | Onward and Upward,2026-09-05T20:12,Andoya,3,2,downrange 2; upper-stage disposal 1,0,0,30.9,26.7,0.0,2.28,5.42,1.58,0.0,1181284
+Falcon 9 Block 5 | Starlink Group 15-24,2026-09-06T14:26,Vandenberg,3,3,downrange 2; launch area 1,0,0,100.2,138.8,0.0,3.72,7.52,2.8,0.0,30007
+Long March 4B | Yaogan 53-01 to 03/56-01 to 03,2026-09-10T09:00,Jiuquan,2,2,downrange 2,0,0,,79.1,0.0,0.0,0.42,0.0,0.0,2737
+Falcon 9 Block 5 | USSF-153,2026-09-10T15:42,Vandenberg,4,4,downrange 2; upper-stage disposal 1; launch area 1,0,4,53.6,170.1,0.0,0.58,5.03,0.0,0.0,836734
+Electron | Happily Ever Faster (BlackSky Gen-3 5),2026-09-11T03:28,Mahia,4,4,launch area 1; launch site airspace 1; far downrange 1; downrange 1,0,4,,48.0,0.0,0.0,3.58,0.0,0.0,222126
+Falcon 9 Block 5 | O3b mPower 11-13,2026-09-13T18:49,Cape,3,3,launch site airspace 1; launch area 1; downrange 1,0,4,76.5,,0.83,1.18,1.18,0.0,0.0,42608
+Vega-C | Sentinel-3C & FLEX,2026-09-15T01:21,Kourou,5,5,launch area 2; downrange 1; launch site airspace 1; far downrange 1,0,0,99.8,138.9,0.0,1.5,5.1,0.0,0.0,67660
+Zhuque-2E Block 2 | SpaceSail Polar Group #15,2026-09-15T06:26,Jiuquan,2,2,downrange 1; far downrange 1,0,0,,120.5,0.0,0.0,0.5,0.0,0.0,3836
+Gravity-1 | SpaceSail Polar Group #16,2026-09-15T22:00,Yellow Sea (point 5),3,3,far downrange 2; launch area 1,0,0,,163.8,0.0,0.0,0.77,0.0,0.0,54340
+Soyuz 2.1b | Progress MS-35 (96P),2026-09-16T13:33,Baikonur,1,1,launch area 1,0,0,,119.6,0.0,0.0,0.5,0.0,0.0,2824
+Long March 12 | SatNet LEO Group 25,2026-09-17T00:32,Wenchang,1,1,far downrange 1,0,0,,181.6,0.0,0.0,0.48,0.0,0.0,2618
+Falcon 9 Block 5 | USSF-259,2026-09-17T01:07,Vandenberg,6,6,downrange 3; upper-stage disposal 2; launch area 1,0,9,58.4,176.1,0.0,0.43,12.75,0.0,0.0,1098791
+Kuaizhou 11 | SpaceTY-51 & 52,2026-09-17T02:40,Jiuquan,2,2,far downrange 1; launch area 1,0,0,,142.2,0.0,0.0,1.23,0.0,0.0,247783
+Soyuz 2.1b/Fregat | Glonass-K1 No. 19 (Kosmos 2620),2026-09-17T16:50,Plesetsk,2,3,far downrange 1; downrange 1,0,0,,34.9,0.0,0.0,13.0,0.0,0.0,1180493
+Electron | Owl By The Dozen (StriX Launch 12),2026-09-19T03:22,Mahia,4,4,launch area 1; launch site airspace 1; far downrange 1; downrange 1,0,4,,30.9,0.0,0.0,1.17,0.0,0.0,279371
+Long March 2D | PIESAT-2 13-16,2026-09-19T10:50,Taiyuan,1,1,downrange 1,0,0,,197.7,0.0,0.0,0.38,0.0,0.0,886
+Falcon 9 Block 5 | Starlink Group 15-27,2026-09-20T01:47,Vandenberg,4,4,downrange 2; upper-stage disposal 1; launch area 1,0,4,78.9,134.5,0.0,0.17,2.3,0.0,0.0,836734
+Kinetica 1 | 9 satellites,2026-09-20T04:03,Jiuquan,3,3,far downrange 2; launch area 1,0,0,,97.5,0.0,0.0,0.68,0.0,0.0,42945
+Long March 8A | SatNet LEO Group 26,2026-09-23T13:32,Wenchang,2,2,far downrange 1; downrange 1,0,0,,123.5,0.0,0.0,0.6,0.0,0.0,18651
+Long March 6A | Yaogan 40 Group 04,2026-09-24T08:46,Taiyuan,1,1,downrange 1,0,0,,141.9,0.0,0.0,0.43,0.0,0.0,796
+"Electron | Owlright, Owlright, Owlright (StriX Launch 13)",2026-09-26T00:39,Mahia,4,4,launch area 1; launch site airspace 1; far downrange 1; downrange 1,0,4,,29.7,0.0,0.0,1.57,0.0,0.0,285435
+Falcon 9 Block 5 | USSF-385,2026-09-26T14:00,Vandenberg,4,4,downrange 2; upper-stage disposal 1; launch area 1,0,2,73.2,120.8,0.0,2.27,5.42,0.0,0.0,836734
+Starship | Starlink Group 31-1 (Starship Flight 14),2026-09-28T12:48,Starbase,13,15,far downrange 5; upper-stage disposal 3; downrange 2; launch area 2; launch corridor 1,0,7,58.8,306.6,1.5,3.05,12.5,5.95,0.0,2619577
+Falcon 9 Block 5 | Crew-13,2026-10-01T15:10,Cape,4,4,upper-stage disposal 1; launch site airspace 1; downrange 1; launch area 1,0,4,65.2,162.3,1.0,1.0,1.82,0.0,0.0,542601
+Falcon 9 Block 5 | Transporter 18 (Dedicated SSO Rideshare),2026-10-01T18:32,Vandenberg,3,3,upper-stage disposal 1; downrange 1; launch corridor 1,0,2,30.2,165.6,0.0,1.2,2.28,0.0,0.0,1210919
+Falcon Heavy | NROL-97,2026-10-02T03:54,Cape,4,4,upper-stage disposal 1; launch site airspace 1; launch corridor 1; far downrange 1,0,5,54.3,,1.87,2.72,2.72,0.0,0.0,267072
+Nuri | NeonSat-2 to 6,2026-10-07T03:25,Naro,5,7,far downrange 3; downrange 1; launch area 1,0,2,127.2,470.1,0.0,2.67,3.5,1.33,0.0,213888
+Long March 12 | SatNet LEO Group 27,2026-10-09T19:27,Wenchang,1,1,far downrange 1,0,0,,251.8,0.0,0.0,0.48,0.0,0.0,2618
+Falcon 9 Block 5 | SDA Tranche 1 Transport Layer A,2026-10-10T07:39,Vandenberg,13,5,downrange 8; launch area 3; upper-stage disposal 2,8,12,20.4,272.3,0.0,3.25,6.62,0.0,0.0,1864759
+Falcon 9 Block 5 | Starlink Group 15-25,2026-10-13T00:28,Vandenberg,4,4,downrange 2; upper-stage disposal 1; launch area 1,0,2,62.6,246.0,0.0,1.67,14.15,0.0,0.0,836734
+Falcon 9 Block 5 | Dragon CRS-2 SpX-35,2026-10-13T10:33,Cape,3,3,upper-stage disposal 1; launch site airspace 1; launch corridor 1,0,4,48.7,129.5,1.0,1.0,1.8,0.0,0.0,555568
+Zhuque-2E Block 2 | 10 satellites,2026-10-14T11:40,Jiuquan,2,2,downrange 2,0,0,,101.5,0.0,0.0,0.88,0.0,0.0,7958
+Falcon 9 Block 5 | USSF-481,2026-10-16T00:01,Vandenberg,6,6,downrange 3; upper-stage disposal 2; launch area 1,0,4,61.6,172.5,0.0,0.43,6.4,0.0,0.0,1164410
+H3-24 | Martian Moons eXploration (MMX),2026-10-19T19:41,Tanegashima,1,1,far downrange 1,0,0,72.3,,0.0,0.27,0.27,0.0,0.0,242865
+Falcon 9 Block 5 | Bandwagon 5 (Dedicated Mid-Inclination Rideshare),2026-10-20T11:04,Cape,5,4,launch site airspace 2; upper-stage disposal 1; downrange 1; launch area 1,1,5,48.9,179.2,2.85,3.17,8.87,1.9,0.0,35745
+Ceres-1S | Xiguang-4 01,2026-10-21T03:39,Yellow Sea (Rizhao),4,5,launch area 2; downrange 1; far downrange 1,0,0,105.4,143.1,0.0,0.78,0.97,0.0,0.0,32509
+Electron | We're Not Hawking Around (3x HawkEye 360),2026-10-23T07:11,Mahia,4,4,launch area 1; launch site airspace 1; far downrange 1; downrange 1,0,4,,49.7,0.0,0.0,1.43,0.0,0.0,94985
+Long March 6A | Yaogan 50-03,2026-10-23T10:15,Taiyuan,1,1,downrange 1,0,0,,144.7,0.0,0.0,0.35,0.0,0.0,869
+Long March 4B | Yaogan 53-07 to 09/56-19 to 21,2026-10-23T19:25,Jiuquan,2,2,downrange 2,0,0,,153.7,0.0,0.0,0.43,0.0,0.0,2737
+Falcon 9 Block 5 | Starlink Group 15-15,2026-10-23T22:48,Vandenberg,10,4,downrange 5; launch area 4; upper-stage disposal 1,6,0,37.0,246.2,0.0,4.72,39.57,13.9,0.0,836734
+Long March 8A | SatNet LEO Group 28,2026-10-25T02:03,Wenchang,2,2,far downrange 1; downrange 1,0,2,,110.8,0.0,0.0,1.02,0.0,0.0,17820
+Falcon 9 Block 5 | Starlink Group 15-16,2026-10-27T07:25,Vandenberg,5,4,downrange 3; upper-stage disposal 1; launch area 1,0,3,45.4,256.9,0.0,8.83,30.08,4.42,0.0,836734
+GSLV Mk II | IRNSS-1L (NVS-03),2026-10-30T18:21,Sriharikota,1,3,launch area 1,0,0,,180.7,0.0,0.0,2.43,0.0,0.0,46450
+Falcon 9 Block 5 | Starlink Group 15-18,2026-10-31T04:04,Vandenberg,4,4,downrange 2; upper-stage disposal 1; launch area 1,0,6,64.2,228.8,0.0,4.42,27.1,0.0,0.0,836734
+Electron | The Sea God Surveys (iQPS Launch 9),2026-11-02T16:41,Mahia,4,4,launch area 1; launch site airspace 1; far downrange 1; downrange 1,0,4,,85.3,0.0,0.0,1.1,0.0,0.0,160668
+Kinetica 2 | SpaceSail Polar Group #17,2026-11-03T00:15,Jiuquan,1,1,downrange 1,0,0,,141.3,0.0,0.0,0.47,0.0,0.0,4825
+Ceres-2 | 4 satellites,2026-11-06T23:37,Jiuquan,3,3,far downrange 1; downrange 1; launch area 1,0,1,,117.8,0.0,0.0,0.7,0.0,0.0,79940
+Falcon 9 Block 5 | USSF-432,2026-11-07T00:48,Vandenberg,5,4,downrange 3; upper-stage disposal 1; launch area 1,1,6,82.8,275.1,0.0,0.2,30.4,0.0,0.0,831731
+Soyuz 2.1b/Fregat | Glonass-K1 No. 21 (Kosmos 2621?),2026-11-07T13:22,Plesetsk,4,4,far downrange 2; downrange 2,0,0,,31.8,0.0,0.0,13.95,0.0,0.0,1180997
+Long March 12 | SatNet LEO Group 29,2026-11-08T20:24,Wenchang,1,1,far downrange 1,0,1,,394.2,0.0,0.0,0.5,0.0,0.0,2618
+Long March 2D | CAS Pathfinder-1,2026-11-11T11:41,Jiuquan,1,1,downrange 1,0,0,,174.9,0.0,0.0,0.55,0.0,0.0,887
+Falcon 9 Block 5 | USSF-627,2026-11-12T04:36,Vandenberg,4,4,downrange 2; upper-stage disposal 1; launch area 1,0,5,54.4,297.4,0.0,2.68,30.38,4.72,0.0,831731
+Starship | Starlink Group 31-2 (Starship Flight 15),2026-11-13T22:47,Starbase,8,11,far downrange 3; launch area 2; launch corridor 1; upper-stage disposal 1; downrange 1,0,7,58.4,87.4,1.52,1.52,2.73,0.0,1.3,1060500
+"Soyuz 2.1b/Fregat-M | MKA Kinosputnik, KOEN and others",2026-11-14T01:16,Vostochny,1,1,far downrange 1,0,0,,28.0,0.0,0.0,1.0,0.0,0.0,68183
+Electron | The Mountain God Rises (iQPS Launch 10),2026-11-14T05:30,Mahia,4,4,launch area 1; launch site airspace 1; far downrange 1; downrange 1,0,4,,51.2,0.0,0.0,1.23,0.0,0.0,243956
+Vulcan VC6L | Amazon Leo (LV-01),2026-11-15T17:40,Cape,8,6,far downrange 3; upper-stage disposal 2; launch corridor 1; launch site airspace 1; launch area 1,2,17,98.3,226.7,1.82,1.82,6.18,0.0,0.0,2594928
+Long March 2D | Shijian 24,2026-11-18T22:51,Taiyuan,1,1,downrange 1,0,0,,187.7,0.0,0.0,0.37,0.0,0.0,886
+Long March 8A | SatNet LEO Group 30,2026-11-20T11:59,Wenchang,2,2,far downrange 1; downrange 1,0,0,,104.3,0.0,0.0,0.62,0.0,0.0,17802
+Falcon 9 Block 5 | USSF-317,2026-11-21T04:20,Vandenberg,8,4,downrange 4; upper-stage disposal 2; launch area 2,4,8,85.0,175.7,0.0,4.9,32.08,0.0,0.0,831835
+Falcon 9 Block 5 | NROL-136,2026-11-22T12:23,Vandenberg,3,4,downrange 1; upper-stage disposal 1; launch area 1,0,3,69.4,189.7,0.0,0.55,5.0,0.0,0.0,830885
+Soyuz 2.1b | Progress MS-36 (97P),2026-11-24T10:17,Baikonur,2,2,downrange 1; launch area 1,0,0,,215.9,0.0,0.0,0.67,0.0,0.0,8033
+Ariane 64 Block 2 | Amazon Leo LE-04,2026-11-24T11:14,Kourou,4,4,launch area 2; launch site airspace 1; downrange 1,0,3,,242.3,0.0,0.0,34.55,0.0,0.0,142523
+Falcon 9 Block 5 | USSF-266,2026-11-24T16:08,Vandenberg,6,4,downrange 4; upper-stage disposal 1; launch area 1,2,5,53.3,190.6,0.0,0.77,14.65,4.72,0.0,477982
+Long March 2F/G | Shenzhou 24,2026-11-25T00:18,Jiuquan,1,1,launch corridor 1,0,0,,117.3,0.0,0.0,0.67,0.0,0.0,194954
+Long March 2D | Yaogan 49 Group 01,2026-11-26T09:38,Xichang,2,2,downrange 2,0,0,,149.4,0.0,0.0,0.45,0.0,0.0,3299
+Electron | Night Owls Never Sleep (StriX Launch 14),2026-11-27T00:15,Mahia,4,4,launch area 1; launch site airspace 1; far downrange 1; downrange 1,0,4,,46.1,0.0,0.0,1.43,0.0,0.0,168013
+Long March 6A | Yaogan 50-04,2026-11-27T13:05,Taiyuan,2,2,downrange 2,0,1,,169.6,0.0,0.0,0.77,0.0,0.0,6533
+Long March 6C | 4 satellites,2026-11-29T03:53,Taiyuan,2,2,far downrange 2,0,2,,208.4,0.0,0.0,0.55,0.0,0.0,4174
+Falcon 9 Block 5 | Cygnus CRS-2 NG-25 (S.S. James “Jim” A. Lovell),2026-11-29T15:47,Cape,4,4,upper-stage disposal 1; launch site airspace 1; downrange 1; launch area 1,0,6,63.3,134.1,1.22,1.22,2.0,0.0,0.0,694020
+Falcon 9 Block 5 | USSF-380,2026-11-30T04:22,Vandenberg,4,4,downrange 2; upper-stage disposal 1; launch area 1,0,6,64.3,226.3,0.0,4.4,19.25,0.0,0.0,831731
+Kinetica 1 | Tiangang Group 01,2026-12-01T01:49,South China Sea,2,2,far downrange 1; launch area 1,0,0,,191.0,0.0,0.0,0.87,0.0,0.0,25393
+Kuaizhou 11 | DEAR-6 & DEAR-11,2026-12-02T11:56,Jiuquan,2,2,far downrange 2,0,0,,210.8,0.0,0.0,40.0,24.0,0.0,260451
+Soyuz 2.1b | 16 x Rassvet-3,2026-12-03T03:22,Plesetsk,4,5,downrange 4,0,0,,45.1,0.0,0.0,10.65,0.0,0.0,67120
+Falcon 9 Block 5 | CHORUS,2026-12-04T12:55,Cape,4,4,upper-stage disposal 1; launch site airspace 1; launch area 1; downrange 1,0,3,47.7,,0.8,2.42,2.42,0.0,0.0,460987
+Falcon 9 Block 5 | NROL-132,2026-12-05T21:00,Vandenberg,4,4,downrange 2; upper-stage disposal 1; launch area 1,0,4,56.1,212.2,0.0,1.37,23.9,2.23,0.0,831731
+Falcon 9 Block 5 | OneWeb 21,2026-12-07T15:50,Vandenberg,4,4,downrange 2; upper-stage disposal 1; launch corridor 1,0,4,52.7,55.3,0.0,0.93,1.92,0.0,0.0,746268
+Long March 4B | Yaogan 56-22 to 27,2026-12-09T23:27,Jiuquan,2,2,downrange 2,0,0,,138.6,0.0,0.0,0.43,0.0,0.0,2800
+Long March 4B | Gaofen 7-02,2026-12-11T03:11,Taiyuan,2,2,far downrange 1; downrange 1,0,0,,95.0,0.0,0.0,0.57,0.0,0.0,7219
+Angara 1.2 | Kosmos (Unknown Payload),2026-12-11T10:50,Plesetsk,1,2,downrange 1,0,0,,23.6,0.0,0.0,9.0,0.0,0.0,7373
+Falcon 9 Block 5 | NROL-53,2026-12-11T14:00,Vandenberg,7,3,downrange 3; upper-stage disposal 2; launch corridor 2,3,1,51.1,83.8,0.0,3.38,7.15,2.05,0.0,1070210
+Falcon 9 Block 5 | USSF-321,2026-12-14T02:10,Vandenberg,4,4,downrange 2; upper-stage disposal 1; launch area 1,0,5,79.0,223.0,0.0,2.32,9.33,0.0,0.0,477982
+Long March 12 | SatNet LEO Group 31,2026-12-14T07:25,Wenchang,1,1,far downrange 1,0,1,,164.0,0.0,0.0,0.5,0.0,0.0,2618
+Electron | Insight In Shining Armor (BlackSky Gen-3 6),2026-12-14T12:34,Mahia,4,4,launch area 1; launch site airspace 1; far downrange 1; downrange 1,0,8,,66.2,0.0,0.0,1.27,0.0,0.0,125022

@@ -17,19 +17,20 @@ async function getJSON(url) {
 }
 
 const meta = await getJSON('data/launches.json');
-const L = meta.launches.slice().sort((a, b) => a.time.localeCompare(b.time));
+// The figures here are for US launches and FAA hours; launches from other countries are counted apart on the map
+const L = meta.launches.filter(l => (l.country || 'United States') === 'United States').sort((a, b) => a.time.localeCompare(b.time));
 const sum = k => L.reduce((a, l) => a + (l[k] || 0), 0);
 const hours = {tfr: sum('hours_tfr'), faa: sum('hours_faa'), all: sum('hours_in_force')};
 
 fill('span', `${date(L[0].time)} to ${date(L.at(-1).time)}`);
 fill('launches', num(L.length));
 fill('hours', num(hours.faa));
-fill('notices', num(meta.totals.notams));
+fill('notices', num(meta.totals.us_notams ?? meta.totals.notams));
 fill('archived', num(Object.values(meta.archive.notices_by_date).reduce((a, b) => a + b, 0)));
 fill('counted', num(sum('hazard_notams')));
 fill('areas', num(sum('distinct_areas')));
 fill('unlinked', num(meta.downloads.find(d => d.file === 'notams.csv').rows - meta.totals.notams));
-fill('coverage', Object.entries(meta.meta.covered_through).sort((a, b) => b[1].localeCompare(a[1])).map(([s, d]) => `${SITE[s] || s} ${date(d)}`).join(', '));
+fill('coverage', Object.entries(meta.meta.covered_through).filter(([s]) => (meta.site_country?.[s] || 'United States') === 'United States').sort((a, b) => b[1].localeCompare(a[1])).map(([s, d]) => `${SITE[s] || s} ${date(d)}`).join(', '));
 fill('files', num(meta.archive.files));
 fill('downloaded', `between ${date(meta.archive.downloaded_first)} and ${date(meta.archive.downloaded_last)}`);
 fill('built', date(meta.built));
