@@ -632,10 +632,13 @@ function isWide() {
   // An area over 13,000 km (about 120°) from the pad puts it or the pad at the globe's edge or behind it
   return Math.max(...lons) - Math.min(...lons) > 150 || framed().some(a => a.centroid_km > 13000);
 }
-// A launch spread that wide can't fit above a phone's sheet, so there we frame the pad and its near areas
+// A launch spread that wide can't fit above a phone's sheet, so there we frame the pad and its near areas, or for a launch
+// with only far areas (HTV-X1, AIST-2T), those areas without the pad
 function fitLaunch(instant) {
-  const as = isWide() && phone.matches ? framed().filter(a => !/far|disposal/.test(a.phase)) : framed();
-  fitRings(shortWay(as.map(a => a.coords).concat([[cur.pad_ll]])), {maxZoom: 7.5, instant});
+  const squeeze = isWide() && phone.matches, near = framed().filter(a => !/far|disposal/.test(a.phase));
+  const rings = (squeeze && near.length ? near : framed()).map(a => a.coords);
+  if (!squeeze || near.length) rings.push([cur.pad_ll]);
+  fitRings(shortWay(rings), {maxZoom: 7.5, instant});
   map.isMoving() ? map.once('moveend', rewrap) : rewrap();
 }
 // On a flat map MapLibre keeps each marker on the world copy nearest where it last drew it, so after the switch from the
