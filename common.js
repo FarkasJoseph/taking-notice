@@ -28,13 +28,14 @@ export const pl = (n, w, ws) => `${n} ${n === 1 ? w : (ws || w + 's')}`;
 export const signed = n => n < 0 ? '−' + -n : String(n);
 export const median = xs => { const s = xs.slice().sort((a, b) => a - b), m = s.length >> 1; return s.length % 2 ? s[m] : (s[m - 1] + s[m]) / 2; };
 
-export const SITE = {Cape: 'Cape Canaveral', Vandenberg: 'Vandenberg', Starbase: 'Starbase', Wallops: 'Wallops', Kwajalein: 'Kwajalein',
+export const SITE = {Cape: 'Cape Canaveral', Vandenberg: 'Vandenberg', Starbase: 'Starbase', Wallops: 'Wallops', 'Van Horn': 'Van Horn', Kwajalein: 'Kwajalein',
   Jiuquan: 'Jiuquan', Taiyuan: 'Taiyuan', Xichang: 'Xichang', Wenchang: 'Wenchang', Sea: 'At sea', Mahia: 'Mahia', Kourou: 'Kourou',
   Plesetsk: 'Plesetsk', Vostochny: 'Vostochny', Baikonur: 'Baikonur', Sriharikota: 'Sriharikota', Tanegashima: 'Tanegashima', Kii: 'Kii',
   Naro: 'Naro', Alcantara: 'Alcântara', Andoya: 'Andøya'};
 // Local time where the rocket stood. Russia's two sites are six hours apart, so they go by site name; Baikonur keeps
 // Kazakhstan's time (UTC+5).
 const TZ = {Cape: ['America/New_York', 'Florida'], Vandenberg: ['America/Los_Angeles', 'California'], Starbase: ['America/Chicago', 'Texas'], Wallops: ['America/New_York', 'Virginia'],
+  'Van Horn': ['America/Chicago', 'Texas'],
   Kwajalein: ['Pacific/Kwajalein', 'the Marshall Islands'],
   ...Object.fromEntries(['Jiuquan', 'Taiyuan', 'Xichang', 'Wenchang', 'Sea'].map(s => [s, ['Asia/Shanghai', 'China']])),
   Mahia: ['Pacific/Auckland', 'New Zealand'], Kourou: ['America/Cayenne', 'French Guiana'], Plesetsk: ['Europe/Moscow', 'Plesetsk'],
